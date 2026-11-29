@@ -11,7 +11,7 @@
 +            "favicon.ico", "extract-meta.js", "py.typed",
 +            "deps/*.js", "deps/*.map",
 +            "dash-renderer/build/*.js", "dash-renderer/build/*.map",
-+            "labextension/package.json", "labextension/dist/dash-jupyterlab.tgz",
++            "labextension/*.json", "labextension/static/*",
 +        ],
 +        "dash.dcc": ["*", ".gitkeep"],
 +        "dash.html": ["*", ".gitkeep"],

@@ -11,7 +11,8 @@ SRC_URI="https://github.com/usebruno/bruno/releases/download/v${PV}/bruno_${PV}_
 S="${WORKDIR}"
 
 # Includes the bundled Electron/Chromium libraries; retain their notices.
-LICENSE="Apache-2.0 BSD BSD-2 ISC LGPL-2.1+ MIT MPL-2.0 ZLIB"
+LICENSE="Apache-2.0 BSD BSD-2 Boost-1.0 FTL IJG ISC LGPL-2.1+ MIT MPL-2.0
+	OFL-1.1 Unicode-3.0 ZLIB public-domain"
 SLOT="0"
 KEYWORDS="~arm64"
 RESTRICT="strip"

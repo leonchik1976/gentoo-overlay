@@ -25,8 +25,8 @@ IUSE="compress +development diskcache"
 # not available in the repositories. Targeted offline checks are run separately.
 RESTRICT="test"
 
-# Intersect the root, renderer and component lockfile engines: lint-staged
-# raises Node 22's minimum to 22.22.1; Lerna excludes the odd major versions.
+# Intersect the root, renderer and component lockfile engines: @inquirer
+# requires Node 22.22.2, 24.15.0, or 26.0.0 in the supported LTS branches.
 RDEPEND+="
 	>=dev-python/flask-1.0.4[${PYTHON_USEDEP}]
 	<dev-python/flask-3.2[${PYTHON_USEDEP}]
@@ -54,8 +54,8 @@ RDEPEND+="
 		>=dev-python/python-fire-0.4[${PYTHON_USEDEP}]
 		>=dev-python/pyyaml-5.4.1[${PYTHON_USEDEP}]
 		|| (
-			( >=net-libs/nodejs-22.22.1:0[npm] <net-libs/nodejs-23:0 )
-			( >=net-libs/nodejs-24:0[npm] <net-libs/nodejs-25:0 )
+			( >=net-libs/nodejs-22.22.2:0[npm] <net-libs/nodejs-23:0 )
+			( >=net-libs/nodejs-24.15.0:0[npm] <net-libs/nodejs-25:0 )
 			( >=net-libs/nodejs-26:0[npm] <net-libs/nodejs-27:0 )
 		)
 	)

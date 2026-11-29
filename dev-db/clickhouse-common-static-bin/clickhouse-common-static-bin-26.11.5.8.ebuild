@@ -25,18 +25,14 @@ LICENSE+=" CDLA-Permissive-2.0 ISC LGPL-2.1 MIT MPL-2.0 OPENLDAP POSTGRESQL Unic
 LICENSE+=" UoI-NCSA ZLIB openssl public-domain"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-REQUIRED_USE="elibc_glibc"
 RESTRICT="strip"
 
-RDEPEND=">=sys-libs/glibc-2.17"
-
+# Upstream now ships a static PIE with musl on both architectures.
 QA_PREBUILT="usr/bin/clickhouse"
 
 src_install() {
 	dodir /usr/bin
-	# The clickhouse binary is a large (~200MB) multi-call binary;
-	# clickhouse-bin and clickhouse-client-bin symlink their
-	# clickhouse-server/clickhouse-client/etc. entry points to it.
+	# The server, client and Keeper entry points share this multi-call binary.
 	exeinto /usr/bin
 	doexe usr/bin/clickhouse
 

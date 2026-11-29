@@ -28,8 +28,9 @@ according to upstream CONTRIBUTING.md, then build the component libraries:
 
 USE=development provides Black, which the generated Python backend build
 scripts invoke. The combined root, renderer and component lockfiles require
-Node 22.22.1 or later within 22.x, 24.x, or 26.x, with npm enabled. In
-particular, Lerna does not accept intervening odd-numbered Node releases.
+Node 22.22.2+, 24.15.0+, or 26.0.0+ within the respective major release,
+with npm enabled. Lerna does not accept intervening odd-numbered Node
+releases.
 The command copies generated libraries into this writable checkout; use
 that checkout or an isolated editable environment to run the modified Dash.
 

@@ -10,12 +10,12 @@ CHECKREQS_MEMORY="8G"
 CHECKREQS_DISK_BUILD="6G"
 
 inherit check-reqs desktop multiprocessing python-any-r1 toolchain-funcs xdg-utils
-inherit nimbalyst-npm-deps-0.83.0
+inherit nimbalyst-npm-deps-0.84.5
 
 DESCRIPTION="Visual workspace for coding agents, built from its TypeScript sources"
 HOMEPAGE="https://nimbalyst.com/ https://github.com/nimbalyst/nimbalyst"
 
-ELECTRON_VERSION="43.7.0"
+ELECTRON_VERSION="45.4.1"
 PNPM_VERSION="12.9.1"
 RIPGREP_VERSION="15.0.1"
 SRC_URI="
@@ -39,7 +39,7 @@ nimbalyst_npm_src_uri
 LICENSE="MIT Apache-2.0 BSD BSD-2 ISC BlueOak-1.0.0 CC0-1.0 Unlicense 0BSD
 	EPL-2.0 LGPL-3 PYTHON all-rights-reserved
 	Boost-1.0 CC-BY-SA-4.0 FFT2D FTL IJG LGPL-2 LGPL-2.1 MPL-2.0
-	OFL-1.1 PSF-2 Unicode-3.0 Unicode-DFS-2016 ZLIB"
+	OFL-1.1 PSF-2 Unicode-3.0 Unicode-DFS-2016 ZLIB public-domain"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 IUSE="test"

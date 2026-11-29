@@ -1,7 +1,7 @@
 # Copyright 2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-# @ECLASS: nimbalyst-npm-deps-0.83.0.eclass
+# @ECLASS: nimbalyst-npm-deps-0.84.5.eclass
 # @MAINTAINER:
 # Leonid Kopylov <leonchik1976@gmail.com>
 # @SUPPORTED_EAPIS: 8
@@ -13,7 +13,7 @@
 # @ECLASS_VARIABLE: NIMBALYST_DEPS_VERSION
 # @DESCRIPTION:
 # Upstream version from which these immutable inputs were generated.
-NIMBALYST_DEPS_VERSION="0.83.0"
+NIMBALYST_DEPS_VERSION="0.84.5"
 
 # @ECLASS_VARIABLE: NIMBALYST_NPM_COMMON
 # @DESCRIPTION:
@@ -24,7 +24,7 @@ NIMBALYST_NPM_COMMON=(
 	"@agentclientprotocol/sdk@0.20.0|sha512-BxEHyE4MvwyOsdyVPub1vEtyrq8E0JSdjC+ckXWimY1VabFCTXdPyXv2y2Omz1j+iod7Z8oBJDXFCJptM0GBqQ==|nimbalyst-npm-agentclientprotocol-sdk-0.20.0.tgz"
 	"@alloc/quick-lru@5.2.0|sha512-UrcABB+4bUrFABwbluTIBErXwvbsU/V7TZWfmbgJfbkwiBuziS9gxdODUyuiecfdGQ85jglMW6juS3+z5TsKLw==|nimbalyst-npm-alloc-quick-lru-5.2.0.tgz"
 	"@antfu/install-pkg@1.1.0|sha512-MGQsmw10ZyI+EJo45CdSER4zEb+p31LpDAFp2Z3gkSd1yqVZGi0Ebx++YTEMonJy4oChEMLsxZ64j8FH6sSqtQ==|nimbalyst-npm-antfu-install-pkg-1.1.0.tgz"
-	"@anthropic-ai/claude-agent-sdk@0.3.321|sha512-Smer/h/jQLTtT+l4sxaAUwZq7wif/9RzzuqltS5Gy+kAFo/iP89H7JHa8avhVT0xGkPBvBD/1Bbdg3pcArhQcw==|nimbalyst-npm-anthropic-ai-claude-agent-sdk-0.3.321.tgz"
+	"@anthropic-ai/claude-agent-sdk@0.3.329|sha512-aKVIgPBmgNHBoNXUFG5eVJXudDd+amObxT6QH9b6R2yGKf4eisPZ3Ij5RSpkFHDvJvaZy8m1AJeEkbKSusTU/Q==|nimbalyst-npm-anthropic-ai-claude-agent-sdk-0.3.329.tgz"
 	"@anthropic-ai/sdk@0.115.0|sha512-BJrFIVyjNuU8lfDyIJTvlRYzgQg+zEl78BxE7fq8esULsGz9IRQvGtW5spq3tydmtjQb/GFdooKGdGsetpx+lQ==|nimbalyst-npm-anthropic-ai-sdk-0.115.0.tgz"
 	"@asamuzakjp/css-color@3.2.0|sha512-K1A6z8tS3XsmCMM86xoWdn7Fkdn9m6RSVtocUrJYIwZnFVkng/PvkEoWtOWmP+Scc6saYWHWZYbndEEXxl24jw==|nimbalyst-npm-asamuzakjp-css-color-3.2.0.tgz"
 	"@asamuzakjp/css-color@4.1.2|sha512-NfBUvBaYgKIuq6E/RBLY1m0IohzNHAYyaJGuTK79Z23uNwmz2jl1mPsC5ZxCCxylinKhT1Amn5oNTlx1wN8cQg==|nimbalyst-npm-asamuzakjp-css-color-4.1.2.tgz"
@@ -72,7 +72,7 @@ NIMBALYST_NPM_COMMON=(
 	"@cloudflare/containers@0.3.7|sha512-DM9dm3FnIBSyiSJ1FLavKwl/lk3oAmTaynCzZQ9pZR0ncRPquSxkxd8Nu2MFILxmDDsPkxKsSNEh9mHHMty4Fw==|nimbalyst-npm-cloudflare-containers-0.3.7.tgz"
 	"@cloudflare/kv-asset-handler@0.5.0|sha512-jxQYkj8dSIzc0cD6cMMNdOc1UVjqSqu8BZdor5s8cGjW2I8BjODt/kWPVdY+u9zj3ms75Q5qaZgnxUad83+eAg==|nimbalyst-npm-cloudflare-kv-asset-handler-0.5.0.tgz"
 	"@cloudflare/sandbox@0.13.0-next.751.1|sha512-CsL9BkXx8L7b+cfxNrIp6mTtR46mvLH5BCg2aFSKYDqv+zSEkHg/olbvi6PFDexhBf0doW6Q6x34QhtHLUZpXg==|nimbalyst-npm-cloudflare-sandbox-0.13.0-next.751.1.tgz"
-	"@cloudflare/unenv-preset@2.16.1|sha512-ECxObrMfyTl5bhQf/lZCXwo5G6xX9IAUo+nDMKK4SZ8m4Jvvxp52vilxyySSWh2YTZz8+HQ07qGH/2rEom1vDw==|nimbalyst-npm-cloudflare-unenv-preset-2.16.1.tgz"
+	"@cloudflare/unenv-preset@2.16.2|sha512-JBP1+Z7ZSNG/d4mRP+y8VC5dka3tZVMLEZRvS+rzQ4DGV1EoxRFQckcJTTkXbHSQiTj0DtNI01Zwb/V2fX0mvQ==|nimbalyst-npm-cloudflare-unenv-preset-2.16.2.tgz"
 	"@cloudflare/workers-types@5.20260908.1|sha512-cILmYEd/YtL+Hlwytc5n+QVV8F+E5doQOtc6QiBtPb51kK+5fkk909db+G8dxeUsMd2ytJgdpAt/lyciUEobcw==|nimbalyst-npm-cloudflare-workers-types-5.20260908.1.tgz"
 	"@cspotcode/source-map-support@0.8.1|sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==|nimbalyst-npm-cspotcode-source-map-support-0.8.1.tgz"
 	"@csstools/color-helpers@5.1.0|sha512-S11EXWJyy0Mz5SYvRmY8nJYTFFd1LCNV+7cXyAgQtOOuzb4EsgfqDufL+9esx72/eLhsRdGZwaldu/h+E4t4BA==|nimbalyst-npm-csstools-color-helpers-5.1.0.tgz"
@@ -126,7 +126,7 @@ NIMBALYST_NPM_COMMON=(
 	"@floating-ui/react@0.27.20|sha512-CMqMy7OaXl9W0eq1Uy7L7i2Y/anPvHmFmESd2CEw0t5YvZhcVCeo4MBevAmswRllX7Y2dEidA4ozGPunLSTQpw==|nimbalyst-npm-floating-ui-react-0.27.20.tgz"
 	"@floating-ui/utils@0.2.12|sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==|nimbalyst-npm-floating-ui-utils-0.2.12.tgz"
 	"@formulajs/formulajs@4.6.0|sha512-+SUiZL7cMQZNKhW4wX21QpDXUoCSD79EfT51JF/Ssg0n1HMs3cVwlwBN66wICPoHedyuXarCpS54LTaNcQUlYg==|nimbalyst-npm-formulajs-formulajs-4.6.0.tgz"
-	"@hono/node-server@1.19.17|sha512-dSneS5qhiauZWGDCeK4o695Xd9nUNjviSZCMQrj10eetr8Uln1ucn6bbphOM6UynAMMtNIzZNSpL9vnASJwrPQ==|nimbalyst-npm-hono-node-server-1.19.17.tgz"
+	"@hono/node-server@2.1.6|sha512-p/KH9MnfNcsm3sR6x4lNgm5j+QN4Et8srKredl9DZfXiyZ1UQ3aQ2YVpFLbqktYN5JI+DB+VZFKM2PqE5hLKjQ==|nimbalyst-npm-hono-node-server-2.1.6.tgz"
 	"@huggingface/jinja@0.5.9|sha512-uWTG+l3VJRsl7EXxYizuL3P+cCPoc3cRqbWWRcQN0FhejRfbdq0RNhCmbY/YDtnTcz9icdLYuLDjsnz4d8JMuw==|nimbalyst-npm-huggingface-jinja-0.5.9.tgz"
 	"@huggingface/transformers@3.8.1|sha512-tsTk4zVjImqdqjS8/AOZg2yNLd1z9S5v+7oUPpXaasDRwEDhB+xnglK1k5cad26lL5/ZIaeREgWWy0bs9y9pPA==|nimbalyst-npm-huggingface-transformers-3.8.1.tgz"
 	"@humanfs/core@0.19.2|sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==|nimbalyst-npm-humanfs-core-0.19.2.tgz"
@@ -137,7 +137,7 @@ NIMBALYST_NPM_COMMON=(
 	"@iconify/types@2.0.0|sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==|nimbalyst-npm-iconify-types-2.0.0.tgz"
 	"@iconify/utils@3.1.0|sha512-Zlzem1ZXhI1iHeeERabLNzBHdOa4VhQbqAcOQaMKuTuyZCpwKbC2R4Dd0Zo3g9EAc+Y4fiarO8HIHRAth7+skw==|nimbalyst-npm-iconify-utils-3.1.0.tgz"
 	"@img/colour@1.1.0|sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==|nimbalyst-npm-img-colour-1.1.0.tgz"
-	"@img/sharp-wasm32@0.35.2|sha512-Mrv4JQNYVQ94xH+jzZ9r+gowleN8mv2FTgKT+PI6bx5C0G8TdNYndu161pg2i7uoBwxy2ImPMHrJOM2LZef7Bw==|nimbalyst-npm-img-sharp-wasm32-0.35.2.tgz"
+	"@img/sharp-wasm32@0.35.5|sha512-Ptsga1su4tQx+LLF1ECS9U6nz5kmrXKo6XVbtR48Ke3ZRxxgaWBu7IDtEe1quo8hiupwm6WFqxVlXaSf7IINGQ==|nimbalyst-npm-img-sharp-wasm32-0.35.5.tgz"
 	"@isaacs/cliui@9.0.0|sha512-AokJm4tuBHillT+FpMtxQ60n8ObyXBatq7jD2/JA9dxbDDokKQm8KMht5ibGzLVU9IJDIKK4TPKgMHEYMn3lMg==|nimbalyst-npm-isaacs-cliui-9.0.0.tgz"
 	"@isaacs/fs-minipass@4.0.1|sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==|nimbalyst-npm-isaacs-fs-minipass-4.0.1.tgz"
 	"@jimp/core@1.6.1|sha512-+BoKC5G6hkrSy501zcJ2EpfnllP+avPevcBfRcZe/CW+EwEfY6X1EZ8QWyT7NpDIvEEJb1fdJnMMfUnFkxmw9A==|nimbalyst-npm-jimp-core-1.6.1.tgz"
@@ -214,7 +214,7 @@ NIMBALYST_NPM_COMMON=(
 	"@microsoft/tsdoc-config@0.18.1|sha512-9brPoVdfN9k9g0dcWkFeA7IH9bbcttzDJlXvkf8b2OBzd5MueR1V2wkKBL0abn0otvmkHJC6aapBOTJDDeMCZg==|nimbalyst-npm-microsoft-tsdoc-config-0.18.1.tgz"
 	"@microsoft/tsdoc@0.16.0|sha512-xgAyonlVVS+q7Vc7qLW0UrJU7rSFcETRWsqdXZtjzRU8dF+6CkozTK4V4y1LwOX7j8r/vHphjDeMeGI4tNGeGA==|nimbalyst-npm-microsoft-tsdoc-0.16.0.tgz"
 	"@mixmark-io/domino@2.2.0|sha512-Y28PR25bHXUg88kCV7nivXrP2Nj2RueZ3/l/jdx6J9f8J4nsEGcgX0Qe6lt7Pa+J79+kPiJU3LguR6O/6zrLOw==|nimbalyst-npm-mixmark-io-domino-2.2.0.tgz"
-	"@modelcontextprotocol/sdk@1.32.1|sha512-2DdE+SJDtzLEEWzY1ZjY7Q+VcPhcV1KisD3zI4u0XZyktsjHum1mwbMI+JaulUBi2OZk+KJAi2uPXzxichPkdw==|nimbalyst-npm-modelcontextprotocol-sdk-1.32.1.tgz"
+	"@modelcontextprotocol/sdk@1.32.2|sha512-SWsVtH/0vULSQStoZ6xxH2K09Li8fXYTMC64ZeogCdpZ3XSi1eCPOByV1OpuJxuI3OcmHhosDWYyii07tpPsLw==|nimbalyst-npm-modelcontextprotocol-sdk-1.32.2.tgz"
 	"@monaco-editor/loader@1.7.0|sha512-gIwR1HrJrrx+vfyOhYmCZ0/JcWqG5kbfG7+d3f/C1LXk2EvzAbHSg3MQ5lO2sMlo9izoAZ04shohfKLVT6crVA==|nimbalyst-npm-monaco-editor-loader-1.7.0.tgz"
 	"@monaco-editor/react@4.7.0|sha512-cyzXQCtO47ydzxpQtCGSQGOC8Gk3ZUeBXFAxD+CWXYFo5OqZyZUonFl0DwUlTyAfRHntBfw2p3w4s9R6oe1eCA==|nimbalyst-npm-monaco-editor-react-4.7.0.tgz"
 	"@napi-rs/canvas@0.1.90|sha512-vO9j7TfwF9qYCoTOPO39yPLreTRslBVOaeIwhDZkizDvBb0MounnTl0yeWUMBxP4Pnkg9Sv+3eQwpxNUmTwt0w==|nimbalyst-npm-napi-rs-canvas-0.1.90.tgz"
@@ -223,8 +223,8 @@ NIMBALYST_NPM_COMMON=(
 	"@nodelib/fs.scandir@2.1.5|sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g==|nimbalyst-npm-nodelib-fs.scandir-2.1.5.tgz"
 	"@nodelib/fs.stat@2.0.5|sha512-RkhPPp2zrqDAQA/2jNhnztcPAlv64XdhIp7a7454A5ovI7Bukxgt7MX7udwAu3zg1DcpPU0rz3VV1SeaqvY4+A==|nimbalyst-npm-nodelib-fs.stat-2.0.5.tgz"
 	"@nodelib/fs.walk@1.2.8|sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==|nimbalyst-npm-nodelib-fs.walk-1.2.8.tgz"
-	"@openai/codex-sdk@0.167.0|sha512-dps+zHZeB1MJIL9AO8Azasw5vvS8A5AyI/xmvnTObX8868/8uUeB/UHhuM9SJ4BcX0E6q46PnxuOPbJ2bqD+dA==|nimbalyst-npm-openai-codex-sdk-0.167.0.tgz"
-	"@openai/codex@0.167.0|sha512-1FSQgbTIKAdTub5Ln6z36NT4eXDmBRkinfigzycbgn9yLZdJ3UdkQZqr0N7jnl8/D1xxT/Pz3Fl2l7S2dmRaFA==|nimbalyst-npm-openai-codex-0.167.0.tgz"
+	"@openai/codex-sdk@0.171.0|sha512-7S325FUZG4EKJqmC4WZ2twbMaxpvcubQ+mwKHuab+oioR8AEN00EvMB0m8P21agHEPf/B/b3LpyZqAOoYzwIIQ==|nimbalyst-npm-openai-codex-sdk-0.171.0.tgz"
+	"@openai/codex@0.171.0|sha512-1IOFzL2Xg86tLdw6kDo3GoKbkQENgQi7TI6rlEvN132R7ngSw7SNOIQoTcnKzSZZ8kf9N9GynCweSoaFbqk2Eg==|nimbalyst-npm-openai-codex-0.171.0.tgz"
 	"@opencode-ai/sdk@1.3.0|sha512-5WyYEpcV6Zk9otXOMIrvZRbJm1yxt/c8EXSBn1p6Sw1yagz8HRljkoUTJFxzD0x2+/6vAZItr3OrXDZfE+oA2g==|nimbalyst-npm-opencode-ai-sdk-1.3.0.tgz"
 	"@peculiar/asn1-schema@2.9.4|sha512-GjzePcT9Iw8NzeOPf73iNS9xM+TBhd/FilAfP+RQGkTMQJTVWtytN3JHJACCjf/ABNau5S7mS3g+DcuxmRgYEg==|nimbalyst-npm-peculiar-asn1-schema-2.9.4.tgz"
 	"@peculiar/json-schema@1.1.12|sha512-coUfuoMeIB7B8/NMekxaDzLhaYmp0HZNPEjYRm9goRou8UZIC3z21s0sL9AWoCw4EG876QyO3kYrc61WNF9B/w==|nimbalyst-npm-peculiar-json-schema-1.1.12.tgz"
@@ -425,14 +425,14 @@ NIMBALYST_NPM_COMMON=(
 	"@upsetjs/venn.js@2.0.0|sha512-WbBhLrooyePuQ1VZxrJjtLvTc4NVfpOyKx0sKqioq9bX1C1m7Jgykkn8gLrtwumBioXIqam8DLxp88Adbue6Hw==|nimbalyst-npm-upsetjs-venn.js-2.0.0.tgz"
 	"@vitejs/plugin-react@4.7.0|sha512-gUu9hwfWvvEDBBmgtAowQCojwZmJ5mcLn3aufeCsitijs3+f2NsrPtlAWIR6OPiqljl96GVCUbLe0HyqIpVaoA==|nimbalyst-npm-vitejs-plugin-react-4.7.0.tgz"
 	"@vitejs/plugin-react@5.2.0|sha512-YmKkfhOAi3wsB1PhJq5Scj3GXMn3WvtQ/JC0xoopuHoXSdmtdStOpFrYaT1kie2YgFBcIe64ROzMYRjCrYOdYw==|nimbalyst-npm-vitejs-plugin-react-5.2.0.tgz"
-	"@vitest/expect@4.1.11|sha512-VX2x5vNJXET47KAFzwERI+KRMtTTCSWTfSMKsW7JsUsXV4psq++e3DvZpuTDOpHcxytiDs6p2nhVb2tVDiiUYw==|nimbalyst-npm-vitest-expect-4.1.11.tgz"
-	"@vitest/mocker@4.1.11|sha512-2XJVD55d1o5AZous5CCGKS74g/riOj9odEt2bQpCVZeblHyHdnMeFl4jl0XjU21stf4mbjUkew2eXQZt65g5CQ==|nimbalyst-npm-vitest-mocker-4.1.11.tgz"
-	"@vitest/pretty-format@4.1.11|sha512-yiZzPbGTS9Sr/JpFl8zHrcIkAofNbFV6k21vIgQN/cY/oxZeXhJv5sc/MBJ5jFKWmWs+oJHw0UXLZjmf931+Vw==|nimbalyst-npm-vitest-pretty-format-4.1.11.tgz"
-	"@vitest/runner@4.1.11|sha512-LztvUgdwMNJMIkj3hQnnxiC2Xy1zNxq928W/xhjCLaNCzqTZOudjwbQf6v9IntZGPw132i2Lq2rgTRZHD3JHNw==|nimbalyst-npm-vitest-runner-4.1.11.tgz"
-	"@vitest/snapshot@4.1.11|sha512-pN7ikn1ON7h8ee4gIAp4AzyK+zBtJPzVbqOgu5LCEh4VaJVbPQcgYQYJIMGQPXVeJJq1fnfazis7a5pFNPahog==|nimbalyst-npm-vitest-snapshot-4.1.11.tgz"
-	"@vitest/spy@4.1.11|sha512-apNa/prQy2qCeywhnixOHPRCgGNhvg7T4Dapfl1GahLp/R+uhBm5cPyFoNVyqsNd2h1nJxL6BqqdIjiABL60YA==|nimbalyst-npm-vitest-spy-4.1.11.tgz"
-	"@vitest/ui@4.1.11|sha512-r/rwyKoev21mWdRGSEkZOqkQ2BYy68mwjihg9M90nNRbf4NGrgzZ4cj6JNCEwlOGJkbKeMgsjlykvwKUbRr7gw==|nimbalyst-npm-vitest-ui-4.1.11.tgz"
-	"@vitest/utils@4.1.11|sha512-zTCVGpyFsGWBhllOyKlTw/vnr6D9qxsfSDyfbyZmTyjHw5N/VuvzHpHoQjm2ZJzn4RJgx5w4r7V0er69CmLgPQ==|nimbalyst-npm-vitest-utils-4.1.11.tgz"
+	"@vitest/expect@4.1.12|sha512-vFlTt+YEu9WBpNjdGayNmlMVzrWPi1+sv853/7t2FU7hpO5gAFBKHzQmkCq5Xjpr+evegF2994LQT3hF3mRlqQ==|nimbalyst-npm-vitest-expect-4.1.12.tgz"
+	"@vitest/mocker@4.1.12|sha512-fKShNpKZzupWZuY0z7egydvL0sqW4INEZBEExMBMAa6izlENEVHwoXgdaTCaBZ5fwlr4xf2o1wXC83n9RpO+NA==|nimbalyst-npm-vitest-mocker-4.1.12.tgz"
+	"@vitest/pretty-format@4.1.12|sha512-XW9O8+Mxx4VpCtkYdMJLZQQwsVryP9wk7cPKDxtXFfwSak6yRh5+2fep/Y0XF/ElBvJHq8bcYdi6aeuai0opZA==|nimbalyst-npm-vitest-pretty-format-4.1.12.tgz"
+	"@vitest/runner@4.1.12|sha512-NKlVKCr5QnCe8jijdMnmkpHHU+WTqiLFR6G0pHji9uRjXK9xJl1k1nTw6F3pOOj2PDcsDt2GKQMI7wIsaT491w==|nimbalyst-npm-vitest-runner-4.1.12.tgz"
+	"@vitest/snapshot@4.1.12|sha512-ko1y1Qgb/slzQ9mr+b89Cuqud8WG1TKtsPD8r7ZUBdvVOGt85Af2HwCqHujrhwJq95hs/9RM7fcAPg57o1vlzw==|nimbalyst-npm-vitest-snapshot-4.1.12.tgz"
+	"@vitest/spy@4.1.12|sha512-RGq9x4JNGNTZHEJxvN0oSiJjeSCExm0n2gZKKJZHY9cX5AVA6M7VJILBT3ZJ/tJ/0J9uWT7fETV9/btoi//vSg==|nimbalyst-npm-vitest-spy-4.1.12.tgz"
+	"@vitest/ui@4.1.12|sha512-eYUTHtsp52Fu6YGUw9T9173bba7YUr9j/Xj9CdhUaOb8AppLKcknHUaiZQeqJ8MiJ8C2VyKiZuUGSKdvPIKQKA==|nimbalyst-npm-vitest-ui-4.1.12.tgz"
+	"@vitest/utils@4.1.12|sha512-Q3awXrwOfEV+qc3WmO5ONyE0yO7Q1gQ9/oyHxGLZ/pl7N3NO/ZztqQwKLuwMkV+CA1JYSIeO3gkHnRDIo4AVaA==|nimbalyst-npm-vitest-utils-4.1.12.tgz"
 	"@volar/language-core@2.4.28|sha512-w4qhIJ8ZSitgLAkVay6AbcnC7gP3glYM3fYwKV3srj8m494E3xtrCv6E+bWviiK/8hs6e6t1ij1s2Endql7vzQ==|nimbalyst-npm-volar-language-core-2.4.28.tgz"
 	"@volar/source-map@2.4.28|sha512-yX2BDBqJkRXfKw8my8VarTyjv48QwxdJtvRgUpNE5erCsgEUdI2DsLbpa+rOQVAJYshY99szEcRDmyHbF10ggQ==|nimbalyst-npm-volar-source-map-2.4.28.tgz"
 	"@volar/typescript@2.4.28|sha512-Ja6yvWrbis2QtN4ClAKreeUZPVYMARDYZl9LMEv1iQ1QdepB6wn0jTRxA9MftYmYa4DQ4k/DaSZpFPUfxl8giw==|nimbalyst-npm-volar-typescript-2.4.28.tgz"
@@ -448,7 +448,6 @@ NIMBALYST_NPM_COMMON=(
 	"@zed-industries/codex-acp@0.12.0|sha512-0d7gRzOiYTgDmIyh783mCcq50h3mdOg/TtKdLfBIghOLushpQRwhuLjKK8Q9hxZfNlPL0Ua56DoPjnsW8amf8g==|nimbalyst-npm-zed-industries-codex-acp-0.12.0.tgz"
 	"abbrev@4.0.0|sha512-a1wflyaL0tHtJSmLSOVybYhy22vRih4eduhhrkcjgrWGnRfrZtovJ2FRjxuTtkkj47O/baf0R86QU5OuYpz8fA==|nimbalyst-npm-abbrev-4.0.0.tgz"
 	"abort-controller@3.0.0|sha512-h8lQ8tacZYnR3vNQTgibj+tODHI5/+l06Au2Pcriv/Gmet0eaj4TwWH41sO9wnHDiQsEj19q0drzdWdeAHtweg==|nimbalyst-npm-abort-controller-3.0.0.tgz"
-	"accepts@1.3.8|sha512-PYAthTa2m2VKxuvSD3DPC/Gy+U+sOA1LAuT8mkmRuvw+NACSaeXEQ+NHcVF7rONl6qcaxV3Uuemwawk+7+SJLw==|nimbalyst-npm-accepts-1.3.8.tgz"
 	"accepts@2.0.0|sha512-5cvg6CtKwfgdmVqY1WIiXKc3Q1bkRqGLi+2W/6ao+6Y7gu/RCwRuAhGEzh5B4KlszSuTLgZYuqFqo5bImjNKng==|nimbalyst-npm-accepts-2.0.0.tgz"
 	"acorn-jsx@5.3.2|sha512-rq9s+JNhf0IChjtDXxllJ7g41oZk5SlXtp0LHwyA5cejwn7vKmKp4pPri6YEePv2PU65sAsegbXtIinmDFDXgQ==|nimbalyst-npm-acorn-jsx-5.3.2.tgz"
 	"acorn-walk@8.3.5|sha512-HEHNfbars9v4pgpW6SO1KSPkfoS0xVOM/9UzkJltjlsHZmJasxg8aXkuZa7SMf8vKGIBhpUsPluQSqhJFCqebw==|nimbalyst-npm-acorn-walk-8.3.5.tgz"
@@ -477,7 +476,6 @@ NIMBALYST_NPM_COMMON=(
 	"argparse@2.0.1|sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==|nimbalyst-npm-argparse-2.0.1.tgz"
 	"aria-hidden@1.2.6|sha512-ik3ZgC9dY/lYVVM++OISsaYDeg1tb0VtP5uL3ouh1koGOaUMDPpbFIei4JkFimWUFPn90sbMNMXQAIVOlnYKJA==|nimbalyst-npm-aria-hidden-1.2.6.tgz"
 	"aria-query@5.3.0|sha512-b0P0sZPKtyu8HkeRAfCq0IfURZK+SuwMjY1UXGBU27wpAiTwQAIlq56IbIO+ytk/JjS1fMR14ee5WBBfKi5J6A==|nimbalyst-npm-aria-query-5.3.0.tgz"
-	"array-flatten@1.1.1|sha512-PCVAQswWemu6UdxsDFFX/+gVeYqKAod3D3UVm91jHwynguOwAvYPhx8nNlM++NqRcK6CxxpUafjmhIdKiHibqg==|nimbalyst-npm-array-flatten-1.1.1.tgz"
 	"asn1js@3.0.10|sha512-S2s3aOytiKdFRdulw2qPE51MzjzVOisppcVv7jVFR+Kw0kxwvFrDcYA0h7Ndqbmj0HkMIXYWaoj7fli8kgx1eg==|nimbalyst-npm-asn1js-3.0.10.tgz"
 	"assertion-error@2.0.1|sha512-Izi8RQcffqCeNVgFigKli1ssklIbpHnCYc6AknXGYoB6grJqyeby7jv12JUQgmTAnIDnbck1uxksT4dzN3PWBA==|nimbalyst-npm-assertion-error-2.0.1.tgz"
 	"async-exit-hook@2.0.1|sha512-NW2cX8m1Q7KPA7a5M2ULQeZ2wR5qI5PAbw5L0UOMxdioVk9PMZ0h1TmyZEkPYrCvYjDlFICusOu1dlEKAAeXBw==|nimbalyst-npm-async-exit-hook-2.0.1.tgz"
@@ -503,8 +501,7 @@ NIMBALYST_NPM_COMMON=(
 	"blake3-wasm@2.1.5|sha512-F1+K8EbfOZE49dtoPtmxUQrpXaBIl3ICvasLh+nJta0xkz+9kF/7uet9fLnwKqhDrmj6g+6K3Tw9yQPUg2ka5g==|nimbalyst-npm-blake3-wasm-2.1.5.tgz"
 	"bluebird@3.7.2|sha512-XpNj6GDQzdfW+r2Wnn7xiSAd7TM3jzkxGXBGTtWKuSXv1xUV+azxAm8jdWZN06QTQk+2N2XB9jRDkvbmQmcRtg==|nimbalyst-npm-bluebird-3.7.2.tgz"
 	"bmp-ts@1.0.9|sha512-cTEHk2jLrPyi+12M3dhpEbnnPOsaZuq7C45ylbbQIiWgDFZq4UVYPEY5mlqjvsj/6gJv9qX5sa+ebDzLXT28Vw==|nimbalyst-npm-bmp-ts-1.0.9.tgz"
-	"body-parser@1.20.8|sha512-JNcyFQ64OiijEkPzUBTCe+hyPXUD/3LEldGQ6iF5LR1w00mx9o7xtDWHXBY2iItjdCFGoilOLNQbH943ut7pHA==|nimbalyst-npm-body-parser-1.20.8.tgz"
-	"body-parser@2.3.0|sha512-2cGmJupaNgg+QUwVLAucDuWuoMZ6EX9iHDRswZ5lsNYEmwPaRknMPCLZz07yTzVq/83p4o/wzbDZbBrTvGGTIw==|nimbalyst-npm-body-parser-2.3.0.tgz"
+	"body-parser@2.4.0|sha512-Ifk1KcLrxaGt1occQagQNFNNOqRt1LFuehEnHHzB8Z6cRgIxRU1TBaiIsUiCdA+gy5PL7Y1IX31DNKkRmxtXjQ==|nimbalyst-npm-body-parser-2.4.0.tgz"
 	"boolean@3.2.0|sha512-d0II/GO9uf9lfUHH2BQsjxzRJZBdsjgsBiW4BvhWk/3qoKwQFjIDVN19PfX8F2D/r9PCMTtLWjYVCFrpeYUzsw==|nimbalyst-npm-boolean-3.2.0.tgz"
 	"brace-expansion@1.1.21|sha512-9zeA+KLZNNzglF2TPKRQEDyx6Yby7daAkuy8MiPzpXPsYDWi/DRM8jmwUDxokQjYqBpv5DgPiwD4h4ZZSy1Ujw==|nimbalyst-npm-brace-expansion-1.1.21.tgz"
 	"brace-expansion@2.1.7|sha512-uZbew1NqdmPDTMJ8ah1y+b+9QEJrfkXFk3RcTQw3X0jW/xRUvFKsg1CfQdSYGdTbXZWExtU3J3ccxtnfw1Fi0g==|nimbalyst-npm-brace-expansion-2.1.7.tgz"
@@ -518,7 +515,6 @@ NIMBALYST_NPM_COMMON=(
 	"bufferutil@4.1.0|sha512-ZMANVnAixE6AWWnPzlW2KpUrxhm9woycYvPOo67jWHyFowASTEd9s+QN1EIMsSDtwhIxN4sWE1jotpuDUIgyIw==|nimbalyst-npm-bufferutil-4.1.0.tgz"
 	"builder-util-runtime@9.7.0|sha512-g/kR520giAFYkSXTzcmF3kqQq7wi8F6N6SzeDgZrqTBN+VHdmgWOyTdD1yD7AATDId/yXLvuP34CxW46/BwCdw==|nimbalyst-npm-builder-util-runtime-9.7.0.tgz"
 	"builder-util@26.15.3|sha512-q2hn7Mbo2nFNkVekPiHFx6Nfo3hURmES3tfBn+k5Pqxl2RkmP3QGqZUhH/q9Pch/4G05NRhPjDlVj1O8q4Txvw==|nimbalyst-npm-builder-util-26.15.3.tgz"
-	"bundle-name@4.1.0|sha512-tjwM5exMg6BGRI+kNmTntNsvdZS1X8BFYS6tnJ2hdH0kVxM6/eVZ2xy+FqStSWvYmtfFMDLIxurorHwDKfDz5Q==|nimbalyst-npm-bundle-name-4.1.0.tgz"
 	"bundle-require@5.1.0|sha512-3WrrOuZiyaaZPWiEt4G3+IffISVC9HYlWueJEBWED4ZH4aIAC2PnkdnuRrR94M+w6yGWn4AglWtJtBI8YqvgoA==|nimbalyst-npm-bundle-require-5.1.0.tgz"
 	"bytes@3.1.2|sha512-/Nf7TyzTx6S3yRJObOAV7956r8cr2+Oj8AC5dt8wSP3BQAoeX58NoHyCU8P8zGkNXStjTSi6fzO6F0pBdcYbEg==|nimbalyst-npm-bytes-3.1.2.tgz"
 	"bytestreamjs@2.0.1|sha512-U1Z/ob71V/bXfVABvNr/Kumf5VyeQRBEm6Txb0PQ6S7V5GpBM3w4Cbqz/xPDicR5tN0uvDifng8C+5qECeGwyQ==|nimbalyst-npm-bytestreamjs-2.0.1.tgz"
@@ -580,12 +576,11 @@ NIMBALYST_NPM_COMMON=(
 	"confbox@0.1.8|sha512-RMtmw0iFkeR4YV+fUOSucriAQNb9g8zFR52MWCtl+cCZOFRNL6zeB395vPzFhEjjn4fMxXudmELnl/KF/WrK6w==|nimbalyst-npm-confbox-0.1.8.tgz"
 	"confbox@0.2.4|sha512-ysOGlgTFbN2/Y6Cg3Iye8YKulHw+R2fNXHrgSmXISQdMnomY6eNDprVdW9R5xBguEqI954+S6709UyiO7B+6OQ==|nimbalyst-npm-confbox-0.2.4.tgz"
 	"consola@3.4.2|sha512-5IKcdX0nnYavi6G7TtOhwkYzyjfJlatbjMjuLSfE2kYT5pMDOilZ4OvMhi637CcDICTmz3wARPoyhqyX1Y+XvA==|nimbalyst-npm-consola-3.4.2.tgz"
-	"content-disposition@0.5.4|sha512-FveZTNuGw04cxlAiWbzi6zTAL/lhehaWbTtgluJh4/E95DqMwTmha3KZN1aAWA8cFIhHzMZUvLevkw5Rqk+tSQ==|nimbalyst-npm-content-disposition-0.5.4.tgz"
 	"content-disposition@1.1.0|sha512-5jRCH9Z/+DRP7rkvY83B+yGIGX96OYdJmzngqnw2SBSxqCFPd0w2km3s5iawpGX8krnwSGmF0FW5Nhr0Hfai3g==|nimbalyst-npm-content-disposition-1.1.0.tgz"
 	"content-type@1.0.5|sha512-nTjqfcBFEipKdXCv4YDQWCfmcLZKm81ldF0pAopTvyrFGVbcR6P/VAAd5G7N+0tTr8QqiU0tFadD6FK4NtJwOA==|nimbalyst-npm-content-type-1.0.5.tgz"
 	"content-type@2.0.0|sha512-j/O/d7GcZCyNl7/hwZAb606rzqkyvaDctLmckbxLzHvFBzTJHuGEdodATcP3yIRoDrLHkIATJuvzbFlp/ki2cQ==|nimbalyst-npm-content-type-2.0.0.tgz"
+	"content-type@2.1.0|sha512-mj7UPXE0jaqaOsukNZRUEfEi2AcL7C/vwmwcHV0O97eO1E1pxBZuyjlZrx5seTaNBg1U6+o35wpa35Qfcc+7ag==|nimbalyst-npm-content-type-2.1.0.tgz"
 	"convert-source-map@2.0.0|sha512-Kvp459HrV2FEJ1CAsi1Ku+MY3kasH19TFykTz2xWmMeq6bk2NU3XXvfJ+Q61m0xktWwt+1HSYf3JZsTms3aRJg==|nimbalyst-npm-convert-source-map-2.0.0.tgz"
-	"cookie-signature@1.0.7|sha512-NXdYc3dLr47pBkpUCHtKSwIOQXLVn8dZEuywboCOJY/osA0wFSLlSawr3KN8qXJEyX66FcONTH8EIlVuK0yyFA==|nimbalyst-npm-cookie-signature-1.0.7.tgz"
 	"cookie-signature@1.2.2|sha512-D76uU73ulSXrD1UXF4KE2TMxVVwhsnCgfAyTg9k8P6KGZjlXKrOLe4dJQKI3Bxi5wjesZoFXJWElNWBjPZMbhg==|nimbalyst-npm-cookie-signature-1.2.2.tgz"
 	"cookie@0.7.2|sha512-yki5XnKuf750l50uGTllt6kKILY4nQ1eNIQatoXEByZ5dWgnKqbnqmTrBE5B4N7lrMJKQ2ytWMiTO2o0v6Ew/w==|nimbalyst-npm-cookie-0.7.2.tgz"
 	"cookie@1.1.1|sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ==|nimbalyst-npm-cookie-1.1.1.tgz"
@@ -653,7 +648,6 @@ NIMBALYST_NPM_COMMON=(
 	"dayjs@1.11.23|sha512-QDTCU0M0MxR3hQfnlDJfwekQiaanm1ubOD231u73WBckQ/fsamwRLiE2GBz6D3a/xF1NgfiDLJjXBa1hYOYTtQ==|nimbalyst-npm-dayjs-1.11.23.tgz"
 	"de-indent@1.0.2|sha512-e/1zu3xH5MQryN2zdVaF0OrdNLUbvWxzMbi+iNA6Bky7l1RoP8a2fIbRocyHclXt/arDrrR6lL3TqFD9pMQTsg==|nimbalyst-npm-de-indent-1.0.2.tgz"
 	"debounce-fn@4.0.0|sha512-8pYCQiL9Xdcg0UPSD3d+0KMlOjp+KGU5EPwYddgzQ7DATsg4fuUDjQtsYLmWjnk2obnNHgV3vE2Y4jejSOJVBQ==|nimbalyst-npm-debounce-fn-4.0.0.tgz"
-	"debug@2.6.9|sha512-bC7ElrdJaJnPbAP+1EotYvqZsb3ecl5wi6Bfi6BJTUcNowp6cvspg0jXznRTKDjm/E7AdgFBVeAPVMNcKGsHMA==|nimbalyst-npm-debug-2.6.9.tgz"
 	"debug@4.4.3|sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==|nimbalyst-npm-debug-4.4.3.tgz"
 	"decamelize@1.2.0|sha512-z2S+W9X73hAUUki+N+9Za2lBlun89zigOyGrsax+KUQ6wKW4ZoWpEYBkGhQjwAjjDCkWxhY0VKEhk8wzY7F5cA==|nimbalyst-npm-decamelize-1.2.0.tgz"
 	"decimal.js-light@2.5.1|sha512-qIMFpTMZmny+MMIitAB6D7iVPEorVw6YQRWkvarTkT4tBeSLLiHzcwj6q0MmYSFCiVpiqPJTJEYIrpcPzVEIvg==|nimbalyst-npm-decimal.js-light-2.5.1.tgz"
@@ -661,17 +655,13 @@ NIMBALYST_NPM_COMMON=(
 	"decode-named-character-reference@1.3.0|sha512-GtpQYB283KrPp6nRw50q3U9/VfOutZOe103qlN7BPP6Ad27xYnOIWv4lPzo8HCAL+mMZofJ9KEy30fq6MfaK6Q==|nimbalyst-npm-decode-named-character-reference-1.3.0.tgz"
 	"decompress-response@6.0.0|sha512-aW35yZM6Bb/4oJlZncMH2LCoZtJXTRxES17vE3hoRiowU2kWHaJKFkSBDnDR+cm9J+9QhXmREyIfv0pji9ejCQ==|nimbalyst-npm-decompress-response-6.0.0.tgz"
 	"deep-is@0.1.4|sha512-oIPzksmTg4/MriiaYGO+okXDT7ztn/w3Eptv/+gSIdMdKsJo0u4CfYNFJPy+4SKMuCqGw2wxnA+URMg3t8a/bQ==|nimbalyst-npm-deep-is-0.1.4.tgz"
-	"default-browser-id@5.0.1|sha512-x1VCxdX4t+8wVfd1so/9w+vQ4vx7lKd2Qp5tDRutErwmR85OgmfX7RlLRMWafRMY7hbEiXIbudNrjOAPa/hL8Q==|nimbalyst-npm-default-browser-id-5.0.1.tgz"
-	"default-browser@5.5.0|sha512-H9LMLr5zwIbSxrmvikGuI/5KGhZ8E2zH3stkMgM5LpOWDutGM2JZaj460Udnf1a+946zc7YBgrqEWwbk7zHvGw==|nimbalyst-npm-default-browser-5.5.0.tgz"
 	"defer-to-connect@2.0.1|sha512-4tvttepXG1VaYGrRibk5EwJd1t4udunSOVMdLSAL6mId1ix438oPwPZMALY41FCijukO1L0twNcGsdzS7dHgDg==|nimbalyst-npm-defer-to-connect-2.0.1.tgz"
 	"define-data-property@1.1.4|sha512-rBMvIzlpA8v6E+SJZoo++HAYqsLrkg7MSfIinMPFhmkorw7X+dOXVJQs+QT69zGkzMyfDnIMN2Wid1+NbL3T+A==|nimbalyst-npm-define-data-property-1.1.4.tgz"
-	"define-lazy-prop@3.0.0|sha512-N+MeXYoqr3pOgn8xfyRPREN7gHakLYjhsHhWGT3fWAiL4IkAt0iDw14QiiEm2bE30c5XX5q0FtAA3CK5f9/BUg==|nimbalyst-npm-define-lazy-prop-3.0.0.tgz"
 	"define-properties@1.2.1|sha512-8QmQKqEASLd5nx0U1B1okLElbUuuttJ/AnYmRXbbbGDWh6uS208EjD4Xqq/I9wK7u0v6O08XhTWnt5XtEbR6Dg==|nimbalyst-npm-define-properties-1.2.1.tgz"
 	"delaunator@5.1.0|sha512-AGrQ4QSgssa1NGmWmLPqN5NY2KajF5MqxetNEO+o0n3ZwZZeTmt7bBnvzHWrmkZFxGgr4HdyFgelzgi06otLuQ==|nimbalyst-npm-delaunator-5.1.0.tgz"
 	"delayed-stream@1.0.0|sha512-ZySD7Nf91aLB0RxL4KGrKHBXl7Eds1DAmEdcoVawXnLD7SDhpNgtuII2aAkg7a7QS41jxPSZ17p4VdGnMHk3MQ==|nimbalyst-npm-delayed-stream-1.0.0.tgz"
 	"depd@2.0.0|sha512-g7nH6P6dyDioJogAAGprGpCtVImJhpPk/roCzdb3fIh61/s/nPsfR6onyMwkCAR/OlC3yBC0lESvUoQEAssIrw==|nimbalyst-npm-depd-2.0.0.tgz"
 	"dequal@2.0.3|sha512-0je+qPKHEMohvfRTCEo3CrPG6cAzAYgmzKyxRiYSSDkS6eGJdyVJm7WaYA5ECaAD9wLB2T4EEeymA5aFVcYXCA==|nimbalyst-npm-dequal-2.0.3.tgz"
-	"destroy@1.2.0|sha512-2sJGJTaXIIaR1w4iJSNoN0hnMY7Gpc/n8D4qSCJw8QqFWXf7cuAgnEHxBpweaVcPevC2l3KpjYCx3NypQQgaJg==|nimbalyst-npm-destroy-1.2.0.tgz"
 	"detect-libc@2.1.2|sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==|nimbalyst-npm-detect-libc-2.1.2.tgz"
 	"detect-node-es@1.1.0|sha512-ypdmJU/TbBby2Dxibuv7ZLW3Bs1QEmM7nHjEANfohJLvE0XVujisn1qPJcZxg+qDucsr+bP6fLD1rPS3AhJ7EQ==|nimbalyst-npm-detect-node-es-1.1.0.tgz"
 	"detect-node@2.1.0|sha512-T0NIuQpnTvFDATNuHN5roPwSBG83rFsuO+MXXH9/3N1eFbn4wcPjttvjMLEPWJ0RGUYgQE7cGgS3tNxbqCGM7g==|nimbalyst-npm-detect-node-2.1.0.tgz"
@@ -687,7 +677,7 @@ NIMBALYST_NPM_COMMON=(
 	"dmg-builder@26.15.3|sha512-O3zJUFUYHJKgzPqioHxfxzBzlSC1eXCSr79gMSBKBP5AgjjpmrydMsMLotEg9fAJF36vdUncb+4ndRNxoPdlSQ==|nimbalyst-npm-dmg-builder-26.15.3.tgz"
 	"dom-accessibility-api@0.5.16|sha512-X7BJ2yElsnOJ30pZF4uIIDfBEVgF4XEBxL9Bxhy6dnrm5hkzqmsWHGTiHqRiITNhMyFLyAiWndIJP7Z1NTteDg==|nimbalyst-npm-dom-accessibility-api-0.5.16.tgz"
 	"dom-accessibility-api@0.6.3|sha512-7ZgogeTnjuHbo+ct10G9Ffp0mif17idi0IyWNVA/wcwcm7NPOD/WEHVP3n7n3MhXqxoIYm8d6MuZohYWIZ4T3w==|nimbalyst-npm-dom-accessibility-api-0.6.3.tgz"
-	"dompurify@3.4.14|sha512-dVoH9z+MY+C9IilgGCk3YfFqjLi3fChm2OiKJMzh6axrJ5qwxqWaZamgmHrpv22CN/KdbZJuGEGgfQoL00LTdg==|nimbalyst-npm-dompurify-3.4.14.tgz"
+	"dompurify@3.4.17|sha512-B/pSlYVHQ58kqISD/yDjuJ1yfzI34m1gF4lAod2bwSRhiN4K5Cl3H8Af7hqB2PmTL911tdEudnnXn5FnhRoz0w==|nimbalyst-npm-dompurify-3.4.17.tgz"
 	"dot-prop@6.0.1|sha512-tE7ztYzXHIeyvc7N+hR3oi7FIbf/NIjVP9hmAt3yMXzrQ072/fpjGLx2GxNxGxUl5V73MEqYzioOMoVhGMJ5cA==|nimbalyst-npm-dot-prop-6.0.1.tgz"
 	"dotenv-expand@11.0.7|sha512-zIHwmZPRshsCdpMDyVsqGmgyP0yT8GAgXUnkdAoJisxvf33k7yO6OuoKmcTGuXPWSsm8Oh88nZicRLA9Y0rUeA==|nimbalyst-npm-dotenv-expand-11.0.7.tgz"
 	"dotenv@16.6.1|sha512-uBq4egWHTcTt33a72vpSG0z3HnPuIl6NqYcTrKEg2azoEyl2hpW0zqlxysq2pK9HlDIHyHyakeYaYnSAwd8bow==|nimbalyst-npm-dotenv-16.6.1.tgz"
@@ -704,7 +694,7 @@ NIMBALYST_NPM_COMMON=(
 	"electron-updater@6.8.9|sha512-ZhVxM9iGONUpZGI1FxdMRgJjUFXi7AYGVa5PwKlO1tV1/4zDxQmfKpXOHVztKrd6L9rLcFjERvi1Mf2vxyTkig==|nimbalyst-npm-electron-updater-6.8.9.tgz"
 	"electron-vite@4.0.1|sha512-QqacJbA8f1pmwUTqki1qLL5vIBaOQmeq13CZZefZ3r3vKVaIoC7cpoTgE+KPKxJDFTax+iFZV0VYvLVWPiQ8Aw==|nimbalyst-npm-electron-vite-4.0.1.tgz"
 	"electron-winstaller@5.4.0|sha512-bO3y10YikuUwUuDUQRM4KfwNkKhnpVO7IPdbsrejwN9/AABJzzTQ4GeHwyzNSrVO+tEH3/Np255a3sVZpZDjvg==|nimbalyst-npm-electron-winstaller-5.4.0.tgz"
-	"electron@43.7.0|sha512-m98FUehwnoo6q2D9Mr+n602Natb2CRFeKD81GhTdJlKh/Iyud0R1X8hChjpaMBLSsIX9r2ZEFnz0sdIALiO9ZQ==|nimbalyst-npm-electron-43.7.0.tgz"
+	"electron@45.4.1|sha512-DjsJ/eQhovkjf1vYFFyh5GB8NMx+L5bdYaonvGOlWselg3DQ0fwIF0N/+2hrPsoS4whmmNswh21ym/8dgt1y5Q==|nimbalyst-npm-electron-45.4.1.tgz"
 	"elkjs@0.11.1|sha512-zxxR9k+rx5ktMwT/FwyLdPCrq7xN6e4VGGHH8hA01vVYKjTFik7nHOxBnAYtrgYUB1RpAiLvA1/U2YraWxyKKg==|nimbalyst-npm-elkjs-0.11.1.tgz"
 	"emoji-regex@10.6.0|sha512-toUI84YS5YmxW219erniWD0CIVOo46xGKColeNQRgOzDorgBi1v4D71/OFzgD9GO2UGKIv1C3Sp8DAn0+j5w7A==|nimbalyst-npm-emoji-regex-10.6.0.tgz"
 	"emoji-regex@8.0.0|sha512-MSjYzcWNOA0ewAHpz0MxpYFvwg6yjy1NG3xteoqz644VCo/RPgnr1/GGt+ic3iJTzQ8Eu3TdM14SawnVUmGE6A==|nimbalyst-npm-emoji-regex-8.0.0.tgz"
@@ -762,7 +752,6 @@ NIMBALYST_NPM_COMMON=(
 	"exponential-backoff@3.1.3|sha512-ZgEeZXj30q+I0EN+CbSSpIyPaJ5HVQD18Z1m+u1FXbAeT94mr1zw50q4q6jiiC447Nl/YTcIYSAftiGqetwXCA==|nimbalyst-npm-exponential-backoff-3.1.3.tgz"
 	"express-rate-limit@7.5.1|sha512-7iN8iPMDzOMHPUYllBEsQdWVB6fPDMPqwjBaFrgr4Jgr/+okjvzAy+UHlYYL/Vs0OsOrMkwS6PJDkFlJwoxUnw==|nimbalyst-npm-express-rate-limit-7.5.1.tgz"
 	"express-rate-limit@8.5.2|sha512-5Kb34ipNX694DH48vN9irak1Qx30nb0PLYHXfJgw4YEjiC3ZEmZJhwOp+VfiCYwFzvFTdB9QkArYS5kXa2cx2A==|nimbalyst-npm-express-rate-limit-8.5.2.tgz"
-	"express@4.22.3|sha512-Bdcs4+3qlpVlx2NRn6fgX2Ue2/gGRaPeawebgclM0ERSCqDpA+owF1fdPwjJUTAJWMTuAaxjDf+hzb0/4eKvvw==|nimbalyst-npm-express-4.22.3.tgz"
 	"express@5.2.1|sha512-hIS4idWWai69NezIdRt2xFVofaF4j+6INOpJlVOLDO8zXGpUVEVzIYk12UUi2JzjEzWL3IOAxcTubgz9Po0yXw==|nimbalyst-npm-express-5.2.1.tgz"
 	"exsolve@1.0.8|sha512-LmDxfWXwcTArk8fUEnOfSZpHOJ6zOMUJKOtFLFqJLoKJetuQG874Uc7/Kki7zFLzYybmZhp1M7+98pfMqeX8yA==|nimbalyst-npm-exsolve-1.0.8.tgz"
 	"extend@3.0.2|sha512-fjquC59cD7CyW6urNXK0FBufkZcoiGG80wTuPujX590cB5Ttln20E2UB4S/WARVqhXffZl2LNgS+gQdPIIim/g==|nimbalyst-npm-extend-3.0.2.tgz"
@@ -773,7 +762,7 @@ NIMBALYST_NPM_COMMON=(
 	"fast-json-stable-stringify@2.1.0|sha512-lhd/wF+Lk98HZoTCtlVraHtfh5XYijIjalXck7saUtuanSDyLMxnHhSXEDJqHxD7msR8D0uCmqlkwjCV8xvwHw==|nimbalyst-npm-fast-json-stable-stringify-2.1.0.tgz"
 	"fast-levenshtein@2.0.6|sha512-DCXu6Ifhqcks7TZKY3Hxp3y6qphY5SJZmrWMDrKcERSOXWQdMhU9Ig/PYrzyw/ul9jOIyh0N4M0tbC5hodg8dw==|nimbalyst-npm-fast-levenshtein-2.0.6.tgz"
 	"fast-sha256@1.3.0|sha512-n11RGP/lrWEFI/bWdygLxhI+pVeo1ZYIVwvvPkW7azl/rOy+F3HYRZ2K5zeE9mmkhQppyv9sQFx0JM9UabnpPQ==|nimbalyst-npm-fast-sha256-1.3.0.tgz"
-	"fast-uri@3.1.6|sha512-7Ical1vFEMr0onbVzEDIreM22I4khW+fzyQPwvAFWBp1iwdshSZRsL4jjRvPG9JP1uiqMHRto+YU6R2/CzDz5Q==|nimbalyst-npm-fast-uri-3.1.6.tgz"
+	"fast-uri@3.1.9|sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==|nimbalyst-npm-fast-uri-3.1.9.tgz"
 	"fastdom@1.0.12|sha512-LB+xjSTEbjHE1cWsxu+tN2Xqr1kpi+V9aADI7sVM5ZMaXyYGPHULQMzpJMYqOTULK/73pUkWVzzObFRBkPr+hg==|nimbalyst-npm-fastdom-1.0.12.tgz"
 	"fastq@1.20.1|sha512-GGToxJ/w1x32s/D2EKND7kTil4n8OVk/9mycTc4VDza13lOvpUZTGX3mFSCtV9ksdGBVzvsyAVLM6mHFThxXxw==|nimbalyst-npm-fastq-1.20.1.tgz"
 	"fault@1.0.4|sha512-CJ0HCB5tL5fYTEA7ToAq5+kTwd++Borf1/bifxd9iT70QcXr4MRrO3Llf8Ifs70q+SJcGHFtnIE/Nw6giCtECA==|nimbalyst-npm-fault-1.0.4.tgz"
@@ -786,7 +775,6 @@ NIMBALYST_NPM_COMMON=(
 	"file-type@21.3.4|sha512-Ievi/yy8DS3ygGvT47PjSfdFoX+2isQueoYP1cntFW1JLYAuS4GD7NUPGg4zv2iZfV52uDyk5w5Z0TdpRS6Q1g==|nimbalyst-npm-file-type-21.3.4.tgz"
 	"filelist@1.0.6|sha512-5giy2PkLYY1cP39p17Ech+2xlpTRL9HLspOfEgm0L6CwBXBTgsK5ou0JtzYuepxkaQ/tvhCFIJ5uXo0OrM2DxA==|nimbalyst-npm-filelist-1.0.6.tgz"
 	"fill-range@7.1.1|sha512-YsGpe3WHLK8ZYi4tWDg2Jy3ebRz2rXowDxnld4bkQB00cc/1Zw9AWnC0i9ztDJitivtQvaI9KaLyKrc+hBW0yg==|nimbalyst-npm-fill-range-7.1.1.tgz"
-	"finalhandler@1.3.2|sha512-aA4RyPcd3badbdABGDuTXCMTtOneUCAYH/gxoYRTZlIJdF0YPWuGqiAsIrhNnnqdXGswYk6dGujem4w80UJFhg==|nimbalyst-npm-finalhandler-1.3.2.tgz"
 	"finalhandler@2.1.1|sha512-S8KoZgRZN+a5rNwqTxlZZePjT/4cnm0ROV70LedRHZ0p8u9fRID0hJUZQpkKLzro8LfmC8sx23bY6tVNxv8pQA==|nimbalyst-npm-finalhandler-2.1.1.tgz"
 	"find-up@3.0.0|sha512-1yD6RmLI1XBfxugvORwlck6f75tYL+iR0jqwsOrOxMZyGYqUuDhJ0l4AXdO1iX/FTs9cBAMEk1gWSEx1kSbylg==|nimbalyst-npm-find-up-3.0.0.tgz"
 	"find-up@4.1.0|sha512-PpOwAdQ/YlXQ2vj8a3h8IipDuYRi3wceVQQGYWxNINccq40Anw7BlsEXCMbt1Zt+OLA6Fq9suIpIWD0OsnISlw==|nimbalyst-npm-find-up-4.1.0.tgz"
@@ -806,7 +794,6 @@ NIMBALYST_NPM_COMMON=(
 	"forwarded@0.2.0|sha512-buRG0fpBtRHSTCOASe6hD258tEubFoRLb4ZNA6NxMVHNw2gOcwHo9wyablzMzOA5z9xA9L1KNjk/Nt6MT9aYow==|nimbalyst-npm-forwarded-0.2.0.tgz"
 	"fraction.js@5.3.4|sha512-1X1NTtiJphryn/uLQz3whtY6jK3fTqoE3ohKs0tT+Ujr1W59oopxmoEh7Lu5p6vBaPbgoM0bzveAW4Qi5RyWDQ==|nimbalyst-npm-fraction.js-5.3.4.tgz"
 	"fractional-indexing@3.2.0|sha512-PcOxmqwYCW7O2ovKRU8OoQQj2yqTfEB/yeTYk4gPid6dN5ODRfU1hXd9tTVZzax/0NkO7AxpHykvZnT1aYp/BQ==|nimbalyst-npm-fractional-indexing-3.2.0.tgz"
-	"fresh@0.5.2|sha512-zJ2mQYM18rEFOudeV4GShTGIQ7RbzA7ozbU9I/XBpm7kqgMywgmylMwXHxZJmkVoYkna9d2pVXVXPdYTP9ej8Q==|nimbalyst-npm-fresh-0.5.2.tgz"
 	"fresh@2.0.0|sha512-Rx/WycZ60HOaqLKAi6cHRKKI7zxWbJ31MhntmtwMoaTeF7XFH9hhBp8vITaMidfljRQ6eYWCKkaTK+ykVJHP2A==|nimbalyst-npm-fresh-2.0.0.tgz"
 	"front-matter@4.0.2|sha512-I8ZuJ/qG92NWX8i5x1Y8qyj3vizhXS31OxjKDu3LKP+7/qBgfIKValiZIEwoVoJKUHlhWtYrktkxV1XsX+pPlg==|nimbalyst-npm-front-matter-4.0.2.tgz"
 	"fs-extra@10.1.0|sha512-oRXApq54ETRj4eMiFzGnHWGy+zo5raudjuxN0b8H7s/RU2oW0Wvsx9O0ACRN/kRq9E8Vu/ReskGB5o3ji+FzHQ==|nimbalyst-npm-fs-extra-10.1.0.tgz"
@@ -870,7 +857,7 @@ NIMBALYST_NPM_COMMON=(
 	"highlight.js@10.7.3|sha512-tzcUFauisWKNHaRkN4Wjl/ZA07gENAjFl3J/c480dprkGTg5EQstgaNFqBfUqCq54kZRIEcreTsAgF/m2quD7A==|nimbalyst-npm-highlight.js-10.7.3.tgz"
 	"highlight.js@11.11.1|sha512-Xwwo44whKBVCYoliBQwaPvtd/2tYFkRQtXDWj1nackaV2JPXx3L0+Jvd8/qCJ2p+ML0/XVkJ2q+Mr+UVdpJK5w==|nimbalyst-npm-highlight.js-11.11.1.tgz"
 	"highlightjs-vue@1.0.0|sha512-PDEfEF102G23vHmPhLyPboFCD+BkMGu+GuJe2d9/eH4FsCwvgBpnc9n0pGE+ffKdph38s6foEZiEjdgHdzp+IA==|nimbalyst-npm-highlightjs-vue-1.0.0.tgz"
-	"hono@4.13.7|sha512-c8/gF9ac8Y78/agExVocyLevgR+JlpNB444Py0FSX8pJoPdYUfUzRcXtYEYGwt6l19qIlVZPN5Mfsw9jFShmQQ==|nimbalyst-npm-hono-4.13.7.tgz"
+	"hono@4.13.16|sha512-AOLOEhvrV+iH92xXCnFr/5+3KjPKcI3xP63XJtX5spAnkznPdHijlIsUTpi7/9EhWqrTCekw5c5zh1K+YsVw7A==|nimbalyst-npm-hono-4.13.16.tgz"
 	"hosted-git-info@4.1.0|sha512-kyCuEOWjJqZuDbRHzL8V93NzQhwIB71oFWSyzVo+KPZI+pnQPPxucdkrOZvkLRnrf5URsQM+IJ09Dw29cRALIA==|nimbalyst-npm-hosted-git-info-4.1.0.tgz"
 	"html-encoding-sniffer@4.0.0|sha512-Y22oTqIU4uuPgEemfz7NDJz6OeKf12Lsu+QC+s3BVpda64lTiMYCyGwg5ki4vFxkMwQdeZDl2adZoqUgdFuTgQ==|nimbalyst-npm-html-encoding-sniffer-4.0.0.tgz"
 	"html-encoding-sniffer@6.0.0|sha512-CV9TW3Y3f8/wT0BRFc1/KAVQ3TUHiXmaAb6VW9vtiMFf7SLoMd1PdAc4W3KFOFETBJUb90KatHqlsZMWV+R9Gg==|nimbalyst-npm-html-encoding-sniffer-6.0.0.tgz"
@@ -883,9 +870,9 @@ NIMBALYST_NPM_COMMON=(
 	"http2-wrapper@1.0.3|sha512-V+23sDMr12Wnz7iTcDeJr3O6AIxlnvT/bmaAAAP/Xda35C90p9599p0F1eHR/N1KILWSoWVAiOMFjBBXaXSMxg==|nimbalyst-npm-http2-wrapper-1.0.3.tgz"
 	"https-proxy-agent@7.0.6|sha512-vK9P5/iUfdl95AI+JVyUuIcVtd4ofvtrOr3HNtM2yxC9bnMbEdp3x01OhQNnjb8IJYi38VlTE3mBXwcfvywuSw==|nimbalyst-npm-https-proxy-agent-7.0.6.tgz"
 	"humanize-ms@1.2.1|sha512-Fl70vYtsAFb/C06PTS9dZBo7ihau+Tu/DNCk/OyHhea07S+aeMWpFFkUaXRa8fI+ScZbEI8dfSxwY7gxZ9SAVQ==|nimbalyst-npm-humanize-ms-1.2.1.tgz"
-	"iconv-lite@0.4.24|sha512-v3MXnZAcvnywkTUEZomIActle7RXXeedOR31wwl7VlyoXO4Qi9arvSenNQWne1TcRwhCL1HwLI21bEqdpj8/rA==|nimbalyst-npm-iconv-lite-0.4.24.tgz"
 	"iconv-lite@0.6.3|sha512-4fCk79wshMdzMp2rH06qWrJE4iolqLhCUH+OiuIgU++RB0+94NlDL81atO7GX55uUKueo0txHNtvEyI6D7WdMw==|nimbalyst-npm-iconv-lite-0.6.3.tgz"
 	"iconv-lite@0.7.2|sha512-im9DjEDQ55s9fL4EYzOAv0yMqmMBSZp6G0VvFyTMPKWxiSBHUj9NW/qqLmXUwXrrM7AvqSlTCfvqRb0cM8yYqw==|nimbalyst-npm-iconv-lite-0.7.2.tgz"
+	"iconv-lite@0.7.3|sha512-IKXpvIzjnC9XTAUbVBcMfGS0EPaIXtW6v+zr+RRp+hqULEpo0owZax6wyRwPOJbWbzjYspQwusTsfVr0ifh4uQ==|nimbalyst-npm-iconv-lite-0.7.3.tgz"
 	"ieee754@1.2.1|sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==|nimbalyst-npm-ieee754-1.2.1.tgz"
 	"ignore@5.3.2|sha512-hsBTNUqQTDwkWtcdYI2i06Y/nUBEsNEDJKjWdigLvegy8kDuJAS8uRlpkkcQpyEXL0Z/pjDy5HBmMjRCJ2gq+g==|nimbalyst-npm-ignore-5.3.2.tgz"
 	"ignore@7.0.5|sha512-Hs59xBNfUIunMFgWAbGX5cq6893IbWg4KnrjbYwX3tx0ztorVgTDA6B2sxf8ejHJ4wz8BqGUMYlnzNBer5NvGg==|nimbalyst-npm-ignore-7.0.5.tgz"
@@ -903,7 +890,7 @@ NIMBALYST_NPM_COMMON=(
 	"inherits@2.0.4|sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==|nimbalyst-npm-inherits-2.0.4.tgz"
 	"inline-style-parser@0.2.7|sha512-Nb2ctOyNR8DqQoR0OwRG95uNWIC0C1lCgf5Naz5H6Ji72KZ8OcFZLz2P5sNgwlyoJ8Yif11oMuYs5pBQa86csA==|nimbalyst-npm-inline-style-parser-0.2.7.tgz"
 	"internmap@1.0.1|sha512-lDB5YccMydFBtasVtxnZ3MRBHuaoE8GKsppq+EchKL2U4nK/DmEpPHNH8MZe5HkMtpSiTSOZwfN0tzYjO/lJEw==|nimbalyst-npm-internmap-1.0.1.tgz"
-	"ip-address@10.5.0|sha512-R5SnVLJmgYYvf2F2ZgwSBnelz5G4q5AxIC277GDfUaNbrZKNANcBC7RHqYYePlszf4kBolVkJauG0ZjHHFh55g==|nimbalyst-npm-ip-address-10.5.0.tgz"
+	"ip-address@10.7.5|sha512-t2v0rkILYv9WXmSL7TpAaU3HXgaFYOPUcH3QHgwQ++gpJuH3bqyMy4Fvt/DJCTKwzH3Cf+bAp5W/mFL39KPLzA==|nimbalyst-npm-ip-address-10.7.5.tgz"
 	"ipaddr.js@1.9.1|sha512-0KI/607xoxSToH7GjN1FfSbLoU0+btTicjsQSWQlh/hZykN8KpmMf7uYwPW3R+akZ6R/w18ZlXSHBYXiYUPO3g==|nimbalyst-npm-ipaddr.js-1.9.1.tgz"
 	"is-alphabetical@1.0.4|sha512-DwzsA04LQ10FHTZuL0/grVDk4rFoVH1pjAToYwBrHSxcrBIGQuXrQMtD5U1b0U2XVgKZCTLLP8u2Qxqhy3l2Vg==|nimbalyst-npm-is-alphabetical-1.0.4.tgz"
 	"is-alphabetical@2.0.1|sha512-FWyyY60MeTNyeSRpkM2Iry0G9hpr7/9kD40mD/cGQEuilcZYS4okz8SN2Q6rLCJ8gbCt6fN+rC+6tMGS99LaxQ==|nimbalyst-npm-is-alphabetical-2.0.1.tgz"
@@ -913,19 +900,16 @@ NIMBALYST_NPM_COMMON=(
 	"is-core-module@2.16.1|sha512-UfoeMA6fIJ8wTYFEUjelnaGI67v6+N7qXJEvQuIGa99l4xsCruSYOVSQ0uPANn4dAzm8lkYPaKLrrijLq7x23w==|nimbalyst-npm-is-core-module-2.16.1.tgz"
 	"is-decimal@1.0.4|sha512-RGdriMmQQvZ2aqaQq3awNA6dCGtKpiDFcOzrTWrDAT2MiWrKQVPmxLGHl7Y2nNu6led0kEyoX0enY0qXYsv9zw==|nimbalyst-npm-is-decimal-1.0.4.tgz"
 	"is-decimal@2.0.1|sha512-AAB9hiomQs5DXWcRB1rqsxGUstbRroFOPPVAomNk/3XHR5JyEZChOyTWe2oayKnsSsr/kcGqF+z6yuH6HHpN0A==|nimbalyst-npm-is-decimal-2.0.1.tgz"
-	"is-docker@3.0.0|sha512-eljcgEDlEns/7AXFosB5K/2nCM4P7FQPkGc/DWLy5rmFEWvZayGrik1d9/QIY5nJ4f9YsVvBkA6kJpHn9rISdQ==|nimbalyst-npm-is-docker-3.0.0.tgz"
 	"is-extglob@2.1.1|sha512-SbKbANkN603Vi4jEZv49LeVJMn4yGwsbzZworEoyEiutsN3nJYdbO36zfhGJ6QEDpOZIFkDtnq5JRxmvl3jsoQ==|nimbalyst-npm-is-extglob-2.1.1.tgz"
 	"is-fullwidth-code-point@3.0.0|sha512-zymm5+u+sCsSWyD9qNaejV3DFvhCKclKdizYaJUuHA83RLjb7nSuGnddCHGv0hk+KY7BMAlsWeK4Ueg6EV6XQg==|nimbalyst-npm-is-fullwidth-code-point-3.0.0.tgz"
 	"is-glob@4.0.3|sha512-xelSayHH36ZgE7ZWhli7pW34hNbNl8Ojv5KVmkJD4hBdD3th8Tfk9vYasLM+mXWOZhFkgZfxhLSnrwRr4elSSg==|nimbalyst-npm-is-glob-4.0.3.tgz"
 	"is-hexadecimal@1.0.4|sha512-gyPJuv83bHMpocVYoqof5VDiZveEoGoFL8m3BXNb2VW8Xs+rz9kqO8LOQ5DH6EsuvilT1ApazU0pyl+ytbPtlw==|nimbalyst-npm-is-hexadecimal-1.0.4.tgz"
 	"is-hexadecimal@2.0.1|sha512-DgZQp241c8oO6cA1SbTEWiXeoxV42vlcJxgH+B3hi1AiqqKruZR3ZGF8In3fj4+/y/7rHvlOZLZtgJ/4ttYGZg==|nimbalyst-npm-is-hexadecimal-2.0.1.tgz"
-	"is-inside-container@1.0.0|sha512-KIYLCCJghfHZxqjYBE7rEy0OBuTd5xCHS7tHVgvCLkx7StIoaxwNW3hCALgEUjFfeRk+MG/Qxmp/vtETEF3tRA==|nimbalyst-npm-is-inside-container-1.0.0.tgz"
 	"is-number@7.0.0|sha512-41Cifkg6e8TylSpdtTpeLVMqvSBEVzTttHvERD741+pnZ8ANv0004MRL43QKPDlK9cGvNp6NZWZUBlbGXYxxng==|nimbalyst-npm-is-number-7.0.0.tgz"
 	"is-obj@2.0.0|sha512-drqDG3cbczxxEJRoOXcOjtdp1J/lyp1mNn0xaznRs8+muBhgQcrnbspox5X5fOw0HnMnbfDzvnEMEtqDEJEo8w==|nimbalyst-npm-is-obj-2.0.0.tgz"
 	"is-plain-obj@4.1.0|sha512-+Pgi+vMuUNkJyExiMBt5IlFoMyKnr5zhJ4Uspz58WOhBF5QoIZkFyNHIbBAtHwzVAgk5RtndVNsDRN61/mmDqg==|nimbalyst-npm-is-plain-obj-4.1.0.tgz"
 	"is-potential-custom-element-name@1.0.1|sha512-bCYeRA2rVibKZd+s2625gGnGF/t7DSqDs4dP7CrLA1m7jKWz6pps0LpYLJN8Q64HtmPKJ1hrN3nzPNKFEKOUiQ==|nimbalyst-npm-is-potential-custom-element-name-1.0.1.tgz"
 	"is-promise@4.0.0|sha512-hvpoI6korhJMnej285dSg6nu1+e6uxs7zG3BYAm5byqDsgJNWwxzM6z6iZiAgQR4TJ30JmBTOwqZUw3WlyH3AQ==|nimbalyst-npm-is-promise-4.0.0.tgz"
-	"is-wsl@3.1.0|sha512-UcVfVfaK4Sc4m7X3dUSoHoozQGBEFeDC+zVo06t98xe8CzHSZZBekNXH+tu0NalHolcJ/QAGqS46Hef7QXBIMw==|nimbalyst-npm-is-wsl-3.1.0.tgz"
 	"isarray@1.0.0|sha512-VLghIWNM6ELQzo7zwmcg0NmTVyWKYjvIeM83yjp0wRDTmUnrM678fQbcKBo6n2CJEF0szoG//ytg+TKla89ALQ==|nimbalyst-npm-isarray-1.0.0.tgz"
 	"isbinaryfile@4.0.10|sha512-iHrqe5shvBUcFbmZq9zOQHBoeOhZJu6RQGrDpBgenUm/Am+F3JM2MgQj+rK3Z601fzrL5gLZWtAPH2OBaSVcyw==|nimbalyst-npm-isbinaryfile-4.0.10.tgz"
 	"isbinaryfile@5.0.7|sha512-gnWD14Jh3FzS3CPhF0AxNOJ8CxqeblPTADzI38r0wt8ZyQl5edpy75myt08EG2oKvpyiqSqsx+Wkz9vtkbTqYQ==|nimbalyst-npm-isbinaryfile-5.0.7.tgz"
@@ -1014,7 +998,6 @@ NIMBALYST_NPM_COMMON=(
 	"matcher@3.0.0|sha512-OkeDaAZ/bQCxeFAozM55PKcKU0yJMPGifLwV4Qgjitu+5MoAfSQN4lsLJeXZ1b8w0x+/Emda6MZgXS1jvsapng==|nimbalyst-npm-matcher-3.0.0.tgz"
 	"math-intrinsics@1.1.0|sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==|nimbalyst-npm-math-intrinsics-1.1.0.tgz"
 	"mathjs@15.2.0|sha512-UAQzSVob9rNLdGpqcFMYmSu9dkuLYy7Lr2hBEQS5SHQdknA9VppJz3cy2KkpMzTODunad6V6cNv+5kOLsePLow==|nimbalyst-npm-mathjs-15.2.0.tgz"
-	"mcp-remote@0.1.38|sha512-w+JU4U3CfG29TawXR4JLNQ9d1Un5nT8AGI65f/juCaqUdF/V6fS7wE4o7xNPbB8X58o46hRXEJgYglQMAKQs4w==|nimbalyst-npm-mcp-remote-0.1.38.tgz"
 	"mdast-util-find-and-replace@3.0.2|sha512-Tmd1Vg/m3Xz43afeNxDIhWRtFZgM2VLyaf4vSTYwudTyeuTneoL3qtWMA5jeLyz/O1vDJmmV4QuScFCA2tBPwg==|nimbalyst-npm-mdast-util-find-and-replace-3.0.2.tgz"
 	"mdast-util-from-markdown@2.0.2|sha512-uZhTV/8NBuw0WHkPTrCqDOl0zVe1BIng5ZtHoDk49ME1qqcjYmmLmOf0gELgcRMxN4w2iuIeVso5/6QymSrgmA==|nimbalyst-npm-mdast-util-from-markdown-2.0.2.tgz"
 	"mdast-util-gfm-autolink-literal@2.0.1|sha512-5HVP2MKaP6L+G6YaxPNjuL0BPrq9orG3TsrZ9YXbA3vDw/ACI4MEsnoDpn6ZNm7GnZgtAcONJyPhOP8tNJQavQ==|nimbalyst-npm-mdast-util-gfm-autolink-literal-2.0.1.tgz"
@@ -1032,13 +1015,10 @@ NIMBALYST_NPM_COMMON=(
 	"mdast-util-to-markdown@2.1.2|sha512-xj68wMTvGXVOKonmog6LwyJKrYXZPvlwabaryTjLh9LuvovB/KAH+kvi8Gjj+7rJjsFi23nkUxRQv1KqSroMqA==|nimbalyst-npm-mdast-util-to-markdown-2.1.2.tgz"
 	"mdast-util-to-string@4.0.0|sha512-0H44vDimn51F0YwvxSJSm0eCDOJTRlmN0R1yBh4HLj9wiV1Dn0QoXGbvFAWj2hSItVTlCmBF1hqKlIyUBVFLPg==|nimbalyst-npm-mdast-util-to-string-4.0.0.tgz"
 	"mdn-data@2.27.1|sha512-9Yubnt3e8A0OKwxYSXyhLymGW4sCufcLG6VdiDdUGVkPhpqLxlvP5vl1983gQjJl3tqbrM731mjaZaP68AgosQ==|nimbalyst-npm-mdn-data-2.27.1.tgz"
-	"media-typer@0.3.0|sha512-dq+qelQ9akHpcOl/gUVRTxVIOkAJ1wR3QAvb4RsVjS8oVoFjDGTc679wJYmUmknUF5HwMLOgb5O+a3KxfWapPQ==|nimbalyst-npm-media-typer-0.3.0.tgz"
 	"media-typer@1.1.0|sha512-aisnrDP4GNe06UcKFnV5bfMNPBUw4jsLGaWwWfnH3v02GnBuXX2MCVn5RbrWo0j3pczUilYblq7fQ7Nw2t5XKw==|nimbalyst-npm-media-typer-1.1.0.tgz"
-	"merge-descriptors@1.0.3|sha512-gaNvAS7TZ897/rVaZ0nMtAyxNyi/pdbjbAwUpFQpN70GqnVfOiXpeUUMKRBmzXaSQ8DdTX4/0ms62r2K+hE6mQ==|nimbalyst-npm-merge-descriptors-1.0.3.tgz"
 	"merge-descriptors@2.0.0|sha512-Snk314V5ayFLhp3fkUREub6WtjBfPdCPY1Ln8/8munuLuiYhsABgBVWsozAG+MWMbVEvcdcpbi9R7ww22l9Q3g==|nimbalyst-npm-merge-descriptors-2.0.0.tgz"
 	"merge2@1.4.1|sha512-8q7VEgMJW4J8tcfVPy8g09NcQwZdbwFEqhe/WZkoIzjn/3TGDwtOCYtXGxA3O8tPzpczCCDgv+P2P5y00ZJOOg==|nimbalyst-npm-merge2-1.4.1.tgz"
 	"mermaid@11.17.2|sha512-V6K3C8EBdEsPFZXSKMJe6ppQOENxuHARr9GvHX4hh47lAbhMRD9qf4oEK7LoaRQxULMa80/qt5gHO73aCleBBg==|nimbalyst-npm-mermaid-11.17.2.tgz"
-	"methods@1.1.2|sha512-iclAHeNqNm68zFtnZ0e+1L2yUIdvzNoauKU4WBA3VvH/vPFieF7qfRlwUZU+DA9P9bPXIS90ulxoUoCH23sV2w==|nimbalyst-npm-methods-1.1.2.tgz"
 	"micromark-core-commonmark@2.0.3|sha512-RDBrHEMSxVFLg6xvnXmb1Ayr2WzLAWjeSATAoxwKYJV94TeNavgoIdA0a9ytzDSVzBy2YKFK+emCPOEibLeCrg==|nimbalyst-npm-micromark-core-commonmark-2.0.3.tgz"
 	"micromark-extension-gfm-autolink-literal@2.1.0|sha512-oOg7knzhicgQ3t4QCjCWgTmfNhvQbDDnJeVu9v81r7NltNCVmhPy1fJRX27pISafdjL+SVc4d3l48Gb6pbRypw==|nimbalyst-npm-micromark-extension-gfm-autolink-literal-2.1.0.tgz"
 	"micromark-extension-gfm-footnote@2.1.0|sha512-/yPhxI1ntnDNsiHtzLKYnE3vf9JZ6cAisqVDauhp4CEHxlb4uoOTxOCJ+9s51bIB8U1N1FJ1RXOKTIlD5B/gqw==|nimbalyst-npm-micromark-extension-gfm-footnote-2.1.0.tgz"
@@ -1073,7 +1053,6 @@ NIMBALYST_NPM_COMMON=(
 	"mime-db@1.54.0|sha512-aU5EJuIN2WDemCcAp2vFBfp/m4EAhWJnUNSSw0ixs7/kXbd6Pg64EmwJkNdFhB8aWt1sH2CTXrLxo/iAGV3oPQ==|nimbalyst-npm-mime-db-1.54.0.tgz"
 	"mime-types@2.1.35|sha512-ZDY+bPm5zTTF+YpCrAU9nK0UgICYPT0QtT1NZWFv4s++TNkcgVaT0g6+4R2uI4MjQjzysHB1zxuWL50hzaeXiw==|nimbalyst-npm-mime-types-2.1.35.tgz"
 	"mime-types@3.0.2|sha512-Lbgzdk0h4juoQ9fCKXW4by0UJqj+nOOrI9MJ1sSj4nI8aI2eo1qmvQEie4VD1glsS250n15LsWsYtCugiStS5A==|nimbalyst-npm-mime-types-3.0.2.tgz"
-	"mime@1.6.0|sha512-x0Vn8spI+wuJ1O6S7gnbaQg8Pxh4NNHb7KSINmEWKiPE4RKOplvijn+NkmYmmRgP68mc70j2EbeTFRsrswaQeg==|nimbalyst-npm-mime-1.6.0.tgz"
 	"mime@2.6.0|sha512-USPkMeET31rOMiarsBNIHZKLGgvKc/LrjofAnBlOttf5ajRvqiRA8QsenbcooctK6d6Ts6aqZXBA+XbkKthiQg==|nimbalyst-npm-mime-2.6.0.tgz"
 	"mime@3.0.0|sha512-jSCU7/VB1loIWBZe14aEYHU/+1UMEHoaO7qxCOVJOw9GgH72VAWppxNcjU+x9a2k3GSIBXNKxXQFqRvvZ7vr3A==|nimbalyst-npm-mime-3.0.0.tgz"
 	"mimic-fn@2.1.0|sha512-OqbOk5oEQeAZ8WXWydlu9HJjz9WVdEIvamMCcXmuqUYjTknH/sqsWvhQ3vgwKFRR1HpjvNBKQ37nbJgYzGqGcg==|nimbalyst-npm-mimic-fn-2.1.0.tgz"
@@ -1081,7 +1060,7 @@ NIMBALYST_NPM_COMMON=(
 	"mimic-response@1.0.1|sha512-j5EctnkH7amfV/q5Hgmoal1g2QHFJRraOtmx0JpIqkxhBhI/lJSl1nMpQ45hVarwNETOoWEimndZ4QK0RHxuxQ==|nimbalyst-npm-mimic-response-1.0.1.tgz"
 	"mimic-response@3.1.0|sha512-z0yWI+4FDrrweS8Zmt4Ej5HdJmky15+L2e6Wgn3+iK5fWzb6T3fhNFq2+MeTRb064c6Wr4N/wv0DzQTjNzHNGQ==|nimbalyst-npm-mimic-response-3.1.0.tgz"
 	"min-indent@1.0.1|sha512-I9jwMn07Sy/IwOj3zVkVik2JTvgpaykDZEigL6Rx6N9LbMywwUSMtxET+7lVoDLLd3O3IXwJwvuuns8UB/HeAg==|nimbalyst-npm-min-indent-1.0.1.tgz"
-	"miniflare@5.20260820.0-alpha|sha512-Bv1j2kcKKNwXLWuCx+j0xGt7z318mqQkJmEN6ellM9sCESbPBDTM9ofZMbKqx47jSnoGA3CiaUkAmzGVXUa/wQ==|nimbalyst-npm-miniflare-5.20260820.0-alpha.tgz"
+	"miniflare@5.20261023.3-beta|sha512-thdXzlktu5GE1o/BlmMAPeJ0Cu6Tu5LpMbRlyfRrpVvMRrhd6p52TMqcITCZZLVzt1UO92VGBkLDhLOpryUAyQ==|nimbalyst-npm-miniflare-5.20261023.3-beta.tgz"
 	"minimatch@10.2.5|sha512-MULkVLfKGYDFYejP07QOurDLLQpcjk7Fw+7jXS2R2czRQzR56yHRveU5NDJEOviH+hETZKSkIk5c+T23GjFUMg==|nimbalyst-npm-minimatch-10.2.5.tgz"
 	"minimatch@3.1.5|sha512-VgjWUsnnT6n+NUk6eZq77zeFdpW2LWDzP6zFGrCbHXiYNul5Dzqk2HHQ5uFH2DNW5Xbp8+jVzaeNt94ssEEl4w==|nimbalyst-npm-minimatch-3.1.5.tgz"
 	"minimatch@5.1.9|sha512-7o1wEA2RyMP7Iu7GNba9vc0RWWGACJOCZBJX2GJWip0ikV+wcOsgVuY9uE8CPiyQhkGFSlhuSkZPavN7u1c2Fw==|nimbalyst-npm-minimatch-5.1.9.tgz"
@@ -1094,7 +1073,6 @@ NIMBALYST_NPM_COMMON=(
 	"monaco-editor@0.55.1|sha512-jz4x+TJNFHwHtwuV9vA9rMujcZRb0CEilTEwG2rRSpe/A7Jdkuj8xPKttCgOh+v/lkHy7HsZ64oj+q3xoAFl9A==|nimbalyst-npm-monaco-editor-0.55.1.tgz"
 	"mp4-muxer@5.2.2|sha512-dhozjTywI0h2qFzeShagt8YYw811fh1XlwiDCE2f6Aeqf6xG2CyuShoSa5E0AZDO8pPF0JOZ3wOmWBNWIGdSpQ==|nimbalyst-npm-mp4-muxer-5.2.2.tgz"
 	"mrmime@2.0.1|sha512-Y3wQdFg2Va6etvQ5I82yUhGdsKrcYox6p7FfL1LbK2J4V01F9TGlepTIhnK24t7koZibmg82KGglhA1XK5IsLQ==|nimbalyst-npm-mrmime-2.0.1.tgz"
-	"ms@2.0.0|sha512-Tpp60P6IUJDTuOq/5Z8cdskzJujfwqfOTkrwIwj7IRISpnkJnT6SyJ4PCPnGMoFjC9ddhal5KVIYtAt97ix05A==|nimbalyst-npm-ms-2.0.0.tgz"
 	"ms@2.1.3|sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==|nimbalyst-npm-ms-2.1.3.tgz"
 	"muggle-string@0.4.1|sha512-VNTrAak/KhO2i8dqqnqnAHOa3cYBwXEZe9h+D5h/1ZqFSTEFHdM65lR7RoIqq3tBBYavsOXV84NoHXZ0AkPyqQ==|nimbalyst-npm-muggle-string-0.4.1.tgz"
 	"multimath@2.0.0|sha512-toRx66cAMJ+Ccz7pMIg38xSIrtnbozk0dchXezwQDMgQmbGpfxjtv68H+L00iFL8hxDaVjrmwAFSb3I6bg8Q2g==|nimbalyst-npm-multimath-2.0.0.tgz"
@@ -1102,9 +1080,8 @@ NIMBALYST_NPM_COMMON=(
 	"nanoid@3.3.18|sha512-DTg4MJbGMWkfi6VZFdNt2/caMbQy4Ou+Op/hJQvGEWcnVfoA1QA+xzRKAzw9jD6+GVOOeYr/mIcuDSdug6F6+w==|nimbalyst-npm-nanoid-3.3.18.tgz"
 	"nanoid@5.1.16|sha512-kVrnsrJqMR8+oLJnGEmSWw9BivK5mt7H3FZatVRjrc5wGqFYuBxX1yG7+A7Gi5AefkX6t/oCkizcQgpu0cY1dQ==|nimbalyst-npm-nanoid-5.1.16.tgz"
 	"natural-compare@1.4.0|sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw==|nimbalyst-npm-natural-compare-1.4.0.tgz"
-	"negotiator@0.6.3|sha512-+EUsqGPLsM+j/zdChZjsnX51g4XrHFOIXwfnCVPGlQk/k5giakcKsuxCObBRu6DSm9opw/O6slWbJdghQM4bBg==|nimbalyst-npm-negotiator-0.6.3.tgz"
 	"negotiator@1.0.0|sha512-8Ofs/AUQh8MaEcrlq5xOX0CQ9ypTF5dl78mjlMNfOK08fzpgTHQRQPBxcPlEtIw0yRpws+Zo/3r+5WRby7u3Gg==|nimbalyst-npm-negotiator-1.0.0.tgz"
-	"node-abi@4.33.0|sha512-vLBWCKb+7LWsX+TbfzWOkw0W81m377tyx3hOweBTjO43CXZnRGS1/JPWs20fr0PgZyDXk6ROYrylsEycK8raDA==|nimbalyst-npm-node-abi-4.33.0.tgz"
+	"node-abi@4.36.0|sha512-zrvE1Qy5ElbZVqmJFSiNfwzNZzUCepasgp/4dw0Z0fsn40LJkAk9FA9oMh2SKMeNFRRe/3IfeOKvWwWr8u4SmQ==|nimbalyst-npm-node-abi-4.36.0.tgz"
 	"node-addon-api@7.1.1|sha512-5m3bsyrjFWE1xf7nz7YXdN4udnVtXK6/Yfgn5qnahL6bCkf2yKt4k3nuTKAtT4r3IG8JNR2ncsIMdZuAzJjHQQ==|nimbalyst-npm-node-addon-api-7.1.1.tgz"
 	"node-addon-api@8.9.0|sha512-ekZMeaaIzSQTSpr7X2X3iJM7lTzgnx8ahAG9pJfT/7+14mlEM8ZYQ9cgCDvSSRbReFK0oHli3WrZdCiRsgAT9Q==|nimbalyst-npm-node-addon-api-8.9.0.tgz"
 	"node-api-version@0.2.1|sha512-2xP/IGGMmmSQpI1+O/k72jF/ykvZ89JeuKX3TLJAYPDVLUalrshrLHkeVcCCZqG/eEa635cr8IBYzgnDvM2O8Q==|nimbalyst-npm-node-api-version-0.2.1.tgz"
@@ -1136,7 +1113,6 @@ NIMBALYST_NPM_COMMON=(
 	"onnxruntime-node@1.21.0|sha512-NeaCX6WW2L8cRCSqy3bInlo5ojjQqu2fD3D+9W5qb5irwxhEyWKXeH2vZ8W9r6VxaMPUan+4/7NDwZMtouZxEw==|nimbalyst-npm-onnxruntime-node-1.21.0.tgz"
 	"onnxruntime-web@1.22.0-dev.20250409-89f8206ba4|sha512-0uS76OPgH0hWCPrFKlL8kYVV7ckM7t/36HfbgoFw6Nd0CZVVbQC4PkrR8mBX8LtNUFZO25IQBqV2Hx2ho3FlbQ==|nimbalyst-npm-onnxruntime-web-1.22.0-dev.20250409-89f8206ba4.tgz"
 	"open-color@1.9.1|sha512-vCseG/EQ6/RcvxhUcGJiHViOgrtz4x0XbZepXvKik66TMGkvbmjeJrKFyBEx6daG5rNyyd14zYXhz0hZVwQFOw==|nimbalyst-npm-open-color-1.9.1.tgz"
-	"open@10.2.0|sha512-YgBpdJHPyQ2UE5x+hlSXcnejzAvD0b22U2OuAP+8OnlJT+PjWPxtgmGqKKc+RgTM63U9gN0YzrYc71R2WT/hTA==|nimbalyst-npm-open-10.2.0.tgz"
 	"openai@4.104.0|sha512-p99EFNsA/yX6UhVO93f5kJsDRLAg+CTA2RBqdHK4RtK8u5IJw32Hyb2dTGKbnnFmnuoBv5r7Z2CURI9sGZpSuA==|nimbalyst-npm-openai-4.104.0.tgz"
 	"openai@6.44.0|sha512-09/gH+8jH0RgUwsgWHAaxsKGRT5zVZ95IaJUnqAWj6XejIBmnFRwq2WUIF37VtDEsmGrtPmvCs5+yBSeZGWvkA==|nimbalyst-npm-openai-6.44.0.tgz"
 	"optionator@0.9.4|sha512-6IpQ7mKUxRcZNLIObR0hz7lxsapSSIYNZJwXPGeF0mTVqGKFIXj1DQcMoT22S3ROcLyY/rz0PWaWZ9ayWmad9g==|nimbalyst-npm-optionator-0.9.4.tgz"
@@ -1170,7 +1146,6 @@ NIMBALYST_NPM_COMMON=(
 	"path-key@3.1.1|sha512-ojmeN0qd+y0jszEtoY48r0Peq5dwMEkIlCOu6Q5f41lfkswXuKtYrhgoTpLnyIcHm24Uhqx+5Tqm2InSwLhE6Q==|nimbalyst-npm-path-key-3.1.1.tgz"
 	"path-parse@1.0.7|sha512-LDJzPVEEEPR+y48z93A0Ed0yXb8pAByGWo/k5YYdYgpY2/2EsOsksJrq7lOHxryrVOn1ejG6oAp8ahvOIQD8sw==|nimbalyst-npm-path-parse-1.0.7.tgz"
 	"path-scurry@2.0.2|sha512-3O/iVVsJAPsOnpwWIeD+d6z/7PmqApyQePUtCndjatj/9I5LylHvt5qluFaBT3I5h3r1ejfR056c+FCv+NnNXg==|nimbalyst-npm-path-scurry-2.0.2.tgz"
-	"path-to-regexp@0.1.13|sha512-A/AGNMFN3c8bOlvV9RreMdrv7jsmF9XIfDeCd87+I8RNg6s78BhJxMu69NEMHBSJFxKidViTEdruRwEk/WIKqA==|nimbalyst-npm-path-to-regexp-0.1.13.tgz"
 	"path-to-regexp@6.3.0|sha512-Yhpw4T9C6hPpgPeA28us07OJeqZ5EzQTkbfwuhsUg0c237RomFoETJgmp2sa3F/41gfLE6G5cqcYwznmeEeOlQ==|nimbalyst-npm-path-to-regexp-6.3.0.tgz"
 	"path-to-regexp@8.4.2|sha512-qRcuIdP69NPm4qbACK+aDogI5CBDMi1jKe0ry5rSQJz8JVLsC7jV8XpiJjGRLLol3N+R5ihGYcrPLTno6pAdBA==|nimbalyst-npm-path-to-regexp-8.4.2.tgz"
 	"pathe@2.0.3|sha512-WUjGcAqP1gQacoQe+OBJsFA7Ld4DyXuUIjZ5cc75cLHvJ7dtNsTugphxIADwspS+AraAUePCKrSVtPLFj/F88w==|nimbalyst-npm-pathe-2.0.3.tgz"
@@ -1209,7 +1184,7 @@ NIMBALYST_NPM_COMMON=(
 	"postcss-js@4.1.0|sha512-oIAOTqgIo7q2EOwbhb8UalYePMvYoIeRY2YKntdpFQXNosSu3vLrniGgmH9OKs/qAkfoj5oB3le/7mINW1LCfw==|nimbalyst-npm-postcss-js-4.1.0.tgz"
 	"postcss-load-config@6.0.1|sha512-oPtTM4oerL+UXmx+93ytZVN82RrlY/wPUV8IeDxFrzIjXOLF1pN+EmKPLbubvKHT2HC20xXsCAH2Z+CKV6Oz/g==|nimbalyst-npm-postcss-load-config-6.0.1.tgz"
 	"postcss-nested@6.2.0|sha512-HQbt28KulC5AJzG+cZtj9kvKB93CFCdLvog1WFLf1D+xmMvPGlBstkpTEZfK5+AN9hfJocyBFCNiqyS48bpgzQ==|nimbalyst-npm-postcss-nested-6.2.0.tgz"
-	"postcss-selector-parser@6.1.4|sha512-bIoJLOmjCO1S9XdY/DcnR5hJxvrDir1PbGChrzXG3vw0/FOliy/fA3dmdhQ441kah4gKv+TwckGzex6wNS5cnQ==|nimbalyst-npm-postcss-selector-parser-6.1.4.tgz"
+	"postcss-selector-parser@6.1.5|sha512-TEHFzb5KRDKaOgJ4TYE+0jyJtFbjLvkdVOu0fZ2b6MTWzoqZd4Le+61aEppWkvTlYePgOX4ATL1wsAIPMLTw6Q==|nimbalyst-npm-postcss-selector-parser-6.1.5.tgz"
 	"postcss-value-parser@4.2.0|sha512-1NNCs6uurfkVbeXG4S8JFT9t19m45ICnif8zWLd5oPSZ50QnwMfK+H3jv408d4jw/7Bttv5axS5IiHoLaVNHeQ==|nimbalyst-npm-postcss-value-parser-4.2.0.tgz"
 	"postcss@8.5.26|sha512-u82N74LFzG8ca+dD8puPnplTXoGH4fTPpVGuIbt36G3qvNlkvfD0lEAZSxaly3KX8TS/L1A1gsCEmvKmBcVbkQ==|nimbalyst-npm-postcss-8.5.26.tgz"
 	"posthog-js@1.380.0|sha512-nXgixEZH4GyJkd0iS7AWhv8q3yjatKmnaKZCVhHeCsIcE+rM22TNFBVuynd5EwUTxFTJ1JMktZKwV0ikAaCPjw==|nimbalyst-npm-posthog-js-1.380.0.tgz"
@@ -1237,13 +1212,12 @@ NIMBALYST_NPM_COMMON=(
 	"pvutils@1.2.0|sha512-BbubeCEyTuQjVMakvJQ/Sxbc93F2pwmbsxONT/ZRrwU7Ua38d8unYTwXpTVLAKJ4BDuH9IGztCjQcd/N/39Dvg==|nimbalyst-npm-pvutils-1.2.0.tgz"
 	"pwacompat@2.0.17|sha512-6Du7IZdIy7cHiv7AhtDy4X2QRM8IAD5DII69mt5qWibC2d15ZU8DmBG1WdZKekG11cChSu4zkSUGPF9sweOl6w==|nimbalyst-npm-pwacompat-2.0.17.tgz"
 	"qrcode@1.5.4|sha512-1ca71Zgiu6ORjHqFBDpnSMTR2ReToX4l1Au1VFLyVeBTFavzQnv5JxMFr3ukHVKpSrSA2MCk0lNJSykjUfz7Zg==|nimbalyst-npm-qrcode-1.5.4.tgz"
-	"qs@6.16.0|sha512-h6fhOIaRrID2CbEY2fqs+7t+UXZo+MLAnU5gRIq85uFtdiUPCdsApMlHhXogKVM4HM2DVbIjGNTTYH2OcmP1vA==|nimbalyst-npm-qs-6.16.0.tgz"
+	"qs@6.17.1|sha512-jd3COkaKVgGUW+ZHyEHCG9bH7RoaaiWuMgzsIBjUMVjLAaWGWpoUAVwljVvBHxRu/2qEHnadLGZrkutYUBPQJA==|nimbalyst-npm-qs-6.17.1.tgz"
 	"quansync@0.2.11|sha512-AifT7QEbW9Nri4tAwR5M/uzpBuqfZf+zwaEM/QkzEjj7NBuFD2rBuy0K3dE+8wltbezDV7JMA0WfnCPYRSYbXA==|nimbalyst-npm-quansync-0.2.11.tgz"
 	"query-selector-shadow-dom@1.0.1|sha512-lT5yCqEBgfoMYpf3F2xQRK7zEr1rhIIZuceDK6+xRkJQ4NMbHTwXqk4NkwDwQMNqXgG9r9fyHnzwNVs6zV5KRw==|nimbalyst-npm-query-selector-shadow-dom-1.0.1.tgz"
 	"queue-microtask@1.2.3|sha512-NuaNSa6flKT5JaSYQzJok04JzTL1CA6aGhv5rfLW3PgqA+M2ChpZQnAC8h8i4ZFkBS8X5RqkDBHA7r4hej3K9A==|nimbalyst-npm-queue-microtask-1.2.3.tgz"
 	"quick-lru@5.1.1|sha512-WuyALRjWPDGtt/wzJiadO5AXY+8hZ80hVpe6MyivgraREW751X3SbhRvG3eLKOYN+8VEvqLcf3wdnt44Z4S4SA==|nimbalyst-npm-quick-lru-5.1.1.tgz"
 	"range-parser@1.2.1|sha512-Hrgsx+orqoygnmhFbKaHE6c296J+HTAQXoxEF6gNupROmmGJRoyzfG3ccAveqCBrwr/2yxQ5BVd/GTl5agOwSg==|nimbalyst-npm-range-parser-1.2.1.tgz"
-	"raw-body@2.5.3|sha512-s4VSOf6yN0rvbRZGxs8Om5CWj6seneMwK3oDb4lWDH0UPhWcxwOWw5+qk24bxq87szX1ydrwylIOp2uG1ojUpA==|nimbalyst-npm-raw-body-2.5.3.tgz"
 	"raw-body@3.0.2|sha512-K5zQjDllxWkf7Z5xJdV0/B0WTNqx6vxG70zJE4N0kBs4LovmEYWJzQGxC9bS9RAKu3bgM40lrd5zoLJ12MQ5BA==|nimbalyst-npm-raw-body-3.0.2.tgz"
 	"react-diff-view@3.3.3|sha512-CPveApk6n7ZbkW7T6PoptR7LWAvD9hohTHZ7WnKnu3GZkTfUB5rvg486apPo94iYVi4fZd3Nt+rtBZ5877exoQ==|nimbalyst-npm-react-diff-view-3.3.3.tgz"
 	"react-dom@19.2.7|sha512-t0BRVXvbiE/o20Hfw669rLbMCDWtYZLvmJigy2f0MxsXF+71pxhR3xOkspmsO8h3ZlNzyibAmtCa3l4lYKk6gQ==|nimbalyst-npm-react-dom-19.2.7.tgz"
@@ -1299,12 +1273,10 @@ NIMBALYST_NPM_COMMON=(
 	"roughjs@4.6.6|sha512-ZUz/69+SYpFN/g/lUlo2FXcIjRkSu3nDarreVdGGndHEBJ6cXPdKguS8JGxwj5HA5xIbVKSmLgr5b3AWxtRfvQ==|nimbalyst-npm-roughjs-4.6.6.tgz"
 	"router@2.2.0|sha512-nLTrUKm2UyiL7rlhapu/Zl45FwNgkZGaCpZbIHajDYgwlJCOzLSk+cIPAnsEqV955GjILJnKbdQC1nVPz+gAYQ==|nimbalyst-npm-router-2.2.0.tgz"
 	"rrweb-cssom@0.8.0|sha512-guoltQEx+9aMf2gDZ0s62EcV8lsXR+0w8915TC3ITdn2YueuNjdAYh/levpU9nFaoChh9RUS5ZdQMrKfVEN9tw==|nimbalyst-npm-rrweb-cssom-0.8.0.tgz"
-	"run-applescript@7.1.0|sha512-DPe5pVFaAsinSaV6QjQ6gdiedWDcRCbUuiQfQa2wmWV7+xC9bGulGI8+TdRmoFkAPaBXk8CrAbnlY2ISniJ47Q==|nimbalyst-npm-run-applescript-7.1.0.tgz"
 	"run-parallel@1.2.0|sha512-5l4VyZR86LZ/lDxZTR6jqL8AFE2S0IFLMP26AbjsLVADxHdhB/c0GUsH+y39UfCi3dzz8OlQuPmnaJOMoDHQBA==|nimbalyst-npm-run-parallel-1.2.0.tgz"
 	"rw@1.3.3|sha512-PdhdWy89SiZogBLaw42zdeqtRJ//zFd2PgQavcICDUgJT5oW10QCRKbJ6bg4r0/UY2M6BWd5tkxuGFRvCkgfHQ==|nimbalyst-npm-rw-1.3.3.tgz"
 	"rxjs@7.8.2|sha512-dhKf903U/PQZY6boNNtAGdWbG85WAbjT/1xYoZIC7FAY0yWapOBQVsVrDl58W86//e1VpMNBtRV4MaXfdMySFA==|nimbalyst-npm-rxjs-7.8.2.tgz"
 	"safe-buffer@5.1.2|sha512-Gd2UZBJDkXlY7GbJxfsE8/nvKkUEU1G38c1siN6QP6a9PT9MmHB8GnpscSmMJSoF8LOIrt8ud/wPtojys4G6+g==|nimbalyst-npm-safe-buffer-5.1.2.tgz"
-	"safe-buffer@5.2.1|sha512-rp3So07KcdmmKbGvgaNxQSJr7bGVSVk5S9Eq1F+ppbRo70+YeaDxkw5Dd8NPN+GD6bjnYm2VuPuCXmpuYvmCXQ==|nimbalyst-npm-safe-buffer-5.2.1.tgz"
 	"safer-buffer@2.1.2|sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==|nimbalyst-npm-safer-buffer-2.1.2.tgz"
 	"sanitize-filename@1.6.4|sha512-9ZyI08PsvdQl2r/bBIGubpVdR3RR9sY6RDiWFPreA21C/EFlQhmgo20UZlNjZMMZNubusLhAQozkA0Od5J21Eg==|nimbalyst-npm-sanitize-filename-1.6.4.tgz"
 	"sass@1.51.0|sha512-haGdpTgywJTvHC2b91GSq+clTKGbtkkZmVAb82jZQN/wTy6qs8DdFm2lhEQbEwrY0QDRgSQ3xDurqM977C3noA==|nimbalyst-npm-sass-1.51.0.tgz"
@@ -1317,20 +1289,17 @@ NIMBALYST_NPM_COMMON=(
 	"semver@6.3.1|sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==|nimbalyst-npm-semver-6.3.1.tgz"
 	"semver@7.7.4|sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==|nimbalyst-npm-semver-7.7.4.tgz"
 	"semver@7.8.5|sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==|nimbalyst-npm-semver-7.8.5.tgz"
-	"send@0.19.2|sha512-VMbMxbDeehAxpOtWJXlcUS5E8iXh6QmN+BkRX1GARS3wRaXEEgzCcB10gTQazO42tpNIya8xIyNx8fll1OFPrg==|nimbalyst-npm-send-0.19.2.tgz"
 	"send@1.2.1|sha512-1gnZf7DFcoIcajTjTwjwuDjzuz4PPcY2StKPlsGAQ1+YH20IRVrBaXSWmdjowTJ6u8Rc01PoYOGHXfP1mYcZNQ==|nimbalyst-npm-send-1.2.1.tgz"
 	"serialize-error@7.0.1|sha512-8I8TjW5KMOKsZQTvoxjuSIa7foAwPWGOts+6o7sgjz41/qMD9VQHEDxi6PBvK2l0MXUmqZyNpUK+T2tQaaElvw==|nimbalyst-npm-serialize-error-7.0.1.tgz"
-	"serve-static@1.16.3|sha512-x0RTqQel6g5SY7Lg6ZreMmsOzncHFU7nhnRWkKgWuMTu5NN0DR5oruckMqRvacAN9d5w6ARnRBXl9xhDCgfMeA==|nimbalyst-npm-serve-static-1.16.3.tgz"
 	"serve-static@2.2.1|sha512-xRXBn0pPqQTVQiC8wyQrKs2MOlX24zQ0POGaj0kultvoOCstBQM5yvOhAVSUwOMjQtTvsPWoNCHfPGwaaQJhTw==|nimbalyst-npm-serve-static-2.2.1.tgz"
 	"set-blocking@2.0.0|sha512-KiKBS8AnWGEyLzofFfmvKwpdPzqiy16LvQfK3yv/fVH7Bj13/wl3JSR1J+rfgRE9q7xUJK4qvgS8raSOeLUehw==|nimbalyst-npm-set-blocking-2.0.0.tgz"
 	"setimmediate@1.0.5|sha512-MATJdZp8sLqDl/68LfQmbP8zKPLQNV6BIZoIgrscFDQ+RsvK/BxeDQOgyxKKoh0y/8h3BqVFnCqQ/gd+reiIXA==|nimbalyst-npm-setimmediate-1.0.5.tgz"
 	"setprototypeof@1.2.0|sha512-E5LDX7Wrp85Kil5bhZv46j8jOeboKq5JMmYM3gVGdGH8xFpPWXUMsNrlODCrkoxMEeNi/XZIwuRvY4XNwYMJpw==|nimbalyst-npm-setprototypeof-1.2.0.tgz"
 	"shallow-equal@3.1.0|sha512-pfVOw8QZIXpMbhBWvzBISicvToTiM5WBF1EeAUZDDSb5Dt29yl4AYbyywbJFSEsRUMr7gJaxqCdr4L3tQf9wVg==|nimbalyst-npm-shallow-equal-3.1.0.tgz"
-	"sharp@0.34.5|sha512-Ou9I5Ft9WNcCbXrU9cMgPBcCK8LiwLqcbywW3t4oDV37n1pzpuNLsYiAV8eODnjbtQlSDwZ2cUEeQz4E54Hltg==|nimbalyst-npm-sharp-0.34.5.tgz"
-	"sharp@0.35.2|sha512-FVtFjtBCMiJS6yb5CX7Sop45WFMpeGw6oRKuJnXYgf/f1ms/D7LE/ZUSNxnW7rZ/dbslQWYkoqFHGPaDBtaK4w==|nimbalyst-npm-sharp-0.35.2.tgz"
+	"sharp@0.35.5|sha512-Ywn4OnzGukp7CDMrp08RQ50YKmuwG47brZgIVPTvBaaAfQlRlygrRqSrxdCiL9M+LlzLBiJ68IR1QqvzHyjC7g==|nimbalyst-npm-sharp-0.35.5.tgz"
 	"shebang-command@2.0.0|sha512-kHxr2zZpYtdmrN1qDjrrX/Z1rR1kG8Dx+gkpK1G4eXmvXswmcE1hTWBWYUzlraYw1/yZp6YuDY77YtvbN0dmDA==|nimbalyst-npm-shebang-command-2.0.0.tgz"
 	"shebang-regex@3.0.0|sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A==|nimbalyst-npm-shebang-regex-3.0.0.tgz"
-	"shell-quote@1.10.0|sha512-w1aiOKwKuRgtwAReIIj89puqg+I7GvX4IbLrvmhXbzQsj1+Zwi4VO3+fa6ZF91TWSjIxoEkKnMeHcLEODK5ZXA==|nimbalyst-npm-shell-quote-1.10.0.tgz"
+	"shell-quote@1.12.0|sha512-PcByqNyT/38F2kDNi006HAMRJaULuBzq/FOsw3qdZvX/GA9W/jamDaRskgHjubHiftXK5sIFxLNkvrXUwcof6Q==|nimbalyst-npm-shell-quote-1.12.0.tgz"
 	"shiki@4.5.0|sha512-OcRW72ngQvc+MSVWBRIovC/BTW589iUE/Vxav7VeM4RcY9MUjqB+IR6ILG1k9nuW6LiG/nct9uma4/MBtnZbmQ==|nimbalyst-npm-shiki-4.5.0.tgz"
 	"side-channel-list@1.0.1|sha512-mjn/0bi/oUURjc5Xl7IaWi/OJJJumuoJFQJfDDyO46+hBWsfaVM65TBHq2eoZBhzl9EchxOijpkbRC8SVBQU0w==|nimbalyst-npm-side-channel-list-1.0.1.tgz"
 	"side-channel-map@1.0.1|sha512-VCjCNfgMsby3tTdo02nbjtM/ewra6jPHmpThenkTYh8pG9ucZ/1P8So4u4FGBek/BjpOVsDCMoLA/iuBKIFXRA==|nimbalyst-npm-side-channel-map-1.0.1.tgz"
@@ -1345,7 +1314,7 @@ NIMBALYST_NPM_COMMON=(
 	"simple-xml-to-json@1.2.7|sha512-mz9VXphOxQWX3eQ/uXCtm6upltoN0DLx8Zb5T4TFC4FHB7S9FDPGre8CfLWqPWQQH/GrQYd2AXhhVM5LDpYx6Q==|nimbalyst-npm-simple-xml-to-json-1.2.7.tgz"
 	"sirv@3.0.2|sha512-2wcC/oGxHis/BoHkkPwldgiPSYcpZK3JU28WoMVv55yHJgcZ8rlXvuG9iZggz+sU1d4bRgIGASwyWqjxu3FM0g==|nimbalyst-npm-sirv-3.0.2.tgz"
 	"sliced@1.0.1|sha512-VZBmZP8WU3sMOZm1bdgTadsQbcscK0UM8oKxKVBs4XAhUo2Xxzm/OFMGBkPusxw9xL3Uy8LrzEqGqJhclsr0yA==|nimbalyst-npm-sliced-1.0.1.tgz"
-	"source-map-js@1.2.1|sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==|nimbalyst-npm-source-map-js-1.2.1.tgz"
+	"source-map-js@1.2.2|sha512-KGj/8Y43x35aZVDtt+J4mK1hoLGHULMYfSkODJNQjNDC3oW1PqPoxMwo0pLUsWM/UEGzON/NxeHywEfNXNP3Vw==|nimbalyst-npm-source-map-js-1.2.2.tgz"
 	"source-map-support@0.5.21|sha512-uBHU3L3czsIyYXKX88fdrGovxdSCoTGDRZ6SYXtSRxLZUzHg5P/66Ht6uoUlHu9EZod+inXhKo3qQgwXUT/y1w==|nimbalyst-npm-source-map-support-0.5.21.tgz"
 	"source-map@0.6.1|sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==|nimbalyst-npm-source-map-0.6.1.tgz"
 	"source-map@0.7.6|sha512-i5uvt8C3ikiWeNZSVZNWcfZPItFQOsYTUAOkcUPGd8DqDy1uOUikjt5dG+uRlwyvR108Fb9DOd4GvXfT0N2/uQ==|nimbalyst-npm-source-map-0.7.6.tgz"
@@ -1360,7 +1329,6 @@ NIMBALYST_NPM_COMMON=(
 	"state-local@1.0.7|sha512-HTEHMNieakEnoe33shBYcZ7NX83ACUjCu8c40iOGEZsngj9zRnkqS9j1pqQPXwobB0ZcVTk27REb7COQ0UR59w==|nimbalyst-npm-state-local-1.0.7.tgz"
 	"statuses@2.0.2|sha512-DvEy55V3DB7uknRo+4iOGT5fP1slR8wQohVdknigZPMpMstaKJQWhwiYBACJE3Ul2pTnATihhBYnRhZQHGBiRw==|nimbalyst-npm-statuses-2.0.2.tgz"
 	"std-env@4.1.0|sha512-Rq7ybcX2RuC55r9oaPVEW7/xu3tj8u4GeBYHBWCychFtzMIr86A7e3PPEBPT37sHStKX3+TiX/Fr/ACmJLVlLQ==|nimbalyst-npm-std-env-4.1.0.tgz"
-	"strict-url-sanitise@0.0.1|sha512-nuFtF539K8jZg3FjaWH/L8eocCR6gegz5RDOsaWxfdbF5Jqr2VXWxZayjTwUzsWJDC91k2EbnJXp6FuWW+Z4hg==|nimbalyst-npm-strict-url-sanitise-0.0.1.tgz"
 	"strictdom@1.0.1|sha512-cEmp9QeXXRmjj/rVp9oyiqcvyocWab/HaoN4+bwFeZ7QzykJD6L3yD4v12K1x0tHpqRqVpJevN3gW7kyM39Bqg==|nimbalyst-npm-strictdom-1.0.1.tgz"
 	"string-argv@0.3.2|sha512-aqD2Q0144Z+/RqG52NeHEkZauTAUWJO8c6yTftGJKO3Tja5tUgIfmIl6kExvhtxSDP7fXB6DvzkfMpCd/F3G+Q==|nimbalyst-npm-string-argv-0.3.2.tgz"
 	"string-width@4.2.3|sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==|nimbalyst-npm-string-width-4.2.3.tgz"
@@ -1433,7 +1401,6 @@ NIMBALYST_NPM_COMMON=(
 	"type-check@0.4.0|sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew==|nimbalyst-npm-type-check-0.4.0.tgz"
 	"type-fest@0.13.1|sha512-34R7HTnG0XIJcBSn5XhDd7nNFPRcXYRZrBB2O2jdKqYODldSzBAqzsWoZYYvduky73toYS/ESqxPvkDf/F0XMg==|nimbalyst-npm-type-fest-0.13.1.tgz"
 	"type-fest@2.19.0|sha512-RAH822pAdBgcNMAfWnCBU3CFZcfZ/i1eZjwFU/dsLKumyuuP3niueg2UAukXYF0E2AAoc82ZSSf9J0WQBinzHA==|nimbalyst-npm-type-fest-2.19.0.tgz"
-	"type-is@1.6.18|sha512-TkRKr9sUTxEH8MdfuCSP7VizJyzRNMjj2J2do2Jr3Kym598JVdEksuzPQCnlFPW4ky9Q+iA+ma9BGm06XQBy8g==|nimbalyst-npm-type-is-1.6.18.tgz"
 	"type-is@2.1.0|sha512-faYHw0anBbc/kWF3zFTEnxSFOAGUX9GFbOBthvDdLsIlEoWOFOtS0zgCiQYwIskL9iGXZL3kAXD8OoZ4GmMATA==|nimbalyst-npm-type-is-2.1.0.tgz"
 	"typed-function@4.2.2|sha512-VwaXim9Gp1bngi/q3do8hgttYn2uC3MoT/gfuMWylnj1IeZBUAyPddHZlo1K05BDoj8DYPpMdiHqH1dDYdJf2A==|nimbalyst-npm-typed-function-4.2.2.tgz"
 	"typescript-eslint@8.59.0|sha512-BU3ONW9X+v90EcCH9ZS6LMackcVtxRLlI3XrYyqZIwVSHIk7Qf7bFw1z0M9Q0IUxhTMZCf8piY9hTYaNEIASrw==|nimbalyst-npm-typescript-eslint-8.59.0.tgz"
@@ -1445,9 +1412,8 @@ NIMBALYST_NPM_COMMON=(
 	"undici-types@5.26.5|sha512-JlCMO+ehdEIKqlFxk6IfVoAUVmgz7cU7zD/h9XZ0qzeosSHmUJVOzSQvvYSYWXkFXC+IfLKSIffhv0sVZup6pA==|nimbalyst-npm-undici-types-5.26.5.tgz"
 	"undici-types@6.21.0|sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==|nimbalyst-npm-undici-types-6.21.0.tgz"
 	"undici-types@7.18.2|sha512-AsuCzffGHJybSaRrmr5eHr81mwJU3kjw6M+uprWvCXiNeN9SOGwQ3Jn8jb8m3Z6izVgknn1R0FTCEAP2QrLY/w==|nimbalyst-npm-undici-types-7.18.2.tgz"
-	"undici@6.28.1|sha512-zWpdTVD54H48CIybL0rWQ3ukpb9d23wM7eH5RtfdmeP70cWHNjtfo7P4vZX+5CoDcO53J4Pu5uXp7lNfjc6DRA==|nimbalyst-npm-undici-6.28.1.tgz"
-	"undici@7.29.0|sha512-IDxfleLmmbSskfWSUATiN1nfn2rDuvnMOqb5CWR92iIfojA0Ud+ulOAAEQ57LPr9rWmsreUyf5lwyao+7GNNVw==|nimbalyst-npm-undici-7.29.0.tgz"
-	"undici@7.29.1|sha512-RYONW2MeafgYlkVOKYKkA/Ag7BmXqgIWCa8t1m0JcxrQg9pI9lEqRhAOruOBCbAohOa/gkCF+iPi9hrgvTzu6Q==|nimbalyst-npm-undici-7.29.1.tgz"
+	"undici@6.29.1|sha512-EvRlUt/QqAEvXdQeRMYUfwOQsfzpDztykrG2owGEE/rBOBoYv9uF39ZzsNDh4lTFHhTr2XOZjKkYgueD12ZmGA==|nimbalyst-npm-undici-6.29.1.tgz"
+	"undici@7.30.1|sha512-03KrMbjIFDWQR5RNPrSw3bd1r12JpyFQl9/yxjUbJtqkjmllqC5lFjZh6ujeuJCKr8EOQvRW872Oy/az+nLYxg==|nimbalyst-npm-undici-7.30.1.tgz"
 	"unenv@2.0.0-rc.24|sha512-i7qRCmY42zmCwnYlh9H2SvLEypEFGye5iRmEMKjcGi7zk9UquigRjFtTLz0TYqr0ZGLZhaMHl/foy1bZR+Cwlw==|nimbalyst-npm-unenv-2.0.0-rc.24.tgz"
 	"unified@11.0.5|sha512-xKvGhPWw3k84Qjh8bI3ZeJjqnyadK+GEFtazSfZv/rKeTkTjOJho6mFqh2SM96iIcZokxiOpg78GazTSg8+KHA==|nimbalyst-npm-unified-11.0.5.tgz"
 	"unist-util-find-after@5.0.0|sha512-amQa0Ep2m6hE2g72AugUItjbuM8X8cGQnFoHk0pGfrFeT9GZhzN5SW8nRsiGKK7Aif4CrACPENkA6P/Lw6fHGQ==|nimbalyst-npm-unist-util-find-after-5.0.0.tgz"
@@ -1471,7 +1437,6 @@ NIMBALYST_NPM_COMMON=(
 	"utf8-byte-length@1.0.5|sha512-Xn0w3MtiQ6zoz2vFyUVruaCL53O/DwUvkEeOvj+uulMm0BkUGYWmBYVyElqZaSLhY6ZD0ulfU3aBra2aVT4xfA==|nimbalyst-npm-utf8-byte-length-1.0.5.tgz"
 	"utif2@4.1.0|sha512-+oknB9FHrJ7oW7A2WZYajOcv4FcDR4CfoGB0dPNfxbi4GO05RRnFmt5oa23+9w32EanrYcSJWspUiJkLMs+37w==|nimbalyst-npm-utif2-4.1.0.tgz"
 	"util-deprecate@1.0.2|sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==|nimbalyst-npm-util-deprecate-1.0.2.tgz"
-	"utils-merge@1.0.1|sha512-pMZTvIkT1d+TFGvDOqodOclx0QWkkgi6Tdoa8gC8ffGAAqz9pzPTZWAybbsHHoED/ztMtkv/VoYTYyShUn81hA==|nimbalyst-npm-utils-merge-1.0.1.tgz"
 	"utrie@1.0.2|sha512-1MLa5ouZiOmQzUbjbu9VmjLzn1QLXBhwpUa7kdLUQK+KQ5KA9I1vk5U4YHe/X2Ch7PYnJfWuWT+VbuxbGwljhw==|nimbalyst-npm-utrie-1.0.2.tgz"
 	"uuid@11.1.1|sha512-vIYxrBCC/N/K+Js3qSN88go7kIfNPssr/hHCesKCQNAjmgvYS2oqr69kIufEG+O4+PfezOH4EbIeHCfFov8ZgQ==|nimbalyst-npm-uuid-11.1.1.tgz"
 	"uuid@14.0.0|sha512-Qo+uWgilfSmAhXCMav1uYFynlQO7fMFiMVZsQqZRMIXp0O7rR7qjkj+cPvBHLgBqi960QCoo/PH2/6ZtVqKvrg==|nimbalyst-npm-uuid-14.0.0.tgz"
@@ -1521,8 +1486,8 @@ NIMBALYST_NPM_COMMON=(
 	"virtua@0.51.3|sha512-UQ9+GzgMO+0jP0X6QpOICTHjxQddoUESOuzRGeXGY8F6fMqNbeVdTwI4Vj8ZhO0fzPUQWi3gzYJ7Mwfm1uD7eQ==|nimbalyst-npm-virtua-0.51.3.tgz"
 	"vite-plugin-dts@4.5.4|sha512-d4sOM8M/8z7vRXHHq/ebbblfaxENjogAAekcfcDCCwAyvGqnPrc7f4NZbvItS+g4WTgerW0xDwSz5qz11JT3vg==|nimbalyst-npm-vite-plugin-dts-4.5.4.tgz"
 	"vite-plugin-static-copy@3.2.0|sha512-g2k9z8B/1Bx7D4wnFjPLx9dyYGrqWMLTpwTtPHhcU+ElNZP2O4+4OsyaficiDClus0dzVhdGvoGFYMJxoXZ12Q==|nimbalyst-npm-vite-plugin-static-copy-3.2.0.tgz"
-	"vite@7.3.6|sha512-4XP60spRGjSZFf1qYH+dJIkK2znL3zQfl9KkOV9MkkRR/3Dls0dxaBsQPTloEc5BLXWPL9vsOxopxyKoMmDueg==|nimbalyst-npm-vite-7.3.6.tgz"
-	"vitest@4.1.11|sha512-fhACrNXUidIbGSBr5FlbuBkO7VWC1ZyLl0DO4CU2DrQoAPxX84Ysxs+HeGQpii5lZWV1Q4gBZTTu49mF+A6Edw==|nimbalyst-npm-vitest-4.1.11.tgz"
+	"vite@7.3.7|sha512-AHEzTORMbi7/7aXp7w7KZ5+DCUdSeLsJz0grY8xHpc9DHdYb0vQu6DqJfm2tOw3gDExNgPgnJTXxM6syYFHaCA==|nimbalyst-npm-vite-7.3.7.tgz"
+	"vitest@4.1.12|sha512-5eWdz2yb3ajxWF3C8C4TjkXl7FGm3n2E/VlazALrQHzK7nYMSGFnCZto0bbPNl77AwkOZVLk0YnBAejUu0NiWA==|nimbalyst-npm-vitest-4.1.12.tgz"
 	"vscode-jsonrpc@8.2.0|sha512-C+r0eKJUIfiDIfwJhria30+TYWPtuHJXHtI7J0YlOmKAo7ogxP20T0zxB7HZQIFhIyvoBPwWskjxrvAtfjyZfA==|nimbalyst-npm-vscode-jsonrpc-8.2.0.tgz"
 	"vscode-languageserver-protocol@3.17.5|sha512-mb1bvRJN8SVznADSGWM9u/b07H7Ecg0I3OgXDuLdn307rl/J3A9YD6/eYOssqhecL27hK1IPZAsaqh00i/Jljg==|nimbalyst-npm-vscode-languageserver-protocol-3.17.5.tgz"
 	"vscode-languageserver-textdocument@1.0.12|sha512-cxWNPesCnQCcMPeenjKKsOCKQZ/L6Tv19DTRIGuLWe32lyzWhihGVJ/rcckZXJxfdKCFvRLS3fpBIsV/ZGX4zA==|nimbalyst-npm-vscode-languageserver-textdocument-1.0.12.tgz"
@@ -1554,8 +1519,8 @@ NIMBALYST_NPM_COMMON=(
 	"which@6.0.1|sha512-oGLe46MIrCRqX7ytPUf66EAYvdeMIZYn3WaocqqKZAxrBpkqHfL/qvTyJ/bTk5+AqHCjXmrv3CEWgy368zhRUg==|nimbalyst-npm-which-6.0.1.tgz"
 	"why-is-node-running@2.3.0|sha512-hUrmaWBdVDcxvYqnyh09zunKzROWjbZTiNy8dBEjkS7ehEDQibXJ7XvlmtbwuTclUiIyN+CyXQD4Vmko8fNm8w==|nimbalyst-npm-why-is-node-running-2.3.0.tgz"
 	"word-wrap@1.2.5|sha512-BN22B5eaMMI9UMtjrGd5g5eCYPpCPDUy0FJXbYsaT5zYxjFOckS53SQDE3pWkVoWpHXVb3BrYcEN4Twa55B5cA==|nimbalyst-npm-word-wrap-1.2.5.tgz"
-	"workerd@1.20260820.1|sha512-/wk4rFNHH6IVMXFe6aPEZsT5YWpWtfKTUMt7+rFkyeGbXcGCy4yxODmJatbqYj0jmqHETdz0+m2mT+vNjXnF7w==|nimbalyst-npm-workerd-1.20260820.1.tgz"
-	"wrangler@4.125.0|sha512-yFpvggu+xk1Hdm/Uxwaqa19bb7GArME4CrCS3Vov68a2TZq2MPO+wLocKbbnIC9K0oLowcdau7/ycxbbNHKCEg==|nimbalyst-npm-wrangler-4.125.0.tgz"
+	"workerd@1.20261023.1|sha512-NeofJFyaYNpqKpFRJW3ApuonaerPd6/JWlfTtLDYf2A6ygqrDEFnYgEXmc0hhOxqnJsSM+kXJN6VebPojzRrsg==|nimbalyst-npm-workerd-1.20261023.1.tgz"
+	"wrangler@4.156.0|sha512-kVLAShuLiNgE3jcrmXcymDf/iPKDPrSxACe5ueugW/33HeNB9E9CkKYchudCeBwgmsnl4k+1zt4NO7vqb/fRuQ==|nimbalyst-npm-wrangler-4.156.0.tgz"
 	"wrap-ansi@6.2.0|sha512-r6lPcBGxZXlIcymEu7InxDMhdW0KDxpLgoFLcguasxCaJ/SOIZwINatK9KY/tf+ZrlywOKU0UDj3ATXUBfxJXA==|nimbalyst-npm-wrap-ansi-6.2.0.tgz"
 	"wrap-ansi@7.0.0|sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q==|nimbalyst-npm-wrap-ansi-7.0.0.tgz"
 	"wrap-ansi@9.0.2|sha512-42AtmgqjV+X1VpdOfyTGOYRi0/zsoLqtXQckTmqTeybT+BDIbM/Guxo7x3pE2vtpr1ok6xRqM9OpBe+Jyoqyww==|nimbalyst-npm-wrap-ansi-9.0.2.tgz"
@@ -1563,7 +1528,6 @@ NIMBALYST_NPM_COMMON=(
 	"ws@6.2.6|sha512-XTrf1gv7kXoVf1hbC3PAyAiPgR8Wz1blcrYIjEsUmr08BLksT41R8KbjmS9408C2ERx7v1JDLD/BkpLEttjfKA==|nimbalyst-npm-ws-6.2.6.tgz"
 	"ws@8.21.0|sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==|nimbalyst-npm-ws-8.21.0.tgz"
 	"ws@8.21.3|sha512-201TZ/kPWxoPr/OKWjquZR1SWKXcvxdH+e1xrx89b3YbmzLMFCLfnaG1HFIgWzJOEWZ7MvpK++odZufgYR50Rw==|nimbalyst-npm-ws-8.21.3.tgz"
-	"wsl-utils@0.1.0|sha512-h3Fbisa2nKGPxCpm89Hk33lBLsnaGBvctQopaBSOW/uIs6FTe1ATyAnKFJrzVs9vpGdsTe73WF3V4lIsk4Gacw==|nimbalyst-npm-wsl-utils-0.1.0.tgz"
 	"xml-name-validator@5.0.0|sha512-EvGK8EJ3DhaHfbRlETOWAS5pO9MZITeauHKJyb8wyajUfQUenkIg2MvLDTZ4T/TgIcm3HU0TFBgWWboAZ30UHg==|nimbalyst-npm-xml-name-validator-5.0.0.tgz"
 	"xml-parse-from-string@1.0.1|sha512-ErcKwJTF54uRzzNMXq2X5sMIy88zJvfN2DmdoQvy7PAFJ+tPRU6ydWuOKNMyfmOjdyBQTFREi60s0Y0SyI0G0g==|nimbalyst-npm-xml-parse-from-string-1.0.1.tgz"
 	"xml2js@0.5.0|sha512-drPFnkQJik/O+uPKpqSgr22mpuFHqKdbS835iAQrUC73L2F5WkboIRd63ai/2Yg6I1jzifPFKH2NTK+cfglkIA==|nimbalyst-npm-xml2js-0.5.0.tgz"
@@ -1587,13 +1551,13 @@ NIMBALYST_NPM_COMMON=(
 	"yargs@17.7.2|sha512-7dSzzRQ++CKnNI/krKnYRV7JKKPUXMEh61soaHKg9mrWEhzFWhFnxPxGl+69cD1Ou63C13NUPCnmIcrvqCuM6w==|nimbalyst-npm-yargs-17.7.2.tgz"
 	"yargs@18.0.0|sha512-4UEqdc2RYGHZc7Doyqkrqiln3p9X2DZVxaGbwhn2pi7MrRagKaOcIKe8L3OxYcbhXLgLFUS3zAYuQjKBQgmuNg==|nimbalyst-npm-yargs-18.0.0.tgz"
 	"yauzl@2.10.0|sha512-p4a9I6X6nu6IhoGmBqAcbJy1mlC4j27vEPZX9F4L4/vZT3Lyq1VkFHw/V/PUcB9Buo+DG3iHkT0x3Qya58zc3g==|nimbalyst-npm-yauzl-2.10.0.tgz"
-	"yjs@13.6.32|sha512-lfiJIIC4Xayt5ItynE407ehlE03pCjeOc4hkR4yxxvvNJ4kuiN25B0g+Qp8XagYz361LLL7DCzR5bvFJ81QKtQ==|nimbalyst-npm-yjs-13.6.32.tgz"
+	"yjs@13.6.33|sha512-q/UYvr1gOk4XII+Cu1CW2dINjYqJJFifTzogEaIARznrvX7uOlHsdTEXcnOBMuIsrCGEEKdNxi74kyMLZlKVfw==|nimbalyst-npm-yjs-13.6.33.tgz"
 	"yn@3.1.1|sha512-Ux4ygGWsu2c7isFWe8Yu1YluJmqVhxqK2cLXNQA5AcC3QfbGNpM7fu0Y8b/z16pXLnFxZYvWhd3fhBY9DLmC6Q==|nimbalyst-npm-yn-3.1.1.tgz"
 	"yocto-queue@0.1.0|sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==|nimbalyst-npm-yocto-queue-0.1.0.tgz"
 	"youch-core@0.3.3|sha512-ho7XuGjLaJ2hWHoK8yFnsUGy2Y5uDpqSTq1FkHLK4/oqKtyUU1AFbOOxY4IpC9f0fTLjwYbslUz0Po5BpD1wrA==|nimbalyst-npm-youch-core-0.3.3.tgz"
 	"youch@4.1.0-beta.10|sha512-rLfVLB4FgQneDr0dv1oddCVZmKjcJ6yX6mS4pU82Mq/Dt9a3cLZQ62pDBL4AUO+uVrCvtWz3ZFUL2HFAFJ/BXQ==|nimbalyst-npm-youch-4.1.0-beta.10.tgz"
 	"zod-to-json-schema@3.25.1|sha512-pM/SU9d3YAggzi6MtR4h7ruuQlqKtad8e9S0fmxcMi+ueAK5Korys/aWcV9LIIHTVbj01NdzxcnXSN+O74ZIVA==|nimbalyst-npm-zod-to-json-schema-3.25.1.tgz"
-	"zod@4.3.6|sha512-rftlrkhHZOcjDwkGlnUtZZkvaPHCsDATp4pGpuOOMDaTdDDXF91wuVDJoWoPsKX/3YPQ5fHuF3STjcYyKr+Qhg==|nimbalyst-npm-zod-4.3.6.tgz"
+	"zod@4.6.7|sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==|nimbalyst-npm-zod-4.6.7.tgz"
 	"zustand@4.5.7|sha512-CHOUy7mu3lbD6o6LJLfllpjkzhHXSBlX8B9+qPddUsIfeF5S/UZ5q0kmCsnRqT1UHFQZchNFDDzMbQsuesHWlw==|nimbalyst-npm-zustand-4.5.7.tgz"
 	"zustand@5.0.11|sha512-fdZY+dk7zn/vbWNCYmzZULHRrss0jx5pPFiOuMZ/5HJN6Yv3u+1Wswy/4MpZEkEGhtNH+pwxZB8OKgUBPzYAGg==|nimbalyst-npm-zustand-5.0.11.tgz"
 	"zwitch@2.0.4|sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==|nimbalyst-npm-zwitch-2.0.4.tgz"
@@ -1603,19 +1567,17 @@ NIMBALYST_NPM_COMMON=(
 # @DESCRIPTION:
 # Array of amd64 package identity|SHA512 SRI|distfile records.
 NIMBALYST_NPM_AMD64=(
-	"@anthropic-ai/claude-agent-sdk-linux-x64@0.3.321|sha512-i/Y8Ps4q68SRwWB54yFXyItBwn5YHIOYY4R1gla6p4UwF/pM+xxrHycv+yecbC7oU30ShuBYKWN9mRIZ/BCMqw==|nimbalyst-npm-anthropic-ai-claude-agent-sdk-linux-x64-0.3.321.tgz"
-	"@cloudflare/workerd-linux-64@1.20260820.1|sha512-TbTYaCBht0OaOWmnVpg43hXVYtIti/Kg6lvO819H2DwbxPpK1BH0z2C+Y7ySrVJLlxZQeic5eN7/noqbP80hJg==|nimbalyst-npm-cloudflare-workerd-linux-64-1.20260820.1.tgz"
+	"@anthropic-ai/claude-agent-sdk-linux-x64@0.3.329|sha512-TKHcN+kOwG1Q6meOhKu9ZCJPUsXRL4dgx07R1BPgm0vREPpsSxaET5w7LuCs4pLIQgATJdqj6hjWtejDhVszNA==|nimbalyst-npm-anthropic-ai-claude-agent-sdk-linux-x64-0.3.329.tgz"
+	"@cloudflare/workerd-linux-64@1.20261023.1|sha512-VHQ6jKFSihjR2+x1buby8XTdBLLJztVnYiB7OLOTYO8aDXB+c1Rd2410PdgFuFYc4AgFEk6PCJLyCLL5L1KBnw==|nimbalyst-npm-cloudflare-workerd-linux-64-1.20261023.1.tgz"
 	"@esbuild/linux-x64@0.25.10|sha512-QSX81KhFoZGwenVyPoberggdW1nrQZSvfVDAIUXr3WqLRZGZqWk/P4T8p2SP+de2Sr5HPcvjhcJzEiulKgnxtA==|nimbalyst-npm-esbuild-linux-x64-0.25.10.tgz"
 	"@esbuild/linux-x64@0.25.12|sha512-uqZMTLr/zR/ed4jIGnwSLkaHmPjOjJvnm6TVVitAa08SLS9Z0VM8wIRx7gWbJB5/J54YuIMInDquWyYvQLZkgw==|nimbalyst-npm-esbuild-linux-x64-0.25.12.tgz"
 	"@esbuild/linux-x64@0.27.7|sha512-hzznmADPt+OmsYzw1EE33ccA+HPdIqiCRq7cQeL1Jlq2gb1+OyWBkMCrYGBJ+sxVzve2ZJEVeePbLM2iEIZSxA==|nimbalyst-npm-esbuild-linux-x64-0.27.7.tgz"
 	"@esbuild/linux-x64@0.28.1|sha512-u/anNYF2mmVOEDwLtnQ1wOr3EZ9sTNGLWrsYGYwHWzGA3Si84IOkHXlbWTD1NB+9/1lcnweYKO54uhxZydNzfA==|nimbalyst-npm-esbuild-linux-x64-0.28.1.tgz"
 	"@esbuild/linux-x64@0.28.2|sha512-4xTZr1FUmSoQW4XIWmit3tzQrUTZM+N3P0XV8xROKYF50XfI7xeO90+1bZvNwxIufQ9hDQVRJH5YhgPVF8A/HQ==|nimbalyst-npm-esbuild-linux-x64-0.28.2.tgz"
-	"@img/sharp-libvips-linux-x64@1.2.4|sha512-tJxiiLsmHc9Ax1bz3oaOYBURTXGIRDODBqhveVHonrHJ9/+k89qbLl0bcJns+e4t4rvaNBxaEZsFtSfAdquPrw==|nimbalyst-npm-img-sharp-libvips-linux-x64-1.2.4.tgz"
-	"@img/sharp-libvips-linux-x64@1.3.1|sha512-+c8ukgwU62DS54nCAjw7keOfHUkmr0B5QHEdcOqRnodF/MNXJbVI8Eopoj4B/0H8Asr65I+A4Amrn7a85/md6A==|nimbalyst-npm-img-sharp-libvips-linux-x64-1.3.1.tgz"
-	"@img/sharp-linux-x64@0.34.5|sha512-MEzd8HPKxVxVenwAa+JRPwEC7QFjoPWuS5NZnBt6B3pu7EG2Ge0id1oLHZpPJdn3OQK+BQDiw9zStiHBTJQQQQ==|nimbalyst-npm-img-sharp-linux-x64-0.34.5.tgz"
-	"@img/sharp-linux-x64@0.35.2|sha512-gi0zFJJRLswfCZmHtJdikXPOc5u7qamSOS3NHedLqLd4W8Q0NqjdBr6TTRIgsfFjqfTsHFgdfvJ9LwqSgcHiAA==|nimbalyst-npm-img-sharp-linux-x64-0.35.2.tgz"
+	"@img/sharp-libvips-linux-x64@1.3.4|sha512-GJ//SSXbnwSDes02umB3nDJLFcQzw8a18V8fyhqr6tV515tOEMdImjjxj1AoafMRz56F3PHgftnj1QEKSU1zkw==|nimbalyst-npm-img-sharp-libvips-linux-x64-1.3.4.tgz"
+	"@img/sharp-linux-x64@0.35.5|sha512-SxFtLTeJInhAA9Q836kux2vZNeOBQEx658qvbboZScr0wIARym3IcGmW7KpVD5sbVg0Ojy+udFQdayYIZyoNog==|nimbalyst-npm-img-sharp-linux-x64-0.35.5.tgz"
 	"@napi-rs/canvas-linux-x64-gnu@0.1.90|sha512-SkKmlHMvA5spXuKfh7p6TsScDf7lp5XlMbiUhjdCtWdOS6Qke/A4qGVOciy6piIUCJibL+YX+IgdGqzm2Mpx/w==|nimbalyst-npm-napi-rs-canvas-linux-x64-gnu-0.1.90.tgz"
-	"@openai/codex@0.167.0-linux-x64|sha512-FNc7danfUng9Sp6w+Fh7kofNHHZpA6VMyNKWsWrS3OwHly69gywTWeiuwrUPXpJSho8Df4xqRsHfHRPzj7zYQg==|nimbalyst-npm-openai-codex-0.167.0-linux-x64.tgz"
+	"@openai/codex@0.171.0-linux-x64|sha512-l66NZkQgdk2C3pbcfULDz42yEUB581MVA6I+Y43Wp4OIqEy73HCdmZ0GTjeAHY2ycuH4N00d9VsLrwT1jxshTw==|nimbalyst-npm-openai-codex-0.171.0-linux-x64.tgz"
 	"@pnpm/exe.linux-x64@12.9.1|sha512-+M5N74hM4fc87AAckxx/UIW+dUnWf2eko+HchJs/NZUxehLhekNyMI/GNaNXlvd+kWR+97XXBD51XRkkNiUtrA==|nimbalyst-npm-pnpm-exe.linux-x64-12.9.1.tgz"
 	"@rollup/rollup-linux-x64-gnu@4.60.2|sha512-UQjrkIdWrKI626Du8lCQ6MJp/6V1LAo2bOK9OTu4mSn8GGXIkPXk/Vsp4bLHCd9Z9Iz2OTEaokUE90VweJgIYQ==|nimbalyst-npm-rollup-rollup-linux-x64-gnu-4.60.2.tgz"
 	"@typescript/typescript-linux-x64@7.0.2|sha512-EYdf2cNg7rgCWJnxCdJ+F3V39O8ihb37eHAu1LK8oAFizgTQbPOK7zHHXbPt8rX24COqODXeI3sIf0fCXG7H/A==|nimbalyst-npm-typescript-typescript-linux-x64-7.0.2.tgz"
@@ -1626,19 +1588,17 @@ NIMBALYST_NPM_AMD64=(
 # @DESCRIPTION:
 # Array of arm64 package identity|SHA512 SRI|distfile records.
 NIMBALYST_NPM_ARM64=(
-	"@anthropic-ai/claude-agent-sdk-linux-arm64@0.3.321|sha512-vdk9tON09SnsSh/6ULzYTBgsKRat6FyIaqnh4snYl3uy3qX0jpv5UuFUWgS5tvQ1ewI0qYF2k+D78El4gi7/iQ==|nimbalyst-npm-anthropic-ai-claude-agent-sdk-linux-arm64-0.3.321.tgz"
-	"@cloudflare/workerd-linux-arm64@1.20260820.1|sha512-FQmri1UF7hBnnpeyC5SZJCAnsSRs3+Ykn9wlO5zxmE2qIgKfbJZ+toJ6qrQyugWlxE65juT33HU6aYLtutLJHw==|nimbalyst-npm-cloudflare-workerd-linux-arm64-1.20260820.1.tgz"
+	"@anthropic-ai/claude-agent-sdk-linux-arm64@0.3.329|sha512-QvIfyMfjiYU2wkMfQ+tXTSwK76pXh/xSgdAFuqcPOiM3qgfi1kImcCIy/0wUnm9HGn0GZLXu7x0/lBu/PNHxVg==|nimbalyst-npm-anthropic-ai-claude-agent-sdk-linux-arm64-0.3.329.tgz"
+	"@cloudflare/workerd-linux-arm64@1.20261023.1|sha512-ilpRHzfDN8YFRM5CLRKuFw40x/LJBS89yVdhdQmxehlVDuBqjKpJB++zPFbTgKRRFaNupgnXc8RHktXAIhgCmQ==|nimbalyst-npm-cloudflare-workerd-linux-arm64-1.20261023.1.tgz"
 	"@esbuild/linux-arm64@0.25.10|sha512-5luJWN6YKBsawd5f9i4+c+geYiVEw20FVW5x0v1kEMWNq8UctFjDiMATBxLvmmHA4bf7F6hTRaJgtghFr9iziQ==|nimbalyst-npm-esbuild-linux-arm64-0.25.10.tgz"
 	"@esbuild/linux-arm64@0.25.12|sha512-8bwX7a8FghIgrupcxb4aUmYDLp8pX06rGh5HqDT7bB+8Rdells6mHvrFHHW2JAOPZUbnjUpKTLg6ECyzvas2AQ==|nimbalyst-npm-esbuild-linux-arm64-0.25.12.tgz"
 	"@esbuild/linux-arm64@0.27.7|sha512-RZPHBoxXuNnPQO9rvjh5jdkRmVizktkT7TCDkDmQ0W2SwHInKCAV95GRuvdSvA7w4VMwfCjUiPwDi0ZO6Nfe9A==|nimbalyst-npm-esbuild-linux-arm64-0.27.7.tgz"
 	"@esbuild/linux-arm64@0.28.1|sha512-yHs+0uc8+nvEAfAfxrWQKK5peSNzBc4PegcMO0EJ2hT71uA7vB8Ihg2e77R2P7SG5uYjPbHlLLmve4LLLRCf0g==|nimbalyst-npm-esbuild-linux-arm64-0.28.1.tgz"
 	"@esbuild/linux-arm64@0.28.2|sha512-pW4AC0P3it8c7do9MVM4p51FzHzdM/TZrerurgRcHJ2WTa1VQ1CIq18xncfpBJw4ojkiZZrKW2yIBWBP92j6Ug==|nimbalyst-npm-esbuild-linux-arm64-0.28.2.tgz"
-	"@img/sharp-libvips-linux-arm64@1.2.4|sha512-excjX8DfsIcJ10x1Kzr4RcWe1edC9PquDRRPx3YVCvQv+U5p7Yin2s32ftzikXojb1PIFc/9Mt28/y+iRklkrw==|nimbalyst-npm-img-sharp-libvips-linux-arm64-1.2.4.tgz"
-	"@img/sharp-libvips-linux-arm64@1.3.1|sha512-JznefmcK9j1JKPz8AkQDh89kjojubyfOasWBPKfzMIhPwsgDy9evpE/naJTXXXmghS1iFwR8u/kTwh/I2/+GCw==|nimbalyst-npm-img-sharp-libvips-linux-arm64-1.3.1.tgz"
-	"@img/sharp-linux-arm64@0.34.5|sha512-bKQzaJRY/bkPOXyKx5EVup7qkaojECG6NLYswgktOZjaXecSAeCWiZwwiFf3/Y+O1HrauiE3FVsGxFg8c24rZg==|nimbalyst-npm-img-sharp-linux-arm64-0.34.5.tgz"
-	"@img/sharp-linux-arm64@0.35.2|sha512-af12Pnd0ZGu2HfP8NayB0kk6eC/lrfbQE6HlR4jD+34wdJ1Vw9TF6TMn6ZvffT+WgqVsl0hRbmNvz2u/23VmwA==|nimbalyst-npm-img-sharp-linux-arm64-0.35.2.tgz"
+	"@img/sharp-libvips-linux-arm64@1.3.4|sha512-Y3dgX/6lE2QhQb+Gxy0WZxfg9MEm/JBjamZpS2IklP7xIQoKN4hzAm7KcMVGtaVDt3neE9OKBC7vAfonA/Lr1A==|nimbalyst-npm-img-sharp-libvips-linux-arm64-1.3.4.tgz"
+	"@img/sharp-linux-arm64@0.35.5|sha512-LYVx5JTsOM2CBzmxreh+nl64/3H6Xb09iSLknqH47z2T2DFFxDeFLP5y4dJwe6H7uGQlHPyEEtIqyo3DYsRwdQ==|nimbalyst-npm-img-sharp-linux-arm64-0.35.5.tgz"
 	"@napi-rs/canvas-linux-arm64-gnu@0.1.90|sha512-vbWFp8lrP8NIM5L4zNOwnsqKIkJo0+GIRUDcLFV9XEJCptCc1FY6/tM02PT7GN4PBgochUPB1nBHdji6q3ieyQ==|nimbalyst-npm-napi-rs-canvas-linux-arm64-gnu-0.1.90.tgz"
-	"@openai/codex@0.167.0-linux-arm64|sha512-5cv+sybRWqpRJL6KCv3YSnIx1GHRmjek997C38n1Zfno4HomKDLkNSjWLDOOc2+ISlVNSRRnySWq4zKmzlY12g==|nimbalyst-npm-openai-codex-0.167.0-linux-arm64.tgz"
+	"@openai/codex@0.171.0-linux-arm64|sha512-9z17t4bbUJ9UCIb49O4PoA+ki+45q3rd8nZ8PeH6sYnlKkBld/Xpo/OS3h3Ti954+foshX4o7k5TCU8N7zzqQA==|nimbalyst-npm-openai-codex-0.171.0-linux-arm64.tgz"
 	"@pnpm/exe.linux-arm64@12.9.1|sha512-cx+uF6xqwEtm7B8NV+1ve0xBg9gcuzQZ5R+0WgOWvKG/h978UljS6BgWs1ipIGuGgUdeVhm3PKmBltXIcczLXA==|nimbalyst-npm-pnpm-exe.linux-arm64-12.9.1.tgz"
 	"@rollup/rollup-linux-arm64-gnu@4.60.2|sha512-bO/rVDiDUuM2YfuCUwZ1t1cP+/yqjqz+Xf2VtkdppefuOFS2OSeAfgafaHNkFn0t02hEyXngZkxtGqXcXwO8Rg==|nimbalyst-npm-rollup-rollup-linux-arm64-gnu-4.60.2.tgz"
 	"@typescript/typescript-linux-arm64@7.0.2|sha512-Qh4eU4/y3yDjnfjjyPYihMj5/ODIlmt+Bzu17OI+fiSRDW57QmU5SiN63exPRNJPKUzcc1INa1NXdrJ+MqHjUQ==|nimbalyst-npm-typescript-typescript-linux-arm64-7.0.2.tgz"
@@ -1656,7 +1616,7 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/@agentclientprotocol/sdk/-/sdk-0.20.0.tgz -> nimbalyst-npm-agentclientprotocol-sdk-0.20.0.tgz
 		https://registry.npmjs.org/@alloc/quick-lru/-/quick-lru-5.2.0.tgz -> nimbalyst-npm-alloc-quick-lru-5.2.0.tgz
 		https://registry.npmjs.org/@antfu/install-pkg/-/install-pkg-1.1.0.tgz -> nimbalyst-npm-antfu-install-pkg-1.1.0.tgz
-		https://registry.npmjs.org/@anthropic-ai/claude-agent-sdk/-/claude-agent-sdk-0.3.321.tgz -> nimbalyst-npm-anthropic-ai-claude-agent-sdk-0.3.321.tgz
+		https://registry.npmjs.org/@anthropic-ai/claude-agent-sdk/-/claude-agent-sdk-0.3.329.tgz -> nimbalyst-npm-anthropic-ai-claude-agent-sdk-0.3.329.tgz
 		https://registry.npmjs.org/@anthropic-ai/sdk/-/sdk-0.115.0.tgz -> nimbalyst-npm-anthropic-ai-sdk-0.115.0.tgz
 		https://registry.npmjs.org/@asamuzakjp/css-color/-/css-color-3.2.0.tgz -> nimbalyst-npm-asamuzakjp-css-color-3.2.0.tgz
 		https://registry.npmjs.org/@asamuzakjp/css-color/-/css-color-4.1.2.tgz -> nimbalyst-npm-asamuzakjp-css-color-4.1.2.tgz
@@ -1704,7 +1664,7 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/@cloudflare/containers/-/containers-0.3.7.tgz -> nimbalyst-npm-cloudflare-containers-0.3.7.tgz
 		https://registry.npmjs.org/@cloudflare/kv-asset-handler/-/kv-asset-handler-0.5.0.tgz -> nimbalyst-npm-cloudflare-kv-asset-handler-0.5.0.tgz
 		https://registry.npmjs.org/@cloudflare/sandbox/-/sandbox-0.13.0-next.751.1.tgz -> nimbalyst-npm-cloudflare-sandbox-0.13.0-next.751.1.tgz
-		https://registry.npmjs.org/@cloudflare/unenv-preset/-/unenv-preset-2.16.1.tgz -> nimbalyst-npm-cloudflare-unenv-preset-2.16.1.tgz
+		https://registry.npmjs.org/@cloudflare/unenv-preset/-/unenv-preset-2.16.2.tgz -> nimbalyst-npm-cloudflare-unenv-preset-2.16.2.tgz
 		https://registry.npmjs.org/@cloudflare/workers-types/-/workers-types-5.20260908.1.tgz -> nimbalyst-npm-cloudflare-workers-types-5.20260908.1.tgz
 		https://registry.npmjs.org/@cspotcode/source-map-support/-/source-map-support-0.8.1.tgz -> nimbalyst-npm-cspotcode-source-map-support-0.8.1.tgz
 		https://registry.npmjs.org/@csstools/color-helpers/-/color-helpers-5.1.0.tgz -> nimbalyst-npm-csstools-color-helpers-5.1.0.tgz
@@ -1758,7 +1718,7 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/@floating-ui/react/-/react-0.27.20.tgz -> nimbalyst-npm-floating-ui-react-0.27.20.tgz
 		https://registry.npmjs.org/@floating-ui/utils/-/utils-0.2.12.tgz -> nimbalyst-npm-floating-ui-utils-0.2.12.tgz
 		https://registry.npmjs.org/@formulajs/formulajs/-/formulajs-4.6.0.tgz -> nimbalyst-npm-formulajs-formulajs-4.6.0.tgz
-		https://registry.npmjs.org/@hono/node-server/-/node-server-1.19.17.tgz -> nimbalyst-npm-hono-node-server-1.19.17.tgz
+		https://registry.npmjs.org/@hono/node-server/-/node-server-2.1.6.tgz -> nimbalyst-npm-hono-node-server-2.1.6.tgz
 		https://registry.npmjs.org/@huggingface/jinja/-/jinja-0.5.9.tgz -> nimbalyst-npm-huggingface-jinja-0.5.9.tgz
 		https://registry.npmjs.org/@huggingface/transformers/-/transformers-3.8.1.tgz -> nimbalyst-npm-huggingface-transformers-3.8.1.tgz
 		https://registry.npmjs.org/@humanfs/core/-/core-0.19.2.tgz -> nimbalyst-npm-humanfs-core-0.19.2.tgz
@@ -1769,7 +1729,7 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/@iconify/types/-/types-2.0.0.tgz -> nimbalyst-npm-iconify-types-2.0.0.tgz
 		https://registry.npmjs.org/@iconify/utils/-/utils-3.1.0.tgz -> nimbalyst-npm-iconify-utils-3.1.0.tgz
 		https://registry.npmjs.org/@img/colour/-/colour-1.1.0.tgz -> nimbalyst-npm-img-colour-1.1.0.tgz
-		https://registry.npmjs.org/@img/sharp-wasm32/-/sharp-wasm32-0.35.2.tgz -> nimbalyst-npm-img-sharp-wasm32-0.35.2.tgz
+		https://registry.npmjs.org/@img/sharp-wasm32/-/sharp-wasm32-0.35.5.tgz -> nimbalyst-npm-img-sharp-wasm32-0.35.5.tgz
 		https://registry.npmjs.org/@isaacs/cliui/-/cliui-9.0.0.tgz -> nimbalyst-npm-isaacs-cliui-9.0.0.tgz
 		https://registry.npmjs.org/@isaacs/fs-minipass/-/fs-minipass-4.0.1.tgz -> nimbalyst-npm-isaacs-fs-minipass-4.0.1.tgz
 		https://registry.npmjs.org/@jimp/core/-/core-1.6.1.tgz -> nimbalyst-npm-jimp-core-1.6.1.tgz
@@ -1846,7 +1806,7 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/@microsoft/tsdoc-config/-/tsdoc-config-0.18.1.tgz -> nimbalyst-npm-microsoft-tsdoc-config-0.18.1.tgz
 		https://registry.npmjs.org/@microsoft/tsdoc/-/tsdoc-0.16.0.tgz -> nimbalyst-npm-microsoft-tsdoc-0.16.0.tgz
 		https://registry.npmjs.org/@mixmark-io/domino/-/domino-2.2.0.tgz -> nimbalyst-npm-mixmark-io-domino-2.2.0.tgz
-		https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.32.1.tgz -> nimbalyst-npm-modelcontextprotocol-sdk-1.32.1.tgz
+		https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.32.2.tgz -> nimbalyst-npm-modelcontextprotocol-sdk-1.32.2.tgz
 		https://registry.npmjs.org/@monaco-editor/loader/-/loader-1.7.0.tgz -> nimbalyst-npm-monaco-editor-loader-1.7.0.tgz
 		https://registry.npmjs.org/@monaco-editor/react/-/react-4.7.0.tgz -> nimbalyst-npm-monaco-editor-react-4.7.0.tgz
 		https://registry.npmjs.org/@napi-rs/canvas/-/canvas-0.1.90.tgz -> nimbalyst-npm-napi-rs-canvas-0.1.90.tgz
@@ -1855,8 +1815,8 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/@nodelib/fs.scandir/-/fs.scandir-2.1.5.tgz -> nimbalyst-npm-nodelib-fs.scandir-2.1.5.tgz
 		https://registry.npmjs.org/@nodelib/fs.stat/-/fs.stat-2.0.5.tgz -> nimbalyst-npm-nodelib-fs.stat-2.0.5.tgz
 		https://registry.npmjs.org/@nodelib/fs.walk/-/fs.walk-1.2.8.tgz -> nimbalyst-npm-nodelib-fs.walk-1.2.8.tgz
-		https://registry.npmjs.org/@openai/codex-sdk/-/codex-sdk-0.167.0.tgz -> nimbalyst-npm-openai-codex-sdk-0.167.0.tgz
-		https://registry.npmjs.org/@openai/codex/-/codex-0.167.0.tgz -> nimbalyst-npm-openai-codex-0.167.0.tgz
+		https://registry.npmjs.org/@openai/codex-sdk/-/codex-sdk-0.171.0.tgz -> nimbalyst-npm-openai-codex-sdk-0.171.0.tgz
+		https://registry.npmjs.org/@openai/codex/-/codex-0.171.0.tgz -> nimbalyst-npm-openai-codex-0.171.0.tgz
 		https://registry.npmjs.org/@opencode-ai/sdk/-/sdk-1.3.0.tgz -> nimbalyst-npm-opencode-ai-sdk-1.3.0.tgz
 		https://registry.npmjs.org/@peculiar/asn1-schema/-/asn1-schema-2.9.4.tgz -> nimbalyst-npm-peculiar-asn1-schema-2.9.4.tgz
 		https://registry.npmjs.org/@peculiar/json-schema/-/json-schema-1.1.12.tgz -> nimbalyst-npm-peculiar-json-schema-1.1.12.tgz
@@ -2057,14 +2017,14 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/@upsetjs/venn.js/-/venn.js-2.0.0.tgz -> nimbalyst-npm-upsetjs-venn.js-2.0.0.tgz
 		https://registry.npmjs.org/@vitejs/plugin-react/-/plugin-react-4.7.0.tgz -> nimbalyst-npm-vitejs-plugin-react-4.7.0.tgz
 		https://registry.npmjs.org/@vitejs/plugin-react/-/plugin-react-5.2.0.tgz -> nimbalyst-npm-vitejs-plugin-react-5.2.0.tgz
-		https://registry.npmjs.org/@vitest/expect/-/expect-4.1.11.tgz -> nimbalyst-npm-vitest-expect-4.1.11.tgz
-		https://registry.npmjs.org/@vitest/mocker/-/mocker-4.1.11.tgz -> nimbalyst-npm-vitest-mocker-4.1.11.tgz
-		https://registry.npmjs.org/@vitest/pretty-format/-/pretty-format-4.1.11.tgz -> nimbalyst-npm-vitest-pretty-format-4.1.11.tgz
-		https://registry.npmjs.org/@vitest/runner/-/runner-4.1.11.tgz -> nimbalyst-npm-vitest-runner-4.1.11.tgz
-		https://registry.npmjs.org/@vitest/snapshot/-/snapshot-4.1.11.tgz -> nimbalyst-npm-vitest-snapshot-4.1.11.tgz
-		https://registry.npmjs.org/@vitest/spy/-/spy-4.1.11.tgz -> nimbalyst-npm-vitest-spy-4.1.11.tgz
-		https://registry.npmjs.org/@vitest/ui/-/ui-4.1.11.tgz -> nimbalyst-npm-vitest-ui-4.1.11.tgz
-		https://registry.npmjs.org/@vitest/utils/-/utils-4.1.11.tgz -> nimbalyst-npm-vitest-utils-4.1.11.tgz
+		https://registry.npmjs.org/@vitest/expect/-/expect-4.1.12.tgz -> nimbalyst-npm-vitest-expect-4.1.12.tgz
+		https://registry.npmjs.org/@vitest/mocker/-/mocker-4.1.12.tgz -> nimbalyst-npm-vitest-mocker-4.1.12.tgz
+		https://registry.npmjs.org/@vitest/pretty-format/-/pretty-format-4.1.12.tgz -> nimbalyst-npm-vitest-pretty-format-4.1.12.tgz
+		https://registry.npmjs.org/@vitest/runner/-/runner-4.1.12.tgz -> nimbalyst-npm-vitest-runner-4.1.12.tgz
+		https://registry.npmjs.org/@vitest/snapshot/-/snapshot-4.1.12.tgz -> nimbalyst-npm-vitest-snapshot-4.1.12.tgz
+		https://registry.npmjs.org/@vitest/spy/-/spy-4.1.12.tgz -> nimbalyst-npm-vitest-spy-4.1.12.tgz
+		https://registry.npmjs.org/@vitest/ui/-/ui-4.1.12.tgz -> nimbalyst-npm-vitest-ui-4.1.12.tgz
+		https://registry.npmjs.org/@vitest/utils/-/utils-4.1.12.tgz -> nimbalyst-npm-vitest-utils-4.1.12.tgz
 		https://registry.npmjs.org/@volar/language-core/-/language-core-2.4.28.tgz -> nimbalyst-npm-volar-language-core-2.4.28.tgz
 		https://registry.npmjs.org/@volar/source-map/-/source-map-2.4.28.tgz -> nimbalyst-npm-volar-source-map-2.4.28.tgz
 		https://registry.npmjs.org/@volar/typescript/-/typescript-2.4.28.tgz -> nimbalyst-npm-volar-typescript-2.4.28.tgz
@@ -2080,7 +2040,6 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/@zed-industries/codex-acp/-/codex-acp-0.12.0.tgz -> nimbalyst-npm-zed-industries-codex-acp-0.12.0.tgz
 		https://registry.npmjs.org/abbrev/-/abbrev-4.0.0.tgz -> nimbalyst-npm-abbrev-4.0.0.tgz
 		https://registry.npmjs.org/abort-controller/-/abort-controller-3.0.0.tgz -> nimbalyst-npm-abort-controller-3.0.0.tgz
-		https://registry.npmjs.org/accepts/-/accepts-1.3.8.tgz -> nimbalyst-npm-accepts-1.3.8.tgz
 		https://registry.npmjs.org/accepts/-/accepts-2.0.0.tgz -> nimbalyst-npm-accepts-2.0.0.tgz
 		https://registry.npmjs.org/acorn-jsx/-/acorn-jsx-5.3.2.tgz -> nimbalyst-npm-acorn-jsx-5.3.2.tgz
 		https://registry.npmjs.org/acorn-walk/-/acorn-walk-8.3.5.tgz -> nimbalyst-npm-acorn-walk-8.3.5.tgz
@@ -2109,7 +2068,6 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/argparse/-/argparse-2.0.1.tgz -> nimbalyst-npm-argparse-2.0.1.tgz
 		https://registry.npmjs.org/aria-hidden/-/aria-hidden-1.2.6.tgz -> nimbalyst-npm-aria-hidden-1.2.6.tgz
 		https://registry.npmjs.org/aria-query/-/aria-query-5.3.0.tgz -> nimbalyst-npm-aria-query-5.3.0.tgz
-		https://registry.npmjs.org/array-flatten/-/array-flatten-1.1.1.tgz -> nimbalyst-npm-array-flatten-1.1.1.tgz
 		https://registry.npmjs.org/asn1js/-/asn1js-3.0.10.tgz -> nimbalyst-npm-asn1js-3.0.10.tgz
 		https://registry.npmjs.org/assertion-error/-/assertion-error-2.0.1.tgz -> nimbalyst-npm-assertion-error-2.0.1.tgz
 		https://registry.npmjs.org/async-exit-hook/-/async-exit-hook-2.0.1.tgz -> nimbalyst-npm-async-exit-hook-2.0.1.tgz
@@ -2135,8 +2093,7 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/blake3-wasm/-/blake3-wasm-2.1.5.tgz -> nimbalyst-npm-blake3-wasm-2.1.5.tgz
 		https://registry.npmjs.org/bluebird/-/bluebird-3.7.2.tgz -> nimbalyst-npm-bluebird-3.7.2.tgz
 		https://registry.npmjs.org/bmp-ts/-/bmp-ts-1.0.9.tgz -> nimbalyst-npm-bmp-ts-1.0.9.tgz
-		https://registry.npmjs.org/body-parser/-/body-parser-1.20.8.tgz -> nimbalyst-npm-body-parser-1.20.8.tgz
-		https://registry.npmjs.org/body-parser/-/body-parser-2.3.0.tgz -> nimbalyst-npm-body-parser-2.3.0.tgz
+		https://registry.npmjs.org/body-parser/-/body-parser-2.4.0.tgz -> nimbalyst-npm-body-parser-2.4.0.tgz
 		https://registry.npmjs.org/boolean/-/boolean-3.2.0.tgz -> nimbalyst-npm-boolean-3.2.0.tgz
 		https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.21.tgz -> nimbalyst-npm-brace-expansion-1.1.21.tgz
 		https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.1.7.tgz -> nimbalyst-npm-brace-expansion-2.1.7.tgz
@@ -2150,7 +2107,6 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/bufferutil/-/bufferutil-4.1.0.tgz -> nimbalyst-npm-bufferutil-4.1.0.tgz
 		https://registry.npmjs.org/builder-util-runtime/-/builder-util-runtime-9.7.0.tgz -> nimbalyst-npm-builder-util-runtime-9.7.0.tgz
 		https://registry.npmjs.org/builder-util/-/builder-util-26.15.3.tgz -> nimbalyst-npm-builder-util-26.15.3.tgz
-		https://registry.npmjs.org/bundle-name/-/bundle-name-4.1.0.tgz -> nimbalyst-npm-bundle-name-4.1.0.tgz
 		https://registry.npmjs.org/bundle-require/-/bundle-require-5.1.0.tgz -> nimbalyst-npm-bundle-require-5.1.0.tgz
 		https://registry.npmjs.org/bytes/-/bytes-3.1.2.tgz -> nimbalyst-npm-bytes-3.1.2.tgz
 		https://registry.npmjs.org/bytestreamjs/-/bytestreamjs-2.0.1.tgz -> nimbalyst-npm-bytestreamjs-2.0.1.tgz
@@ -2212,12 +2168,11 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/confbox/-/confbox-0.1.8.tgz -> nimbalyst-npm-confbox-0.1.8.tgz
 		https://registry.npmjs.org/confbox/-/confbox-0.2.4.tgz -> nimbalyst-npm-confbox-0.2.4.tgz
 		https://registry.npmjs.org/consola/-/consola-3.4.2.tgz -> nimbalyst-npm-consola-3.4.2.tgz
-		https://registry.npmjs.org/content-disposition/-/content-disposition-0.5.4.tgz -> nimbalyst-npm-content-disposition-0.5.4.tgz
 		https://registry.npmjs.org/content-disposition/-/content-disposition-1.1.0.tgz -> nimbalyst-npm-content-disposition-1.1.0.tgz
 		https://registry.npmjs.org/content-type/-/content-type-1.0.5.tgz -> nimbalyst-npm-content-type-1.0.5.tgz
 		https://registry.npmjs.org/content-type/-/content-type-2.0.0.tgz -> nimbalyst-npm-content-type-2.0.0.tgz
+		https://registry.npmjs.org/content-type/-/content-type-2.1.0.tgz -> nimbalyst-npm-content-type-2.1.0.tgz
 		https://registry.npmjs.org/convert-source-map/-/convert-source-map-2.0.0.tgz -> nimbalyst-npm-convert-source-map-2.0.0.tgz
-		https://registry.npmjs.org/cookie-signature/-/cookie-signature-1.0.7.tgz -> nimbalyst-npm-cookie-signature-1.0.7.tgz
 		https://registry.npmjs.org/cookie-signature/-/cookie-signature-1.2.2.tgz -> nimbalyst-npm-cookie-signature-1.2.2.tgz
 		https://registry.npmjs.org/cookie/-/cookie-0.7.2.tgz -> nimbalyst-npm-cookie-0.7.2.tgz
 		https://registry.npmjs.org/cookie/-/cookie-1.1.1.tgz -> nimbalyst-npm-cookie-1.1.1.tgz
@@ -2285,7 +2240,6 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/dayjs/-/dayjs-1.11.23.tgz -> nimbalyst-npm-dayjs-1.11.23.tgz
 		https://registry.npmjs.org/de-indent/-/de-indent-1.0.2.tgz -> nimbalyst-npm-de-indent-1.0.2.tgz
 		https://registry.npmjs.org/debounce-fn/-/debounce-fn-4.0.0.tgz -> nimbalyst-npm-debounce-fn-4.0.0.tgz
-		https://registry.npmjs.org/debug/-/debug-2.6.9.tgz -> nimbalyst-npm-debug-2.6.9.tgz
 		https://registry.npmjs.org/debug/-/debug-4.4.3.tgz -> nimbalyst-npm-debug-4.4.3.tgz
 		https://registry.npmjs.org/decamelize/-/decamelize-1.2.0.tgz -> nimbalyst-npm-decamelize-1.2.0.tgz
 		https://registry.npmjs.org/decimal.js-light/-/decimal.js-light-2.5.1.tgz -> nimbalyst-npm-decimal.js-light-2.5.1.tgz
@@ -2293,17 +2247,13 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/decode-named-character-reference/-/decode-named-character-reference-1.3.0.tgz -> nimbalyst-npm-decode-named-character-reference-1.3.0.tgz
 		https://registry.npmjs.org/decompress-response/-/decompress-response-6.0.0.tgz -> nimbalyst-npm-decompress-response-6.0.0.tgz
 		https://registry.npmjs.org/deep-is/-/deep-is-0.1.4.tgz -> nimbalyst-npm-deep-is-0.1.4.tgz
-		https://registry.npmjs.org/default-browser-id/-/default-browser-id-5.0.1.tgz -> nimbalyst-npm-default-browser-id-5.0.1.tgz
-		https://registry.npmjs.org/default-browser/-/default-browser-5.5.0.tgz -> nimbalyst-npm-default-browser-5.5.0.tgz
 		https://registry.npmjs.org/defer-to-connect/-/defer-to-connect-2.0.1.tgz -> nimbalyst-npm-defer-to-connect-2.0.1.tgz
 		https://registry.npmjs.org/define-data-property/-/define-data-property-1.1.4.tgz -> nimbalyst-npm-define-data-property-1.1.4.tgz
-		https://registry.npmjs.org/define-lazy-prop/-/define-lazy-prop-3.0.0.tgz -> nimbalyst-npm-define-lazy-prop-3.0.0.tgz
 		https://registry.npmjs.org/define-properties/-/define-properties-1.2.1.tgz -> nimbalyst-npm-define-properties-1.2.1.tgz
 		https://registry.npmjs.org/delaunator/-/delaunator-5.1.0.tgz -> nimbalyst-npm-delaunator-5.1.0.tgz
 		https://registry.npmjs.org/delayed-stream/-/delayed-stream-1.0.0.tgz -> nimbalyst-npm-delayed-stream-1.0.0.tgz
 		https://registry.npmjs.org/depd/-/depd-2.0.0.tgz -> nimbalyst-npm-depd-2.0.0.tgz
 		https://registry.npmjs.org/dequal/-/dequal-2.0.3.tgz -> nimbalyst-npm-dequal-2.0.3.tgz
-		https://registry.npmjs.org/destroy/-/destroy-1.2.0.tgz -> nimbalyst-npm-destroy-1.2.0.tgz
 		https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz -> nimbalyst-npm-detect-libc-2.1.2.tgz
 		https://registry.npmjs.org/detect-node-es/-/detect-node-es-1.1.0.tgz -> nimbalyst-npm-detect-node-es-1.1.0.tgz
 		https://registry.npmjs.org/detect-node/-/detect-node-2.1.0.tgz -> nimbalyst-npm-detect-node-2.1.0.tgz
@@ -2319,7 +2269,7 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/dmg-builder/-/dmg-builder-26.15.3.tgz -> nimbalyst-npm-dmg-builder-26.15.3.tgz
 		https://registry.npmjs.org/dom-accessibility-api/-/dom-accessibility-api-0.5.16.tgz -> nimbalyst-npm-dom-accessibility-api-0.5.16.tgz
 		https://registry.npmjs.org/dom-accessibility-api/-/dom-accessibility-api-0.6.3.tgz -> nimbalyst-npm-dom-accessibility-api-0.6.3.tgz
-		https://registry.npmjs.org/dompurify/-/dompurify-3.4.14.tgz -> nimbalyst-npm-dompurify-3.4.14.tgz
+		https://registry.npmjs.org/dompurify/-/dompurify-3.4.17.tgz -> nimbalyst-npm-dompurify-3.4.17.tgz
 		https://registry.npmjs.org/dot-prop/-/dot-prop-6.0.1.tgz -> nimbalyst-npm-dot-prop-6.0.1.tgz
 		https://registry.npmjs.org/dotenv-expand/-/dotenv-expand-11.0.7.tgz -> nimbalyst-npm-dotenv-expand-11.0.7.tgz
 		https://registry.npmjs.org/dotenv/-/dotenv-16.6.1.tgz -> nimbalyst-npm-dotenv-16.6.1.tgz
@@ -2336,7 +2286,7 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/electron-updater/-/electron-updater-6.8.9.tgz -> nimbalyst-npm-electron-updater-6.8.9.tgz
 		https://registry.npmjs.org/electron-vite/-/electron-vite-4.0.1.tgz -> nimbalyst-npm-electron-vite-4.0.1.tgz
 		https://registry.npmjs.org/electron-winstaller/-/electron-winstaller-5.4.0.tgz -> nimbalyst-npm-electron-winstaller-5.4.0.tgz
-		https://registry.npmjs.org/electron/-/electron-43.7.0.tgz -> nimbalyst-npm-electron-43.7.0.tgz
+		https://registry.npmjs.org/electron/-/electron-45.4.1.tgz -> nimbalyst-npm-electron-45.4.1.tgz
 		https://registry.npmjs.org/elkjs/-/elkjs-0.11.1.tgz -> nimbalyst-npm-elkjs-0.11.1.tgz
 		https://registry.npmjs.org/emoji-regex/-/emoji-regex-10.6.0.tgz -> nimbalyst-npm-emoji-regex-10.6.0.tgz
 		https://registry.npmjs.org/emoji-regex/-/emoji-regex-8.0.0.tgz -> nimbalyst-npm-emoji-regex-8.0.0.tgz
@@ -2394,7 +2344,6 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/exponential-backoff/-/exponential-backoff-3.1.3.tgz -> nimbalyst-npm-exponential-backoff-3.1.3.tgz
 		https://registry.npmjs.org/express-rate-limit/-/express-rate-limit-7.5.1.tgz -> nimbalyst-npm-express-rate-limit-7.5.1.tgz
 		https://registry.npmjs.org/express-rate-limit/-/express-rate-limit-8.5.2.tgz -> nimbalyst-npm-express-rate-limit-8.5.2.tgz
-		https://registry.npmjs.org/express/-/express-4.22.3.tgz -> nimbalyst-npm-express-4.22.3.tgz
 		https://registry.npmjs.org/express/-/express-5.2.1.tgz -> nimbalyst-npm-express-5.2.1.tgz
 		https://registry.npmjs.org/exsolve/-/exsolve-1.0.8.tgz -> nimbalyst-npm-exsolve-1.0.8.tgz
 		https://registry.npmjs.org/extend/-/extend-3.0.2.tgz -> nimbalyst-npm-extend-3.0.2.tgz
@@ -2405,7 +2354,7 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/fast-json-stable-stringify/-/fast-json-stable-stringify-2.1.0.tgz -> nimbalyst-npm-fast-json-stable-stringify-2.1.0.tgz
 		https://registry.npmjs.org/fast-levenshtein/-/fast-levenshtein-2.0.6.tgz -> nimbalyst-npm-fast-levenshtein-2.0.6.tgz
 		https://registry.npmjs.org/fast-sha256/-/fast-sha256-1.3.0.tgz -> nimbalyst-npm-fast-sha256-1.3.0.tgz
-		https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.6.tgz -> nimbalyst-npm-fast-uri-3.1.6.tgz
+		https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.9.tgz -> nimbalyst-npm-fast-uri-3.1.9.tgz
 		https://registry.npmjs.org/fastdom/-/fastdom-1.0.12.tgz -> nimbalyst-npm-fastdom-1.0.12.tgz
 		https://registry.npmjs.org/fastq/-/fastq-1.20.1.tgz -> nimbalyst-npm-fastq-1.20.1.tgz
 		https://registry.npmjs.org/fault/-/fault-1.0.4.tgz -> nimbalyst-npm-fault-1.0.4.tgz
@@ -2418,7 +2367,6 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/file-type/-/file-type-21.3.4.tgz -> nimbalyst-npm-file-type-21.3.4.tgz
 		https://registry.npmjs.org/filelist/-/filelist-1.0.6.tgz -> nimbalyst-npm-filelist-1.0.6.tgz
 		https://registry.npmjs.org/fill-range/-/fill-range-7.1.1.tgz -> nimbalyst-npm-fill-range-7.1.1.tgz
-		https://registry.npmjs.org/finalhandler/-/finalhandler-1.3.2.tgz -> nimbalyst-npm-finalhandler-1.3.2.tgz
 		https://registry.npmjs.org/finalhandler/-/finalhandler-2.1.1.tgz -> nimbalyst-npm-finalhandler-2.1.1.tgz
 		https://registry.npmjs.org/find-up/-/find-up-3.0.0.tgz -> nimbalyst-npm-find-up-3.0.0.tgz
 		https://registry.npmjs.org/find-up/-/find-up-4.1.0.tgz -> nimbalyst-npm-find-up-4.1.0.tgz
@@ -2438,7 +2386,6 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/forwarded/-/forwarded-0.2.0.tgz -> nimbalyst-npm-forwarded-0.2.0.tgz
 		https://registry.npmjs.org/fraction.js/-/fraction.js-5.3.4.tgz -> nimbalyst-npm-fraction.js-5.3.4.tgz
 		https://registry.npmjs.org/fractional-indexing/-/fractional-indexing-3.2.0.tgz -> nimbalyst-npm-fractional-indexing-3.2.0.tgz
-		https://registry.npmjs.org/fresh/-/fresh-0.5.2.tgz -> nimbalyst-npm-fresh-0.5.2.tgz
 		https://registry.npmjs.org/fresh/-/fresh-2.0.0.tgz -> nimbalyst-npm-fresh-2.0.0.tgz
 		https://registry.npmjs.org/front-matter/-/front-matter-4.0.2.tgz -> nimbalyst-npm-front-matter-4.0.2.tgz
 		https://registry.npmjs.org/fs-extra/-/fs-extra-10.1.0.tgz -> nimbalyst-npm-fs-extra-10.1.0.tgz
@@ -2502,7 +2449,7 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/highlight.js/-/highlight.js-10.7.3.tgz -> nimbalyst-npm-highlight.js-10.7.3.tgz
 		https://registry.npmjs.org/highlight.js/-/highlight.js-11.11.1.tgz -> nimbalyst-npm-highlight.js-11.11.1.tgz
 		https://registry.npmjs.org/highlightjs-vue/-/highlightjs-vue-1.0.0.tgz -> nimbalyst-npm-highlightjs-vue-1.0.0.tgz
-		https://registry.npmjs.org/hono/-/hono-4.13.7.tgz -> nimbalyst-npm-hono-4.13.7.tgz
+		https://registry.npmjs.org/hono/-/hono-4.13.16.tgz -> nimbalyst-npm-hono-4.13.16.tgz
 		https://registry.npmjs.org/hosted-git-info/-/hosted-git-info-4.1.0.tgz -> nimbalyst-npm-hosted-git-info-4.1.0.tgz
 		https://registry.npmjs.org/html-encoding-sniffer/-/html-encoding-sniffer-4.0.0.tgz -> nimbalyst-npm-html-encoding-sniffer-4.0.0.tgz
 		https://registry.npmjs.org/html-encoding-sniffer/-/html-encoding-sniffer-6.0.0.tgz -> nimbalyst-npm-html-encoding-sniffer-6.0.0.tgz
@@ -2515,9 +2462,9 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/http2-wrapper/-/http2-wrapper-1.0.3.tgz -> nimbalyst-npm-http2-wrapper-1.0.3.tgz
 		https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-7.0.6.tgz -> nimbalyst-npm-https-proxy-agent-7.0.6.tgz
 		https://registry.npmjs.org/humanize-ms/-/humanize-ms-1.2.1.tgz -> nimbalyst-npm-humanize-ms-1.2.1.tgz
-		https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.4.24.tgz -> nimbalyst-npm-iconv-lite-0.4.24.tgz
 		https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.6.3.tgz -> nimbalyst-npm-iconv-lite-0.6.3.tgz
 		https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.2.tgz -> nimbalyst-npm-iconv-lite-0.7.2.tgz
+		https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.3.tgz -> nimbalyst-npm-iconv-lite-0.7.3.tgz
 		https://registry.npmjs.org/ieee754/-/ieee754-1.2.1.tgz -> nimbalyst-npm-ieee754-1.2.1.tgz
 		https://registry.npmjs.org/ignore/-/ignore-5.3.2.tgz -> nimbalyst-npm-ignore-5.3.2.tgz
 		https://registry.npmjs.org/ignore/-/ignore-7.0.5.tgz -> nimbalyst-npm-ignore-7.0.5.tgz
@@ -2535,7 +2482,7 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz -> nimbalyst-npm-inherits-2.0.4.tgz
 		https://registry.npmjs.org/inline-style-parser/-/inline-style-parser-0.2.7.tgz -> nimbalyst-npm-inline-style-parser-0.2.7.tgz
 		https://registry.npmjs.org/internmap/-/internmap-1.0.1.tgz -> nimbalyst-npm-internmap-1.0.1.tgz
-		https://registry.npmjs.org/ip-address/-/ip-address-10.5.0.tgz -> nimbalyst-npm-ip-address-10.5.0.tgz
+		https://registry.npmjs.org/ip-address/-/ip-address-10.7.5.tgz -> nimbalyst-npm-ip-address-10.7.5.tgz
 		https://registry.npmjs.org/ipaddr.js/-/ipaddr.js-1.9.1.tgz -> nimbalyst-npm-ipaddr.js-1.9.1.tgz
 		https://registry.npmjs.org/is-alphabetical/-/is-alphabetical-1.0.4.tgz -> nimbalyst-npm-is-alphabetical-1.0.4.tgz
 		https://registry.npmjs.org/is-alphabetical/-/is-alphabetical-2.0.1.tgz -> nimbalyst-npm-is-alphabetical-2.0.1.tgz
@@ -2545,19 +2492,16 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/is-core-module/-/is-core-module-2.16.1.tgz -> nimbalyst-npm-is-core-module-2.16.1.tgz
 		https://registry.npmjs.org/is-decimal/-/is-decimal-1.0.4.tgz -> nimbalyst-npm-is-decimal-1.0.4.tgz
 		https://registry.npmjs.org/is-decimal/-/is-decimal-2.0.1.tgz -> nimbalyst-npm-is-decimal-2.0.1.tgz
-		https://registry.npmjs.org/is-docker/-/is-docker-3.0.0.tgz -> nimbalyst-npm-is-docker-3.0.0.tgz
 		https://registry.npmjs.org/is-extglob/-/is-extglob-2.1.1.tgz -> nimbalyst-npm-is-extglob-2.1.1.tgz
 		https://registry.npmjs.org/is-fullwidth-code-point/-/is-fullwidth-code-point-3.0.0.tgz -> nimbalyst-npm-is-fullwidth-code-point-3.0.0.tgz
 		https://registry.npmjs.org/is-glob/-/is-glob-4.0.3.tgz -> nimbalyst-npm-is-glob-4.0.3.tgz
 		https://registry.npmjs.org/is-hexadecimal/-/is-hexadecimal-1.0.4.tgz -> nimbalyst-npm-is-hexadecimal-1.0.4.tgz
 		https://registry.npmjs.org/is-hexadecimal/-/is-hexadecimal-2.0.1.tgz -> nimbalyst-npm-is-hexadecimal-2.0.1.tgz
-		https://registry.npmjs.org/is-inside-container/-/is-inside-container-1.0.0.tgz -> nimbalyst-npm-is-inside-container-1.0.0.tgz
 		https://registry.npmjs.org/is-number/-/is-number-7.0.0.tgz -> nimbalyst-npm-is-number-7.0.0.tgz
 		https://registry.npmjs.org/is-obj/-/is-obj-2.0.0.tgz -> nimbalyst-npm-is-obj-2.0.0.tgz
 		https://registry.npmjs.org/is-plain-obj/-/is-plain-obj-4.1.0.tgz -> nimbalyst-npm-is-plain-obj-4.1.0.tgz
 		https://registry.npmjs.org/is-potential-custom-element-name/-/is-potential-custom-element-name-1.0.1.tgz -> nimbalyst-npm-is-potential-custom-element-name-1.0.1.tgz
 		https://registry.npmjs.org/is-promise/-/is-promise-4.0.0.tgz -> nimbalyst-npm-is-promise-4.0.0.tgz
-		https://registry.npmjs.org/is-wsl/-/is-wsl-3.1.0.tgz -> nimbalyst-npm-is-wsl-3.1.0.tgz
 		https://registry.npmjs.org/isarray/-/isarray-1.0.0.tgz -> nimbalyst-npm-isarray-1.0.0.tgz
 		https://registry.npmjs.org/isbinaryfile/-/isbinaryfile-4.0.10.tgz -> nimbalyst-npm-isbinaryfile-4.0.10.tgz
 		https://registry.npmjs.org/isbinaryfile/-/isbinaryfile-5.0.7.tgz -> nimbalyst-npm-isbinaryfile-5.0.7.tgz
@@ -2646,7 +2590,6 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/matcher/-/matcher-3.0.0.tgz -> nimbalyst-npm-matcher-3.0.0.tgz
 		https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz -> nimbalyst-npm-math-intrinsics-1.1.0.tgz
 		https://registry.npmjs.org/mathjs/-/mathjs-15.2.0.tgz -> nimbalyst-npm-mathjs-15.2.0.tgz
-		https://registry.npmjs.org/mcp-remote/-/mcp-remote-0.1.38.tgz -> nimbalyst-npm-mcp-remote-0.1.38.tgz
 		https://registry.npmjs.org/mdast-util-find-and-replace/-/mdast-util-find-and-replace-3.0.2.tgz -> nimbalyst-npm-mdast-util-find-and-replace-3.0.2.tgz
 		https://registry.npmjs.org/mdast-util-from-markdown/-/mdast-util-from-markdown-2.0.2.tgz -> nimbalyst-npm-mdast-util-from-markdown-2.0.2.tgz
 		https://registry.npmjs.org/mdast-util-gfm-autolink-literal/-/mdast-util-gfm-autolink-literal-2.0.1.tgz -> nimbalyst-npm-mdast-util-gfm-autolink-literal-2.0.1.tgz
@@ -2664,13 +2607,10 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/mdast-util-to-markdown/-/mdast-util-to-markdown-2.1.2.tgz -> nimbalyst-npm-mdast-util-to-markdown-2.1.2.tgz
 		https://registry.npmjs.org/mdast-util-to-string/-/mdast-util-to-string-4.0.0.tgz -> nimbalyst-npm-mdast-util-to-string-4.0.0.tgz
 		https://registry.npmjs.org/mdn-data/-/mdn-data-2.27.1.tgz -> nimbalyst-npm-mdn-data-2.27.1.tgz
-		https://registry.npmjs.org/media-typer/-/media-typer-0.3.0.tgz -> nimbalyst-npm-media-typer-0.3.0.tgz
 		https://registry.npmjs.org/media-typer/-/media-typer-1.1.0.tgz -> nimbalyst-npm-media-typer-1.1.0.tgz
-		https://registry.npmjs.org/merge-descriptors/-/merge-descriptors-1.0.3.tgz -> nimbalyst-npm-merge-descriptors-1.0.3.tgz
 		https://registry.npmjs.org/merge-descriptors/-/merge-descriptors-2.0.0.tgz -> nimbalyst-npm-merge-descriptors-2.0.0.tgz
 		https://registry.npmjs.org/merge2/-/merge2-1.4.1.tgz -> nimbalyst-npm-merge2-1.4.1.tgz
 		https://registry.npmjs.org/mermaid/-/mermaid-11.17.2.tgz -> nimbalyst-npm-mermaid-11.17.2.tgz
-		https://registry.npmjs.org/methods/-/methods-1.1.2.tgz -> nimbalyst-npm-methods-1.1.2.tgz
 		https://registry.npmjs.org/micromark-core-commonmark/-/micromark-core-commonmark-2.0.3.tgz -> nimbalyst-npm-micromark-core-commonmark-2.0.3.tgz
 		https://registry.npmjs.org/micromark-extension-gfm-autolink-literal/-/micromark-extension-gfm-autolink-literal-2.1.0.tgz -> nimbalyst-npm-micromark-extension-gfm-autolink-literal-2.1.0.tgz
 		https://registry.npmjs.org/micromark-extension-gfm-footnote/-/micromark-extension-gfm-footnote-2.1.0.tgz -> nimbalyst-npm-micromark-extension-gfm-footnote-2.1.0.tgz
@@ -2705,7 +2645,6 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/mime-db/-/mime-db-1.54.0.tgz -> nimbalyst-npm-mime-db-1.54.0.tgz
 		https://registry.npmjs.org/mime-types/-/mime-types-2.1.35.tgz -> nimbalyst-npm-mime-types-2.1.35.tgz
 		https://registry.npmjs.org/mime-types/-/mime-types-3.0.2.tgz -> nimbalyst-npm-mime-types-3.0.2.tgz
-		https://registry.npmjs.org/mime/-/mime-1.6.0.tgz -> nimbalyst-npm-mime-1.6.0.tgz
 		https://registry.npmjs.org/mime/-/mime-2.6.0.tgz -> nimbalyst-npm-mime-2.6.0.tgz
 		https://registry.npmjs.org/mime/-/mime-3.0.0.tgz -> nimbalyst-npm-mime-3.0.0.tgz
 		https://registry.npmjs.org/mimic-fn/-/mimic-fn-2.1.0.tgz -> nimbalyst-npm-mimic-fn-2.1.0.tgz
@@ -2713,7 +2652,7 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/mimic-response/-/mimic-response-1.0.1.tgz -> nimbalyst-npm-mimic-response-1.0.1.tgz
 		https://registry.npmjs.org/mimic-response/-/mimic-response-3.1.0.tgz -> nimbalyst-npm-mimic-response-3.1.0.tgz
 		https://registry.npmjs.org/min-indent/-/min-indent-1.0.1.tgz -> nimbalyst-npm-min-indent-1.0.1.tgz
-		https://registry.npmjs.org/miniflare/-/miniflare-5.20260820.0-alpha.tgz -> nimbalyst-npm-miniflare-5.20260820.0-alpha.tgz
+		https://registry.npmjs.org/miniflare/-/miniflare-5.20261023.3-beta.tgz -> nimbalyst-npm-miniflare-5.20261023.3-beta.tgz
 		https://registry.npmjs.org/minimatch/-/minimatch-10.2.5.tgz -> nimbalyst-npm-minimatch-10.2.5.tgz
 		https://registry.npmjs.org/minimatch/-/minimatch-3.1.5.tgz -> nimbalyst-npm-minimatch-3.1.5.tgz
 		https://registry.npmjs.org/minimatch/-/minimatch-5.1.9.tgz -> nimbalyst-npm-minimatch-5.1.9.tgz
@@ -2726,7 +2665,6 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/monaco-editor/-/monaco-editor-0.55.1.tgz -> nimbalyst-npm-monaco-editor-0.55.1.tgz
 		https://registry.npmjs.org/mp4-muxer/-/mp4-muxer-5.2.2.tgz -> nimbalyst-npm-mp4-muxer-5.2.2.tgz
 		https://registry.npmjs.org/mrmime/-/mrmime-2.0.1.tgz -> nimbalyst-npm-mrmime-2.0.1.tgz
-		https://registry.npmjs.org/ms/-/ms-2.0.0.tgz -> nimbalyst-npm-ms-2.0.0.tgz
 		https://registry.npmjs.org/ms/-/ms-2.1.3.tgz -> nimbalyst-npm-ms-2.1.3.tgz
 		https://registry.npmjs.org/muggle-string/-/muggle-string-0.4.1.tgz -> nimbalyst-npm-muggle-string-0.4.1.tgz
 		https://registry.npmjs.org/multimath/-/multimath-2.0.0.tgz -> nimbalyst-npm-multimath-2.0.0.tgz
@@ -2734,9 +2672,8 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/nanoid/-/nanoid-3.3.18.tgz -> nimbalyst-npm-nanoid-3.3.18.tgz
 		https://registry.npmjs.org/nanoid/-/nanoid-5.1.16.tgz -> nimbalyst-npm-nanoid-5.1.16.tgz
 		https://registry.npmjs.org/natural-compare/-/natural-compare-1.4.0.tgz -> nimbalyst-npm-natural-compare-1.4.0.tgz
-		https://registry.npmjs.org/negotiator/-/negotiator-0.6.3.tgz -> nimbalyst-npm-negotiator-0.6.3.tgz
 		https://registry.npmjs.org/negotiator/-/negotiator-1.0.0.tgz -> nimbalyst-npm-negotiator-1.0.0.tgz
-		https://registry.npmjs.org/node-abi/-/node-abi-4.33.0.tgz -> nimbalyst-npm-node-abi-4.33.0.tgz
+		https://registry.npmjs.org/node-abi/-/node-abi-4.36.0.tgz -> nimbalyst-npm-node-abi-4.36.0.tgz
 		https://registry.npmjs.org/node-addon-api/-/node-addon-api-7.1.1.tgz -> nimbalyst-npm-node-addon-api-7.1.1.tgz
 		https://registry.npmjs.org/node-addon-api/-/node-addon-api-8.9.0.tgz -> nimbalyst-npm-node-addon-api-8.9.0.tgz
 		https://registry.npmjs.org/node-api-version/-/node-api-version-0.2.1.tgz -> nimbalyst-npm-node-api-version-0.2.1.tgz
@@ -2768,7 +2705,6 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/onnxruntime-node/-/onnxruntime-node-1.21.0.tgz -> nimbalyst-npm-onnxruntime-node-1.21.0.tgz
 		https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.22.0-dev.20250409-89f8206ba4.tgz -> nimbalyst-npm-onnxruntime-web-1.22.0-dev.20250409-89f8206ba4.tgz
 		https://registry.npmjs.org/open-color/-/open-color-1.9.1.tgz -> nimbalyst-npm-open-color-1.9.1.tgz
-		https://registry.npmjs.org/open/-/open-10.2.0.tgz -> nimbalyst-npm-open-10.2.0.tgz
 		https://registry.npmjs.org/openai/-/openai-4.104.0.tgz -> nimbalyst-npm-openai-4.104.0.tgz
 		https://registry.npmjs.org/openai/-/openai-6.44.0.tgz -> nimbalyst-npm-openai-6.44.0.tgz
 		https://registry.npmjs.org/optionator/-/optionator-0.9.4.tgz -> nimbalyst-npm-optionator-0.9.4.tgz
@@ -2802,7 +2738,6 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/path-key/-/path-key-3.1.1.tgz -> nimbalyst-npm-path-key-3.1.1.tgz
 		https://registry.npmjs.org/path-parse/-/path-parse-1.0.7.tgz -> nimbalyst-npm-path-parse-1.0.7.tgz
 		https://registry.npmjs.org/path-scurry/-/path-scurry-2.0.2.tgz -> nimbalyst-npm-path-scurry-2.0.2.tgz
-		https://registry.npmjs.org/path-to-regexp/-/path-to-regexp-0.1.13.tgz -> nimbalyst-npm-path-to-regexp-0.1.13.tgz
 		https://registry.npmjs.org/path-to-regexp/-/path-to-regexp-6.3.0.tgz -> nimbalyst-npm-path-to-regexp-6.3.0.tgz
 		https://registry.npmjs.org/path-to-regexp/-/path-to-regexp-8.4.2.tgz -> nimbalyst-npm-path-to-regexp-8.4.2.tgz
 		https://registry.npmjs.org/pathe/-/pathe-2.0.3.tgz -> nimbalyst-npm-pathe-2.0.3.tgz
@@ -2841,7 +2776,7 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/postcss-js/-/postcss-js-4.1.0.tgz -> nimbalyst-npm-postcss-js-4.1.0.tgz
 		https://registry.npmjs.org/postcss-load-config/-/postcss-load-config-6.0.1.tgz -> nimbalyst-npm-postcss-load-config-6.0.1.tgz
 		https://registry.npmjs.org/postcss-nested/-/postcss-nested-6.2.0.tgz -> nimbalyst-npm-postcss-nested-6.2.0.tgz
-		https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-6.1.4.tgz -> nimbalyst-npm-postcss-selector-parser-6.1.4.tgz
+		https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-6.1.5.tgz -> nimbalyst-npm-postcss-selector-parser-6.1.5.tgz
 		https://registry.npmjs.org/postcss-value-parser/-/postcss-value-parser-4.2.0.tgz -> nimbalyst-npm-postcss-value-parser-4.2.0.tgz
 		https://registry.npmjs.org/postcss/-/postcss-8.5.26.tgz -> nimbalyst-npm-postcss-8.5.26.tgz
 		https://registry.npmjs.org/posthog-js/-/posthog-js-1.380.0.tgz -> nimbalyst-npm-posthog-js-1.380.0.tgz
@@ -2869,13 +2804,12 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/pvutils/-/pvutils-1.2.0.tgz -> nimbalyst-npm-pvutils-1.2.0.tgz
 		https://registry.npmjs.org/pwacompat/-/pwacompat-2.0.17.tgz -> nimbalyst-npm-pwacompat-2.0.17.tgz
 		https://registry.npmjs.org/qrcode/-/qrcode-1.5.4.tgz -> nimbalyst-npm-qrcode-1.5.4.tgz
-		https://registry.npmjs.org/qs/-/qs-6.16.0.tgz -> nimbalyst-npm-qs-6.16.0.tgz
+		https://registry.npmjs.org/qs/-/qs-6.17.1.tgz -> nimbalyst-npm-qs-6.17.1.tgz
 		https://registry.npmjs.org/quansync/-/quansync-0.2.11.tgz -> nimbalyst-npm-quansync-0.2.11.tgz
 		https://registry.npmjs.org/query-selector-shadow-dom/-/query-selector-shadow-dom-1.0.1.tgz -> nimbalyst-npm-query-selector-shadow-dom-1.0.1.tgz
 		https://registry.npmjs.org/queue-microtask/-/queue-microtask-1.2.3.tgz -> nimbalyst-npm-queue-microtask-1.2.3.tgz
 		https://registry.npmjs.org/quick-lru/-/quick-lru-5.1.1.tgz -> nimbalyst-npm-quick-lru-5.1.1.tgz
 		https://registry.npmjs.org/range-parser/-/range-parser-1.2.1.tgz -> nimbalyst-npm-range-parser-1.2.1.tgz
-		https://registry.npmjs.org/raw-body/-/raw-body-2.5.3.tgz -> nimbalyst-npm-raw-body-2.5.3.tgz
 		https://registry.npmjs.org/raw-body/-/raw-body-3.0.2.tgz -> nimbalyst-npm-raw-body-3.0.2.tgz
 		https://registry.npmjs.org/react-diff-view/-/react-diff-view-3.3.3.tgz -> nimbalyst-npm-react-diff-view-3.3.3.tgz
 		https://registry.npmjs.org/react-dom/-/react-dom-19.2.7.tgz -> nimbalyst-npm-react-dom-19.2.7.tgz
@@ -2931,12 +2865,10 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/roughjs/-/roughjs-4.6.6.tgz -> nimbalyst-npm-roughjs-4.6.6.tgz
 		https://registry.npmjs.org/router/-/router-2.2.0.tgz -> nimbalyst-npm-router-2.2.0.tgz
 		https://registry.npmjs.org/rrweb-cssom/-/rrweb-cssom-0.8.0.tgz -> nimbalyst-npm-rrweb-cssom-0.8.0.tgz
-		https://registry.npmjs.org/run-applescript/-/run-applescript-7.1.0.tgz -> nimbalyst-npm-run-applescript-7.1.0.tgz
 		https://registry.npmjs.org/run-parallel/-/run-parallel-1.2.0.tgz -> nimbalyst-npm-run-parallel-1.2.0.tgz
 		https://registry.npmjs.org/rw/-/rw-1.3.3.tgz -> nimbalyst-npm-rw-1.3.3.tgz
 		https://registry.npmjs.org/rxjs/-/rxjs-7.8.2.tgz -> nimbalyst-npm-rxjs-7.8.2.tgz
 		https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.1.2.tgz -> nimbalyst-npm-safe-buffer-5.1.2.tgz
-		https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.2.1.tgz -> nimbalyst-npm-safe-buffer-5.2.1.tgz
 		https://registry.npmjs.org/safer-buffer/-/safer-buffer-2.1.2.tgz -> nimbalyst-npm-safer-buffer-2.1.2.tgz
 		https://registry.npmjs.org/sanitize-filename/-/sanitize-filename-1.6.4.tgz -> nimbalyst-npm-sanitize-filename-1.6.4.tgz
 		https://registry.npmjs.org/sass/-/sass-1.51.0.tgz -> nimbalyst-npm-sass-1.51.0.tgz
@@ -2949,20 +2881,17 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/semver/-/semver-6.3.1.tgz -> nimbalyst-npm-semver-6.3.1.tgz
 		https://registry.npmjs.org/semver/-/semver-7.7.4.tgz -> nimbalyst-npm-semver-7.7.4.tgz
 		https://registry.npmjs.org/semver/-/semver-7.8.5.tgz -> nimbalyst-npm-semver-7.8.5.tgz
-		https://registry.npmjs.org/send/-/send-0.19.2.tgz -> nimbalyst-npm-send-0.19.2.tgz
 		https://registry.npmjs.org/send/-/send-1.2.1.tgz -> nimbalyst-npm-send-1.2.1.tgz
 		https://registry.npmjs.org/serialize-error/-/serialize-error-7.0.1.tgz -> nimbalyst-npm-serialize-error-7.0.1.tgz
-		https://registry.npmjs.org/serve-static/-/serve-static-1.16.3.tgz -> nimbalyst-npm-serve-static-1.16.3.tgz
 		https://registry.npmjs.org/serve-static/-/serve-static-2.2.1.tgz -> nimbalyst-npm-serve-static-2.2.1.tgz
 		https://registry.npmjs.org/set-blocking/-/set-blocking-2.0.0.tgz -> nimbalyst-npm-set-blocking-2.0.0.tgz
 		https://registry.npmjs.org/setimmediate/-/setimmediate-1.0.5.tgz -> nimbalyst-npm-setimmediate-1.0.5.tgz
 		https://registry.npmjs.org/setprototypeof/-/setprototypeof-1.2.0.tgz -> nimbalyst-npm-setprototypeof-1.2.0.tgz
 		https://registry.npmjs.org/shallow-equal/-/shallow-equal-3.1.0.tgz -> nimbalyst-npm-shallow-equal-3.1.0.tgz
-		https://registry.npmjs.org/sharp/-/sharp-0.34.5.tgz -> nimbalyst-npm-sharp-0.34.5.tgz
-		https://registry.npmjs.org/sharp/-/sharp-0.35.2.tgz -> nimbalyst-npm-sharp-0.35.2.tgz
+		https://registry.npmjs.org/sharp/-/sharp-0.35.5.tgz -> nimbalyst-npm-sharp-0.35.5.tgz
 		https://registry.npmjs.org/shebang-command/-/shebang-command-2.0.0.tgz -> nimbalyst-npm-shebang-command-2.0.0.tgz
 		https://registry.npmjs.org/shebang-regex/-/shebang-regex-3.0.0.tgz -> nimbalyst-npm-shebang-regex-3.0.0.tgz
-		https://registry.npmjs.org/shell-quote/-/shell-quote-1.10.0.tgz -> nimbalyst-npm-shell-quote-1.10.0.tgz
+		https://registry.npmjs.org/shell-quote/-/shell-quote-1.12.0.tgz -> nimbalyst-npm-shell-quote-1.12.0.tgz
 		https://registry.npmjs.org/shiki/-/shiki-4.5.0.tgz -> nimbalyst-npm-shiki-4.5.0.tgz
 		https://registry.npmjs.org/side-channel-list/-/side-channel-list-1.0.1.tgz -> nimbalyst-npm-side-channel-list-1.0.1.tgz
 		https://registry.npmjs.org/side-channel-map/-/side-channel-map-1.0.1.tgz -> nimbalyst-npm-side-channel-map-1.0.1.tgz
@@ -2977,7 +2906,7 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/simple-xml-to-json/-/simple-xml-to-json-1.2.7.tgz -> nimbalyst-npm-simple-xml-to-json-1.2.7.tgz
 		https://registry.npmjs.org/sirv/-/sirv-3.0.2.tgz -> nimbalyst-npm-sirv-3.0.2.tgz
 		https://registry.npmjs.org/sliced/-/sliced-1.0.1.tgz -> nimbalyst-npm-sliced-1.0.1.tgz
-		https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.1.tgz -> nimbalyst-npm-source-map-js-1.2.1.tgz
+		https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.2.tgz -> nimbalyst-npm-source-map-js-1.2.2.tgz
 		https://registry.npmjs.org/source-map-support/-/source-map-support-0.5.21.tgz -> nimbalyst-npm-source-map-support-0.5.21.tgz
 		https://registry.npmjs.org/source-map/-/source-map-0.6.1.tgz -> nimbalyst-npm-source-map-0.6.1.tgz
 		https://registry.npmjs.org/source-map/-/source-map-0.7.6.tgz -> nimbalyst-npm-source-map-0.7.6.tgz
@@ -2992,7 +2921,6 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/state-local/-/state-local-1.0.7.tgz -> nimbalyst-npm-state-local-1.0.7.tgz
 		https://registry.npmjs.org/statuses/-/statuses-2.0.2.tgz -> nimbalyst-npm-statuses-2.0.2.tgz
 		https://registry.npmjs.org/std-env/-/std-env-4.1.0.tgz -> nimbalyst-npm-std-env-4.1.0.tgz
-		https://registry.npmjs.org/strict-url-sanitise/-/strict-url-sanitise-0.0.1.tgz -> nimbalyst-npm-strict-url-sanitise-0.0.1.tgz
 		https://registry.npmjs.org/strictdom/-/strictdom-1.0.1.tgz -> nimbalyst-npm-strictdom-1.0.1.tgz
 		https://registry.npmjs.org/string-argv/-/string-argv-0.3.2.tgz -> nimbalyst-npm-string-argv-0.3.2.tgz
 		https://registry.npmjs.org/string-width/-/string-width-4.2.3.tgz -> nimbalyst-npm-string-width-4.2.3.tgz
@@ -3065,7 +2993,6 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/type-check/-/type-check-0.4.0.tgz -> nimbalyst-npm-type-check-0.4.0.tgz
 		https://registry.npmjs.org/type-fest/-/type-fest-0.13.1.tgz -> nimbalyst-npm-type-fest-0.13.1.tgz
 		https://registry.npmjs.org/type-fest/-/type-fest-2.19.0.tgz -> nimbalyst-npm-type-fest-2.19.0.tgz
-		https://registry.npmjs.org/type-is/-/type-is-1.6.18.tgz -> nimbalyst-npm-type-is-1.6.18.tgz
 		https://registry.npmjs.org/type-is/-/type-is-2.1.0.tgz -> nimbalyst-npm-type-is-2.1.0.tgz
 		https://registry.npmjs.org/typed-function/-/typed-function-4.2.2.tgz -> nimbalyst-npm-typed-function-4.2.2.tgz
 		https://registry.npmjs.org/typescript-eslint/-/typescript-eslint-8.59.0.tgz -> nimbalyst-npm-typescript-eslint-8.59.0.tgz
@@ -3077,9 +3004,8 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/undici-types/-/undici-types-5.26.5.tgz -> nimbalyst-npm-undici-types-5.26.5.tgz
 		https://registry.npmjs.org/undici-types/-/undici-types-6.21.0.tgz -> nimbalyst-npm-undici-types-6.21.0.tgz
 		https://registry.npmjs.org/undici-types/-/undici-types-7.18.2.tgz -> nimbalyst-npm-undici-types-7.18.2.tgz
-		https://registry.npmjs.org/undici/-/undici-6.28.1.tgz -> nimbalyst-npm-undici-6.28.1.tgz
-		https://registry.npmjs.org/undici/-/undici-7.29.0.tgz -> nimbalyst-npm-undici-7.29.0.tgz
-		https://registry.npmjs.org/undici/-/undici-7.29.1.tgz -> nimbalyst-npm-undici-7.29.1.tgz
+		https://registry.npmjs.org/undici/-/undici-6.29.1.tgz -> nimbalyst-npm-undici-6.29.1.tgz
+		https://registry.npmjs.org/undici/-/undici-7.30.1.tgz -> nimbalyst-npm-undici-7.30.1.tgz
 		https://registry.npmjs.org/unenv/-/unenv-2.0.0-rc.24.tgz -> nimbalyst-npm-unenv-2.0.0-rc.24.tgz
 		https://registry.npmjs.org/unified/-/unified-11.0.5.tgz -> nimbalyst-npm-unified-11.0.5.tgz
 		https://registry.npmjs.org/unist-util-find-after/-/unist-util-find-after-5.0.0.tgz -> nimbalyst-npm-unist-util-find-after-5.0.0.tgz
@@ -3103,7 +3029,6 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/utf8-byte-length/-/utf8-byte-length-1.0.5.tgz -> nimbalyst-npm-utf8-byte-length-1.0.5.tgz
 		https://registry.npmjs.org/utif2/-/utif2-4.1.0.tgz -> nimbalyst-npm-utif2-4.1.0.tgz
 		https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz -> nimbalyst-npm-util-deprecate-1.0.2.tgz
-		https://registry.npmjs.org/utils-merge/-/utils-merge-1.0.1.tgz -> nimbalyst-npm-utils-merge-1.0.1.tgz
 		https://registry.npmjs.org/utrie/-/utrie-1.0.2.tgz -> nimbalyst-npm-utrie-1.0.2.tgz
 		https://registry.npmjs.org/uuid/-/uuid-11.1.1.tgz -> nimbalyst-npm-uuid-11.1.1.tgz
 		https://registry.npmjs.org/uuid/-/uuid-14.0.0.tgz -> nimbalyst-npm-uuid-14.0.0.tgz
@@ -3153,8 +3078,8 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/virtua/-/virtua-0.51.3.tgz -> nimbalyst-npm-virtua-0.51.3.tgz
 		https://registry.npmjs.org/vite-plugin-dts/-/vite-plugin-dts-4.5.4.tgz -> nimbalyst-npm-vite-plugin-dts-4.5.4.tgz
 		https://registry.npmjs.org/vite-plugin-static-copy/-/vite-plugin-static-copy-3.2.0.tgz -> nimbalyst-npm-vite-plugin-static-copy-3.2.0.tgz
-		https://registry.npmjs.org/vite/-/vite-7.3.6.tgz -> nimbalyst-npm-vite-7.3.6.tgz
-		https://registry.npmjs.org/vitest/-/vitest-4.1.11.tgz -> nimbalyst-npm-vitest-4.1.11.tgz
+		https://registry.npmjs.org/vite/-/vite-7.3.7.tgz -> nimbalyst-npm-vite-7.3.7.tgz
+		https://registry.npmjs.org/vitest/-/vitest-4.1.12.tgz -> nimbalyst-npm-vitest-4.1.12.tgz
 		https://registry.npmjs.org/vscode-jsonrpc/-/vscode-jsonrpc-8.2.0.tgz -> nimbalyst-npm-vscode-jsonrpc-8.2.0.tgz
 		https://registry.npmjs.org/vscode-languageserver-protocol/-/vscode-languageserver-protocol-3.17.5.tgz -> nimbalyst-npm-vscode-languageserver-protocol-3.17.5.tgz
 		https://registry.npmjs.org/vscode-languageserver-textdocument/-/vscode-languageserver-textdocument-1.0.12.tgz -> nimbalyst-npm-vscode-languageserver-textdocument-1.0.12.tgz
@@ -3186,8 +3111,8 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/which/-/which-6.0.1.tgz -> nimbalyst-npm-which-6.0.1.tgz
 		https://registry.npmjs.org/why-is-node-running/-/why-is-node-running-2.3.0.tgz -> nimbalyst-npm-why-is-node-running-2.3.0.tgz
 		https://registry.npmjs.org/word-wrap/-/word-wrap-1.2.5.tgz -> nimbalyst-npm-word-wrap-1.2.5.tgz
-		https://registry.npmjs.org/workerd/-/workerd-1.20260820.1.tgz -> nimbalyst-npm-workerd-1.20260820.1.tgz
-		https://registry.npmjs.org/wrangler/-/wrangler-4.125.0.tgz -> nimbalyst-npm-wrangler-4.125.0.tgz
+		https://registry.npmjs.org/workerd/-/workerd-1.20261023.1.tgz -> nimbalyst-npm-workerd-1.20261023.1.tgz
+		https://registry.npmjs.org/wrangler/-/wrangler-4.156.0.tgz -> nimbalyst-npm-wrangler-4.156.0.tgz
 		https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-6.2.0.tgz -> nimbalyst-npm-wrap-ansi-6.2.0.tgz
 		https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-7.0.0.tgz -> nimbalyst-npm-wrap-ansi-7.0.0.tgz
 		https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-9.0.2.tgz -> nimbalyst-npm-wrap-ansi-9.0.2.tgz
@@ -3195,7 +3120,6 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/ws/-/ws-6.2.6.tgz -> nimbalyst-npm-ws-6.2.6.tgz
 		https://registry.npmjs.org/ws/-/ws-8.21.0.tgz -> nimbalyst-npm-ws-8.21.0.tgz
 		https://registry.npmjs.org/ws/-/ws-8.21.3.tgz -> nimbalyst-npm-ws-8.21.3.tgz
-		https://registry.npmjs.org/wsl-utils/-/wsl-utils-0.1.0.tgz -> nimbalyst-npm-wsl-utils-0.1.0.tgz
 		https://registry.npmjs.org/xml-name-validator/-/xml-name-validator-5.0.0.tgz -> nimbalyst-npm-xml-name-validator-5.0.0.tgz
 		https://registry.npmjs.org/xml-parse-from-string/-/xml-parse-from-string-1.0.1.tgz -> nimbalyst-npm-xml-parse-from-string-1.0.1.tgz
 		https://registry.npmjs.org/xml2js/-/xml2js-0.5.0.tgz -> nimbalyst-npm-xml2js-0.5.0.tgz
@@ -3219,49 +3143,45 @@ nimbalyst_npm_src_uri() {
 		https://registry.npmjs.org/yargs/-/yargs-17.7.2.tgz -> nimbalyst-npm-yargs-17.7.2.tgz
 		https://registry.npmjs.org/yargs/-/yargs-18.0.0.tgz -> nimbalyst-npm-yargs-18.0.0.tgz
 		https://registry.npmjs.org/yauzl/-/yauzl-2.10.0.tgz -> nimbalyst-npm-yauzl-2.10.0.tgz
-		https://registry.npmjs.org/yjs/-/yjs-13.6.32.tgz -> nimbalyst-npm-yjs-13.6.32.tgz
+		https://registry.npmjs.org/yjs/-/yjs-13.6.33.tgz -> nimbalyst-npm-yjs-13.6.33.tgz
 		https://registry.npmjs.org/yn/-/yn-3.1.1.tgz -> nimbalyst-npm-yn-3.1.1.tgz
 		https://registry.npmjs.org/yocto-queue/-/yocto-queue-0.1.0.tgz -> nimbalyst-npm-yocto-queue-0.1.0.tgz
 		https://registry.npmjs.org/youch-core/-/youch-core-0.3.3.tgz -> nimbalyst-npm-youch-core-0.3.3.tgz
 		https://registry.npmjs.org/youch/-/youch-4.1.0-beta.10.tgz -> nimbalyst-npm-youch-4.1.0-beta.10.tgz
 		https://registry.npmjs.org/zod-to-json-schema/-/zod-to-json-schema-3.25.1.tgz -> nimbalyst-npm-zod-to-json-schema-3.25.1.tgz
-		https://registry.npmjs.org/zod/-/zod-4.3.6.tgz -> nimbalyst-npm-zod-4.3.6.tgz
+		https://registry.npmjs.org/zod/-/zod-4.6.7.tgz -> nimbalyst-npm-zod-4.6.7.tgz
 		https://registry.npmjs.org/zustand/-/zustand-4.5.7.tgz -> nimbalyst-npm-zustand-4.5.7.tgz
 		https://registry.npmjs.org/zustand/-/zustand-5.0.11.tgz -> nimbalyst-npm-zustand-5.0.11.tgz
 		https://registry.npmjs.org/zwitch/-/zwitch-2.0.4.tgz -> nimbalyst-npm-zwitch-2.0.4.tgz
 		amd64? (
-		https://registry.npmjs.org/@anthropic-ai/claude-agent-sdk-linux-x64/-/claude-agent-sdk-linux-x64-0.3.321.tgz -> nimbalyst-npm-anthropic-ai-claude-agent-sdk-linux-x64-0.3.321.tgz
-		https://registry.npmjs.org/@cloudflare/workerd-linux-64/-/workerd-linux-64-1.20260820.1.tgz -> nimbalyst-npm-cloudflare-workerd-linux-64-1.20260820.1.tgz
+		https://registry.npmjs.org/@anthropic-ai/claude-agent-sdk-linux-x64/-/claude-agent-sdk-linux-x64-0.3.329.tgz -> nimbalyst-npm-anthropic-ai-claude-agent-sdk-linux-x64-0.3.329.tgz
+		https://registry.npmjs.org/@cloudflare/workerd-linux-64/-/workerd-linux-64-1.20261023.1.tgz -> nimbalyst-npm-cloudflare-workerd-linux-64-1.20261023.1.tgz
 		https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.25.10.tgz -> nimbalyst-npm-esbuild-linux-x64-0.25.10.tgz
 		https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.25.12.tgz -> nimbalyst-npm-esbuild-linux-x64-0.25.12.tgz
 		https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.27.7.tgz -> nimbalyst-npm-esbuild-linux-x64-0.27.7.tgz
 		https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.28.1.tgz -> nimbalyst-npm-esbuild-linux-x64-0.28.1.tgz
 		https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.28.2.tgz -> nimbalyst-npm-esbuild-linux-x64-0.28.2.tgz
-		https://registry.npmjs.org/@img/sharp-libvips-linux-x64/-/sharp-libvips-linux-x64-1.2.4.tgz -> nimbalyst-npm-img-sharp-libvips-linux-x64-1.2.4.tgz
-		https://registry.npmjs.org/@img/sharp-libvips-linux-x64/-/sharp-libvips-linux-x64-1.3.1.tgz -> nimbalyst-npm-img-sharp-libvips-linux-x64-1.3.1.tgz
-		https://registry.npmjs.org/@img/sharp-linux-x64/-/sharp-linux-x64-0.34.5.tgz -> nimbalyst-npm-img-sharp-linux-x64-0.34.5.tgz
-		https://registry.npmjs.org/@img/sharp-linux-x64/-/sharp-linux-x64-0.35.2.tgz -> nimbalyst-npm-img-sharp-linux-x64-0.35.2.tgz
+		https://registry.npmjs.org/@img/sharp-libvips-linux-x64/-/sharp-libvips-linux-x64-1.3.4.tgz -> nimbalyst-npm-img-sharp-libvips-linux-x64-1.3.4.tgz
+		https://registry.npmjs.org/@img/sharp-linux-x64/-/sharp-linux-x64-0.35.5.tgz -> nimbalyst-npm-img-sharp-linux-x64-0.35.5.tgz
 		https://registry.npmjs.org/@napi-rs/canvas-linux-x64-gnu/-/canvas-linux-x64-gnu-0.1.90.tgz -> nimbalyst-npm-napi-rs-canvas-linux-x64-gnu-0.1.90.tgz
-		https://registry.npmjs.org/@openai/codex/-/codex-0.167.0-linux-x64.tgz -> nimbalyst-npm-openai-codex-0.167.0-linux-x64.tgz
+		https://registry.npmjs.org/@openai/codex/-/codex-0.171.0-linux-x64.tgz -> nimbalyst-npm-openai-codex-0.171.0-linux-x64.tgz
 		https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.9.1.tgz -> nimbalyst-npm-pnpm-exe.linux-x64-12.9.1.tgz
 		https://registry.npmjs.org/@rollup/rollup-linux-x64-gnu/-/rollup-linux-x64-gnu-4.60.2.tgz -> nimbalyst-npm-rollup-rollup-linux-x64-gnu-4.60.2.tgz
 		https://registry.npmjs.org/@typescript/typescript-linux-x64/-/typescript-linux-x64-7.0.2.tgz -> nimbalyst-npm-typescript-typescript-linux-x64-7.0.2.tgz
 		https://registry.npmjs.org/@zed-industries/codex-acp-linux-x64/-/codex-acp-linux-x64-0.12.0.tgz -> nimbalyst-npm-zed-industries-codex-acp-linux-x64-0.12.0.tgz
 		)
 		arm64? (
-		https://registry.npmjs.org/@anthropic-ai/claude-agent-sdk-linux-arm64/-/claude-agent-sdk-linux-arm64-0.3.321.tgz -> nimbalyst-npm-anthropic-ai-claude-agent-sdk-linux-arm64-0.3.321.tgz
-		https://registry.npmjs.org/@cloudflare/workerd-linux-arm64/-/workerd-linux-arm64-1.20260820.1.tgz -> nimbalyst-npm-cloudflare-workerd-linux-arm64-1.20260820.1.tgz
+		https://registry.npmjs.org/@anthropic-ai/claude-agent-sdk-linux-arm64/-/claude-agent-sdk-linux-arm64-0.3.329.tgz -> nimbalyst-npm-anthropic-ai-claude-agent-sdk-linux-arm64-0.3.329.tgz
+		https://registry.npmjs.org/@cloudflare/workerd-linux-arm64/-/workerd-linux-arm64-1.20261023.1.tgz -> nimbalyst-npm-cloudflare-workerd-linux-arm64-1.20261023.1.tgz
 		https://registry.npmjs.org/@esbuild/linux-arm64/-/linux-arm64-0.25.10.tgz -> nimbalyst-npm-esbuild-linux-arm64-0.25.10.tgz
 		https://registry.npmjs.org/@esbuild/linux-arm64/-/linux-arm64-0.25.12.tgz -> nimbalyst-npm-esbuild-linux-arm64-0.25.12.tgz
 		https://registry.npmjs.org/@esbuild/linux-arm64/-/linux-arm64-0.27.7.tgz -> nimbalyst-npm-esbuild-linux-arm64-0.27.7.tgz
 		https://registry.npmjs.org/@esbuild/linux-arm64/-/linux-arm64-0.28.1.tgz -> nimbalyst-npm-esbuild-linux-arm64-0.28.1.tgz
 		https://registry.npmjs.org/@esbuild/linux-arm64/-/linux-arm64-0.28.2.tgz -> nimbalyst-npm-esbuild-linux-arm64-0.28.2.tgz
-		https://registry.npmjs.org/@img/sharp-libvips-linux-arm64/-/sharp-libvips-linux-arm64-1.2.4.tgz -> nimbalyst-npm-img-sharp-libvips-linux-arm64-1.2.4.tgz
-		https://registry.npmjs.org/@img/sharp-libvips-linux-arm64/-/sharp-libvips-linux-arm64-1.3.1.tgz -> nimbalyst-npm-img-sharp-libvips-linux-arm64-1.3.1.tgz
-		https://registry.npmjs.org/@img/sharp-linux-arm64/-/sharp-linux-arm64-0.34.5.tgz -> nimbalyst-npm-img-sharp-linux-arm64-0.34.5.tgz
-		https://registry.npmjs.org/@img/sharp-linux-arm64/-/sharp-linux-arm64-0.35.2.tgz -> nimbalyst-npm-img-sharp-linux-arm64-0.35.2.tgz
+		https://registry.npmjs.org/@img/sharp-libvips-linux-arm64/-/sharp-libvips-linux-arm64-1.3.4.tgz -> nimbalyst-npm-img-sharp-libvips-linux-arm64-1.3.4.tgz
+		https://registry.npmjs.org/@img/sharp-linux-arm64/-/sharp-linux-arm64-0.35.5.tgz -> nimbalyst-npm-img-sharp-linux-arm64-0.35.5.tgz
 		https://registry.npmjs.org/@napi-rs/canvas-linux-arm64-gnu/-/canvas-linux-arm64-gnu-0.1.90.tgz -> nimbalyst-npm-napi-rs-canvas-linux-arm64-gnu-0.1.90.tgz
-		https://registry.npmjs.org/@openai/codex/-/codex-0.167.0-linux-arm64.tgz -> nimbalyst-npm-openai-codex-0.167.0-linux-arm64.tgz
+		https://registry.npmjs.org/@openai/codex/-/codex-0.171.0-linux-arm64.tgz -> nimbalyst-npm-openai-codex-0.171.0-linux-arm64.tgz
 		https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.9.1.tgz -> nimbalyst-npm-pnpm-exe.linux-arm64-12.9.1.tgz
 		https://registry.npmjs.org/@rollup/rollup-linux-arm64-gnu/-/rollup-linux-arm64-gnu-4.60.2.tgz -> nimbalyst-npm-rollup-rollup-linux-arm64-gnu-4.60.2.tgz
 		https://registry.npmjs.org/@typescript/typescript-linux-arm64/-/typescript-linux-arm64-7.0.2.tgz -> nimbalyst-npm-typescript-typescript-linux-arm64-7.0.2.tgz

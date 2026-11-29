@@ -5,18 +5,18 @@
 EAPI=8
 
 PYTHON_COMPAT=( python3_{11..15} )
-# Locale packs from Electron 45.0.0, not translations of the Compass interface.
+# Locale packs from Electron 45.3.2, not translations of the Compass interface.
 CHROMIUM_LANGS="
 	af am ar bg bn ca cs da de el en-GB en-US es-419 es et fa fi fil fr gu he
 	hi hr hu id it ja kn ko lt lv ml mr ms nb nl pl pt-BR pt-PT ro ru sk
 	sl sr sv sw ta te th tr uk ur vi zh-CN zh-TW
 "
 inherit chromium-2 desktop multiprocessing python-any-r1 toolchain-funcs xdg-utils
-inherit mongodb-compass-npm-deps-1.53.2
+inherit mongodb-compass-npm-deps-1.53.3
 
 DESCRIPTION="MongoDB GUI built from source, with bundled Electron"
 HOMEPAGE="https://www.mongodb.com/compass https://github.com/mongodb-js/compass"
-ELECTRON_VERSION=45.0.0
+ELECTRON_VERSION=45.3.2
 MONGOCRYPT_VERSION=1.20.1
 MONGOC_VERSION=2.3.3
 SRC_URI="

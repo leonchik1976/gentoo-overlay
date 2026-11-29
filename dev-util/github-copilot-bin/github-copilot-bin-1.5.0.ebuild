@@ -83,7 +83,7 @@ RESTRICT="bindist mirror strip"
 #
 # gtk+:3 is requested with both X and wayland because usr/bin/github
 # directly imports backend-specific GDK symbols on both architectures,
-# confirmed via `readelf -Ws` on the v1.4.3 amd64 and arm64 binaries:
+# confirmed via `readelf -Ws` on the v1.5.0 amd64 and arm64 binaries:
 # gdk_wayland_display_get_wl_display, gdk_wayland_display_set_startup_
 # notification_id, gdk_wayland_window_get_wl_surface, gdk_x11_display_
 # set_startup_notification_id, gdk_x11_window_get_xid (both arches), and

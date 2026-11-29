@@ -1,7 +1,7 @@
 # Copyright 2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-# @ECLASS: mongodb-compass-npm-deps-1.53.2.eclass
+# @ECLASS: mongodb-compass-npm-deps-1.53.3.eclass
 # @MAINTAINER:
 # Leonid Kopylov <leonchik1976@gmail.com>
 # @SUPPORTED_EAPIS: 8
@@ -12,13 +12,10 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/7zip/-/7zip-0.0.6.tgz -> mc-812cf16bc9904bf3.tgz
 	https://registry.npmjs.org/@actions/github/-/github-6.0.1.tgz -> mc-c9005f945f35f446.tgz
 	https://registry.npmjs.org/@actions/http-client/-/http-client-2.2.3.tgz -> mc-81d01b46cdb208d1.tgz
-	https://registry.npmjs.org/@ai-sdk/gateway/-/gateway-3.0.46.tgz -> mc-5f85d250c538d2bf.tgz
-	https://registry.npmjs.org/@ai-sdk/openai/-/openai-3.0.9.tgz -> mc-fa7ea3ab7a583543.tgz
-	https://registry.npmjs.org/@ai-sdk/provider-utils/-/provider-utils-4.0.33.tgz -> mc-37382032c506f189.tgz
-	https://registry.npmjs.org/@ai-sdk/provider/-/provider-1.1.3.tgz -> mc-77d6f0fe16a0fe68.tgz
-	https://registry.npmjs.org/@ai-sdk/provider/-/provider-3.0.12.tgz -> mc-a87c58e5b38507f3.tgz
-	https://registry.npmjs.org/@ai-sdk/provider/-/provider-3.0.2.tgz -> mc-5b3862a8dae403f3.tgz
-	https://registry.npmjs.org/@ai-sdk/provider/-/provider-3.0.8.tgz -> mc-54ee029f2588c03d.tgz
+	https://registry.npmjs.org/@ai-sdk/gateway/-/gateway-4.0.127.tgz -> mc-b079bd1bb0bec752.tgz
+	https://registry.npmjs.org/@ai-sdk/openai/-/openai-4.0.103.tgz -> mc-a5df0e284718df84.tgz
+	https://registry.npmjs.org/@ai-sdk/provider-utils/-/provider-utils-5.0.69.tgz -> mc-fdb43eb1c23cfe70.tgz
+	https://registry.npmjs.org/@ai-sdk/provider/-/provider-4.0.34.tgz -> mc-9836947a1276fbcb.tgz
 	https://registry.npmjs.org/@asamuzakjp/css-color/-/css-color-3.2.0.tgz -> mc-4d46177725a3ae37.tgz
 	https://registry.npmjs.org/@aws-crypto/sha256-browser/-/sha256-browser-5.2.0.tgz -> mc-b39da333de6e9554.tgz
 	https://registry.npmjs.org/@aws-crypto/sha256-js/-/sha256-js-5.2.0.tgz -> mc-1f5c6f7a523eda0c.tgz
@@ -27,8 +24,8 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@aws-sdk/checksums/-/checksums-3.1001.1.tgz -> mc-7ab186f7765a3b29.tgz
 	https://registry.npmjs.org/@aws-sdk/client-cognito-identity/-/client-cognito-identity-3.1011.0.tgz -> mc-f8892740fd8127e2.tgz
 	https://registry.npmjs.org/@aws-sdk/client-s3/-/client-s3-3.1146.0.tgz -> mc-f293da9f6dba1b41.tgz
-	https://registry.npmjs.org/@aws-sdk/core/-/core-3.973.20.tgz -> mc-62fce8b891d14a4e.tgz
 	https://registry.npmjs.org/@aws-sdk/core/-/core-3.978.1.tgz -> mc-10609ab17032e103.tgz
+	https://registry.npmjs.org/@aws-sdk/core/-/core-3.981.0.tgz -> mc-d8f0073c1c93ba63.tgz
 	https://registry.npmjs.org/@aws-sdk/credential-provider-cognito-identity/-/credential-provider-cognito-identity-3.972.13.tgz -> mc-9c186d04a04d32d1.tgz
 	https://registry.npmjs.org/@aws-sdk/credential-provider-env/-/credential-provider-env-3.972.72.tgz -> mc-d420d04a6def07a7.tgz
 	https://registry.npmjs.org/@aws-sdk/credential-provider-http/-/credential-provider-http-3.972.74.tgz -> mc-0c4ffc9900c92407.tgz
@@ -50,14 +47,14 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@aws-sdk/region-config-resolver/-/region-config-resolver-3.972.8.tgz -> mc-945fa8614662a559.tgz
 	https://registry.npmjs.org/@aws-sdk/signature-v4-multi-region/-/signature-v4-multi-region-3.996.47.tgz -> mc-7d29deda34de9c6d.tgz
 	https://registry.npmjs.org/@aws-sdk/token-providers/-/token-providers-3.1138.0.tgz -> mc-47e28bb6464b4c7c.tgz
-	https://registry.npmjs.org/@aws-sdk/types/-/types-3.973.6.tgz -> mc-6218da691114f706.tgz
 	https://registry.npmjs.org/@aws-sdk/types/-/types-3.974.6.tgz -> mc-0ee2b4a835e54dfc.tgz
+	https://registry.npmjs.org/@aws-sdk/types/-/types-3.975.1.tgz -> mc-c926aa7da87c30df.tgz
 	https://registry.npmjs.org/@aws-sdk/util-endpoints/-/util-endpoints-3.996.5.tgz -> mc-51da10e2ba395393.tgz
 	https://registry.npmjs.org/@aws-sdk/util-locate-window/-/util-locate-window-3.693.0.tgz -> mc-ba26c48b15e87fc7.tgz
 	https://registry.npmjs.org/@aws-sdk/util-user-agent-browser/-/util-user-agent-browser-3.972.8.tgz -> mc-e967be784d92bc42.tgz
 	https://registry.npmjs.org/@aws-sdk/util-user-agent-node/-/util-user-agent-node-3.973.7.tgz -> mc-b64344a872ce50ac.tgz
-	https://registry.npmjs.org/@aws-sdk/xml-builder/-/xml-builder-3.972.15.tgz -> mc-227a00385c25cfc4.tgz
 	https://registry.npmjs.org/@aws-sdk/xml-builder/-/xml-builder-3.972.41.tgz -> mc-1087b11fcb612d4c.tgz
+	https://registry.npmjs.org/@aws-sdk/xml-builder/-/xml-builder-3.972.43.tgz -> mc-38907e911af79ba3.tgz
 	https://registry.npmjs.org/@aws/lambda-invoke-store/-/lambda-invoke-store-0.2.4.tgz -> mc-b088849fa3b376f2.tgz
 	https://registry.npmjs.org/@aws/lambda-invoke-store/-/lambda-invoke-store-0.3.0.tgz -> mc-da9e517934769413.tgz
 	https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.29.7.tgz -> mc-c44df73089d93f2e.tgz
@@ -164,6 +161,14 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@babel/template/-/template-7.29.7.tgz -> mc-72690a7e810df1fe.tgz
 	https://registry.npmjs.org/@babel/traverse/-/traverse-7.29.7.tgz -> mc-9c454f759143d291.tgz
 	https://registry.npmjs.org/@babel/types/-/types-7.29.7.tgz -> mc-e8aa37c905f09564.tgz
+	https://registry.npmjs.org/@borewit/text-codec/-/text-codec-0.2.3.tgz -> mc-2e10efc6f7737258.tgz
+	https://registry.npmjs.org/@braintrust/bt-darwin-arm64/-/bt-darwin-arm64-0.12.0.tgz -> mc-c03adee675731272.tgz
+	https://registry.npmjs.org/@braintrust/bt-darwin-x64/-/bt-darwin-x64-0.12.0.tgz -> mc-e42a6e20a5c68ca4.tgz
+	https://registry.npmjs.org/@braintrust/bt-linux-arm64/-/bt-linux-arm64-0.12.0.tgz -> mc-9963d4ad269283b0.tgz
+	https://registry.npmjs.org/@braintrust/bt-linux-x64-musl/-/bt-linux-x64-musl-0.12.0.tgz -> mc-fe65fd47dba75254.tgz
+	https://registry.npmjs.org/@braintrust/bt-linux-x64/-/bt-linux-x64-0.12.0.tgz -> mc-5c854e6546b99029.tgz
+	https://registry.npmjs.org/@braintrust/bt-win32-arm64/-/bt-win32-arm64-0.12.0.tgz -> mc-7e0d49bfe74d1035.tgz
+	https://registry.npmjs.org/@braintrust/bt-win32-x64/-/bt-win32-x64-0.12.0.tgz -> mc-e1e71696a826dbe2.tgz
 	https://registry.npmjs.org/@cerner/duplicate-package-checker-webpack-plugin/-/duplicate-package-checker-webpack-plugin-2.1.0.tgz -> mc-8151c8dd9fd51a5f.tgz
 	https://registry.npmjs.org/@codemirror/autocomplete/-/autocomplete-6.18.6.tgz -> mc-dc9a36ecff054975.tgz
 	https://registry.npmjs.org/@codemirror/commands/-/commands-6.8.1.tgz -> mc-53abd668e5bf827b.tgz
@@ -182,6 +187,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@csstools/css-parser-algorithms/-/css-parser-algorithms-3.0.5.tgz -> mc-f0076c0a6a2ef975.tgz
 	https://registry.npmjs.org/@csstools/css-tokenizer/-/css-tokenizer-3.0.4.tgz -> mc-d795f7eefefccac3.tgz
 	https://registry.npmjs.org/@discoveryjs/json-ext/-/json-ext-0.5.7.tgz -> mc-e4612f8de8cf6bca.tgz
+	https://registry.npmjs.org/@discoveryjs/json-ext/-/json-ext-0.6.3.tgz -> mc-de1645cbb6185307.tgz
 	https://registry.npmjs.org/@dmsnell/diff-match-patch/-/diff-match-patch-1.1.0.tgz -> mc-2ba8f7e15c75507d.tgz
 	https://registry.npmjs.org/@dnd-kit/accessibility/-/accessibility-3.0.1.tgz -> mc-15ea606f3e2850d1.tgz
 	https://registry.npmjs.org/@dnd-kit/core/-/core-6.0.7.tgz -> mc-0a89a0de414372f1.tgz
@@ -192,7 +198,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@electron/get/-/get-1.14.1.tgz -> mc-35efb7444ed7a841.tgz
 	https://registry.npmjs.org/@electron/get/-/get-5.1.0.tgz -> mc-a3d93003ad54d476.tgz
 	https://registry.npmjs.org/@electron/rebuild/-/rebuild-4.2.1.tgz -> mc-1dcc4f4e1e11d654.tgz
-	https://registry.npmjs.org/@electron/remote/-/remote-2.1.3.tgz -> mc-13376f35c75f0140.tgz
+	https://registry.npmjs.org/@electron/remote/-/remote-2.1.4.tgz -> mc-57bf6ce852968074.tgz
 	https://registry.npmjs.org/@electron/universal/-/universal-1.3.0.tgz -> mc-ea6f342893e5d0e8.tgz
 	https://registry.npmjs.org/@emnapi/core/-/core-1.4.5.tgz -> mc-27ad5d6c088ec732.tgz
 	https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.4.5.tgz -> mc-4d4839d8d9741867.tgz
@@ -258,46 +264,31 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@gar/promisify/-/promisify-1.1.3.tgz -> mc-4e30cf2c3e8601c5.tgz
 	https://registry.npmjs.org/@hapi/hoek/-/hoek-9.2.0.tgz -> mc-55145a8188b37fb0.tgz
 	https://registry.npmjs.org/@hapi/topo/-/topo-5.0.0.tgz -> mc-6bd2cffedef16589.tgz
-	https://registry.npmjs.org/@hono/node-server/-/node-server-2.1.5.tgz -> mc-4e28c265d52bfb41.tgz
+	https://registry.npmjs.org/@hono/node-server/-/node-server-2.1.6.tgz -> mc-c634a4bec9df3d51.tgz
 	https://registry.npmjs.org/@humanwhocodes/config-array/-/config-array-0.13.0.tgz -> mc-9d85e4dc970519b2.tgz
 	https://registry.npmjs.org/@humanwhocodes/module-importer/-/module-importer-1.0.1.tgz -> mc-cb76f54cae5e901f.tgz
 	https://registry.npmjs.org/@humanwhocodes/object-schema/-/object-schema-2.0.3.tgz -> mc-bf31cbbb39ffcdb3.tgz
 	https://registry.npmjs.org/@hutson/parse-repository-url/-/parse-repository-url-3.0.2.tgz -> mc-0158851575a7550a.tgz
 	https://registry.npmjs.org/@inquirer/ansi/-/ansi-1.0.2.tgz -> mc-58ddb1118aca61e4.tgz
-	https://registry.npmjs.org/@inquirer/ansi/-/ansi-2.0.5.tgz -> mc-ddce2e0a39ec4631.tgz
 	https://registry.npmjs.org/@inquirer/checkbox/-/checkbox-4.3.2.tgz -> mc-4a46729bef074a51.tgz
-	https://registry.npmjs.org/@inquirer/checkbox/-/checkbox-5.1.3.tgz -> mc-bd5983d929201c79.tgz
 	https://registry.npmjs.org/@inquirer/confirm/-/confirm-5.1.21.tgz -> mc-ae452a45a57473b2.tgz
-	https://registry.npmjs.org/@inquirer/confirm/-/confirm-6.0.11.tgz -> mc-ccdd84db6e6d3515.tgz
 	https://registry.npmjs.org/@inquirer/core/-/core-10.3.2.tgz -> mc-7269a37955e6745f.tgz
-	https://registry.npmjs.org/@inquirer/core/-/core-11.1.8.tgz -> mc-71a86e88e1cf2b53.tgz
 	https://registry.npmjs.org/@inquirer/editor/-/editor-4.2.23.tgz -> mc-29bca193af78447a.tgz
-	https://registry.npmjs.org/@inquirer/editor/-/editor-5.1.0.tgz -> mc-8de3f0ebf95212ce.tgz
 	https://registry.npmjs.org/@inquirer/expand/-/expand-4.0.23.tgz -> mc-48c64b077fe56af2.tgz
-	https://registry.npmjs.org/@inquirer/expand/-/expand-5.0.12.tgz -> mc-afc4ec1de9a46c65.tgz
 	https://registry.npmjs.org/@inquirer/external-editor/-/external-editor-1.0.3.tgz -> mc-b60f51a6849469a1.tgz
-	https://registry.npmjs.org/@inquirer/external-editor/-/external-editor-3.0.0.tgz -> mc-09e0d7a7803143ec.tgz
 	https://registry.npmjs.org/@inquirer/figures/-/figures-1.0.15.tgz -> mc-096b6c746c246bee.tgz
-	https://registry.npmjs.org/@inquirer/figures/-/figures-2.0.5.tgz -> mc-640a0a7b35dd4074.tgz
 	https://registry.npmjs.org/@inquirer/input/-/input-4.3.1.tgz -> mc-a678c336d99ac571.tgz
-	https://registry.npmjs.org/@inquirer/input/-/input-5.0.11.tgz -> mc-2b6e032462c1a3ea.tgz
 	https://registry.npmjs.org/@inquirer/number/-/number-3.0.23.tgz -> mc-696a420fff41592a.tgz
-	https://registry.npmjs.org/@inquirer/number/-/number-4.0.11.tgz -> mc-bc4d81c8e7dbe919.tgz
 	https://registry.npmjs.org/@inquirer/password/-/password-4.0.23.tgz -> mc-16e41217f1947294.tgz
-	https://registry.npmjs.org/@inquirer/password/-/password-5.0.11.tgz -> mc-ba8c68aa814a71bf.tgz
 	https://registry.npmjs.org/@inquirer/prompts/-/prompts-7.10.1.tgz -> mc-1ebf0b0aac8497d9.tgz
-	https://registry.npmjs.org/@inquirer/prompts/-/prompts-8.4.1.tgz -> mc-a6b1f02ade17c097.tgz
 	https://registry.npmjs.org/@inquirer/rawlist/-/rawlist-4.1.11.tgz -> mc-68c6f6f16bddf2f7.tgz
-	https://registry.npmjs.org/@inquirer/rawlist/-/rawlist-5.2.7.tgz -> mc-236956ebfb822f8e.tgz
 	https://registry.npmjs.org/@inquirer/search/-/search-3.2.2.tgz -> mc-e59c7d19bb2adeea.tgz
-	https://registry.npmjs.org/@inquirer/search/-/search-4.1.7.tgz -> mc-8d78cb96cec61676.tgz
 	https://registry.npmjs.org/@inquirer/select/-/select-4.4.2.tgz -> mc-48eecb567afac502.tgz
-	https://registry.npmjs.org/@inquirer/select/-/select-5.1.3.tgz -> mc-ae965bf139f8ecc4.tgz
 	https://registry.npmjs.org/@inquirer/type/-/type-3.0.10.tgz -> mc-2656b7cb21f0cc57.tgz
-	https://registry.npmjs.org/@inquirer/type/-/type-4.0.5.tgz -> mc-69e965e03fe0154a.tgz
 	https://registry.npmjs.org/@isaacs/cliui/-/cliui-8.0.2.tgz -> mc-9c84cd38c4444598.tgz
 	https://registry.npmjs.org/@isaacs/cliui/-/cliui-9.0.0.tgz -> mc-d7dfdaad62f9653b.tgz
 	https://registry.npmjs.org/@isaacs/fs-minipass/-/fs-minipass-4.0.1.tgz -> mc-5a0dbe36acc1425c.tgz
+	https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz -> mc-31f474c8f1d7a673.tgz
 	https://registry.npmjs.org/@isaacs/string-locale-compare/-/string-locale-compare-1.1.0.tgz -> mc-4c29ccfa0c0c65ab.tgz
 	https://registry.npmjs.org/@istanbuljs/load-nyc-config/-/load-nyc-config-1.1.0.tgz -> mc-f1c4d4ed67ba97a7.tgz
 	https://registry.npmjs.org/@istanbuljs/schema/-/schema-0.1.3.tgz -> mc-776cfc48d1e87b03.tgz
@@ -315,8 +306,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.5.0.tgz -> mc-0c0aef4d554d1d92.tgz
 	https://registry.npmjs.org/@jridgewell/trace-mapping/-/trace-mapping-0.3.30.tgz -> mc-910211c44ebaa883.tgz
 	https://registry.npmjs.org/@jridgewell/trace-mapping/-/trace-mapping-0.3.9.tgz -> mc-3c6c03686cb4b5c5.tgz
-	https://registry.npmjs.org/@kwsites/file-exists/-/file-exists-1.1.1.tgz -> mc-f6399a1935dc5449.tgz
-	https://registry.npmjs.org/@kwsites/promise-deferred/-/promise-deferred-1.1.1.tgz -> mc-1b451ff978847810.tgz
 	https://registry.npmjs.org/@leafygreen-ui/a11y/-/a11y-3.0.6.tgz -> mc-cbcb8b44af5fc0e5.tgz
 	https://registry.npmjs.org/@leafygreen-ui/avatar/-/avatar-3.3.1.tgz -> mc-43e4e4064654a757.tgz
 	https://registry.npmjs.org/@leafygreen-ui/badge/-/badge-10.2.5.tgz -> mc-990728faf077ee25.tgz
@@ -400,79 +389,82 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@malept/cross-spawn-promise/-/cross-spawn-promise-1.1.1.tgz -> mc-95c4f67c97807a27.tgz
 	https://registry.npmjs.org/@malept/cross-spawn-promise/-/cross-spawn-promise-2.0.0.tgz -> mc-91899f7f62fceba3.tgz
 	https://registry.npmjs.org/@marijn/find-cluster-break/-/find-cluster-break-1.0.2.tgz -> mc-63b26fab37d1e7ea.tgz
-	https://registry.npmjs.org/@mcp-ui/server/-/server-5.16.3.tgz -> mc-867cb86f6516be0a.tgz
-	https://registry.npmjs.org/@microsoft/api-extractor-model/-/api-extractor-model-7.33.15.tgz -> mc-668b7dd2236375d4.tgz
-	https://registry.npmjs.org/@microsoft/api-extractor/-/api-extractor-7.59.4.tgz -> mc-970b6a4422171390.tgz
+	https://registry.npmjs.org/@mcp-ui/server/-/server-6.1.0.tgz -> mc-a45a9fec06f0f5ea.tgz
+	https://registry.npmjs.org/@microsoft/api-extractor-model/-/api-extractor-model-7.33.16.tgz -> mc-414726da4d028396.tgz
+	https://registry.npmjs.org/@microsoft/api-extractor/-/api-extractor-7.60.1.tgz -> mc-c9493af944579d75.tgz
 	https://registry.npmjs.org/@microsoft/tsdoc-config/-/tsdoc-config-0.18.3.tgz -> mc-b19c8e2efba9a93e.tgz
 	https://registry.npmjs.org/@microsoft/tsdoc/-/tsdoc-0.17.1.tgz -> mc-bed594453885e90a.tgz
-	https://registry.npmjs.org/@modelcontextprotocol/ext-apps/-/ext-apps-0.2.2.tgz -> mc-70ab4367b6757dd9.tgz
-	https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.32.1.tgz -> mc-efde015cba259f3e.tgz
-	https://registry.npmjs.org/@mongodb-js/atlas-local-darwin-arm64/-/atlas-local-darwin-arm64-1.3.0.tgz -> mc-508fd340c3c673d7.tgz
-	https://registry.npmjs.org/@mongodb-js/atlas-local-darwin-x64/-/atlas-local-darwin-x64-1.3.0.tgz -> mc-8ccd0dbe898961e3.tgz
-	https://registry.npmjs.org/@mongodb-js/atlas-local-linux-arm64-gnu/-/atlas-local-linux-arm64-gnu-1.3.0.tgz -> mc-35c12db1b0b77409.tgz
-	https://registry.npmjs.org/@mongodb-js/atlas-local-linux-x64-gnu/-/atlas-local-linux-x64-gnu-1.3.0.tgz -> mc-c083cdd9725c9a8d.tgz
-	https://registry.npmjs.org/@mongodb-js/atlas-local-win32-x64-msvc/-/atlas-local-win32-x64-msvc-1.3.0.tgz -> mc-fcded2a873d11ae2.tgz
-	https://registry.npmjs.org/@mongodb-js/atlas-local/-/atlas-local-1.3.0.tgz -> mc-878fd8bb08456e9b.tgz
-	https://registry.npmjs.org/@mongodb-js/connection-string-policy/-/connection-string-policy-0.2.0.tgz -> mc-80c9b8a2558d2f2d.tgz
+	https://registry.npmjs.org/@modelcontextprotocol/core/-/core-2.4.0.tgz -> mc-d587ae72e62a87c7.tgz
+	https://registry.npmjs.org/@modelcontextprotocol/ext-apps/-/ext-apps-0.3.1.tgz -> mc-21a188eaba6d3ceb.tgz
+	https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.32.2.tgz -> mc-dd11bfafb0c6025c.tgz
+	https://registry.npmjs.org/@modelcontextprotocol/server/-/server-2.4.0.tgz -> mc-0a59ebe1cfa190bf.tgz
+	https://registry.npmjs.org/@mongodb-js/connection-string-policy/-/connection-string-policy-0.2.9.tgz -> mc-c5d72db981cf7eca.tgz
 	https://registry.npmjs.org/@mongodb-js/device-id/-/device-id-0.4.20.tgz -> mc-392df73c834ae53d.tgz
-	https://registry.npmjs.org/@mongodb-js/devtools-connect/-/devtools-connect-3.17.10.tgz -> mc-94d19632844a0b4a.tgz
+	https://registry.npmjs.org/@mongodb-js/devtools-connect/-/devtools-connect-5.0.18.tgz -> mc-fbfae1a596589f39.tgz
 	https://registry.npmjs.org/@mongodb-js/devtools-docker-test-envs/-/devtools-docker-test-envs-1.3.3.tgz -> mc-767302631d97400a.tgz
 	https://registry.npmjs.org/@mongodb-js/devtools-github-repo/-/devtools-github-repo-1.4.1.tgz -> mc-d9e47c052c856d50.tgz
-	https://registry.npmjs.org/@mongodb-js/devtools-proxy-support/-/devtools-proxy-support-0.7.19.tgz -> mc-b129736114601d0e.tgz
+	https://registry.npmjs.org/@mongodb-js/devtools-proxy-support/-/devtools-proxy-support-0.7.32.tgz -> mc-ce75765066f69a29.tgz
 	https://registry.npmjs.org/@mongodb-js/diagramming/-/diagramming-2.4.1.tgz -> mc-f157e46b7fb50706.tgz
-	https://registry.npmjs.org/@mongodb-js/dl-center/-/dl-center-1.7.5.tgz -> mc-8937f353117213cd.tgz
+	https://registry.npmjs.org/@mongodb-js/dl-center/-/dl-center-1.7.9.tgz -> mc-7a1ee8c3e2a95c04.tgz
 	https://registry.npmjs.org/@mongodb-js/electron-wix-msi/-/electron-wix-msi-3.1.3.tgz -> mc-b9b0edd303495def.tgz
 	https://registry.npmjs.org/@mongodb-js/eslint-config-devtools/-/eslint-config-devtools-0.11.5.tgz -> mc-ae583635c22c9968.tgz
 	https://registry.npmjs.org/@mongodb-js/eslint-plugin-devtools/-/eslint-plugin-devtools-0.3.3.tgz -> mc-bd1f114e6471d149.tgz
 	https://registry.npmjs.org/@mongodb-js/get-os-info/-/get-os-info-0.7.7.tgz -> mc-f3fee91eadaa84c3.tgz
+	https://registry.npmjs.org/@mongodb-js/macos-export-certificate-and-key/-/macos-export-certificate-and-key-2.0.1.tgz -> mc-2d8bc3e9ffb1ed2c.tgz
+	https://registry.npmjs.org/@mongodb-js/mcp-atlas-api-client/-/mcp-atlas-api-client-3.2.2.tgz -> mc-63625493e489ab20.tgz
+	https://registry.npmjs.org/@mongodb-js/mcp-atlas-telemetry/-/mcp-atlas-telemetry-3.2.2.tgz -> mc-e0b5271765b46374.tgz
+	https://registry.npmjs.org/@mongodb-js/mcp-core/-/mcp-core-3.2.2.tgz -> mc-2cc123bcb0aaf59c.tgz
+	https://registry.npmjs.org/@mongodb-js/mcp-tools-mongodb/-/mcp-tools-mongodb-3.2.2.tgz -> mc-66428384c58b0b46.tgz
+	https://registry.npmjs.org/@mongodb-js/mcp-types/-/mcp-types-3.2.2.tgz -> mc-302a7c7dcac3531c.tgz
 	https://registry.npmjs.org/@mongodb-js/mdb-experiment-js/-/mdb-experiment-js-1.9.0.tgz -> mc-180e8059397843b8.tgz
 	https://registry.npmjs.org/@mongodb-js/mocha-config-devtools/-/mocha-config-devtools-2.0.1.tgz -> mc-dc3dd6067b28d5dd.tgz
+	https://registry.npmjs.org/@mongodb-js/mongodb-artifact-url/-/mongodb-artifact-url-2.0.6.tgz -> mc-28a1872720ef3a2d.tgz
+	https://registry.npmjs.org/@mongodb-js/mongodb-build-info/-/mongodb-build-info-1.9.19.tgz -> mc-7040d13c30ffc3a4.tgz
 	https://registry.npmjs.org/@mongodb-js/mongodb-constants/-/mongodb-constants-0.33.0.tgz -> mc-07df64f300b1187b.tgz
-	https://registry.npmjs.org/@mongodb-js/mongodb-constants/-/mongodb-constants-0.34.12.tgz -> mc-eb20aea387786ceb.tgz
-	https://registry.npmjs.org/@mongodb-js/mongodb-downloader/-/mongodb-downloader-3.0.2.tgz -> mc-84bd7905783a74e5.tgz
-	https://registry.npmjs.org/@mongodb-js/mongodb-runner/-/mongodb-runner-8.4.0.tgz -> mc-38d2550bd6cdc96c.tgz
-	https://registry.npmjs.org/@mongodb-js/mongodb-schema/-/mongodb-schema-12.7.3.tgz -> mc-087a1d11a5957ef6.tgz
+	https://registry.npmjs.org/@mongodb-js/mongodb-constants/-/mongodb-constants-0.34.15.tgz -> mc-bdbfed2e1e890535.tgz
+	https://registry.npmjs.org/@mongodb-js/mongodb-downloader/-/mongodb-downloader-3.0.7.tgz -> mc-f0c56d38ba003643.tgz
+	https://registry.npmjs.org/@mongodb-js/mongodb-ns/-/mongodb-ns-3.2.11.tgz -> mc-b5f6761734caeedd.tgz
+	https://registry.npmjs.org/@mongodb-js/mongodb-redact/-/mongodb-redact-1.4.21.tgz -> mc-4fa124af63235614.tgz
+	https://registry.npmjs.org/@mongodb-js/mongodb-runner/-/mongodb-runner-8.5.0.tgz -> mc-65863cd2c4efbff1.tgz
+	https://registry.npmjs.org/@mongodb-js/mongodb-schema/-/mongodb-schema-12.8.20.tgz -> mc-673882a6f86d9171.tgz
 	https://registry.npmjs.org/@mongodb-js/mongodb-server-log-checker/-/mongodb-server-log-checker-0.2.1.tgz -> mc-69c865d53eeb0601.tgz
 	https://registry.npmjs.org/@mongodb-js/mongodb-ts-autocomplete/-/mongodb-ts-autocomplete-0.9.3.tgz -> mc-bb464adcdd4f9973.tgz
-	https://registry.npmjs.org/@mongodb-js/monorepo-tools/-/monorepo-tools-1.6.1.tgz -> mc-d81508a65d0e0665.tgz
+	https://registry.npmjs.org/@mongodb-js/monorepo-tools/-/monorepo-tools-1.6.6.tgz -> mc-788d185c6d7aaa75.tgz
 	https://registry.npmjs.org/@mongodb-js/native-machine-id/-/native-machine-id-1.0.4.tgz -> mc-3786666698aea700.tgz
-	https://registry.npmjs.org/@mongodb-js/oidc-http-server-pages/-/oidc-http-server-pages-1.2.14.tgz -> mc-48d03fbeed94f3da.tgz
+	https://registry.npmjs.org/@mongodb-js/oidc-http-server-pages/-/oidc-http-server-pages-2.0.7.tgz -> mc-d041abb08a14671c.tgz
 	https://registry.npmjs.org/@mongodb-js/oidc-mock-provider/-/oidc-mock-provider-0.11.3.tgz -> mc-313b3fbde09db97d.tgz
-	https://registry.npmjs.org/@mongodb-js/oidc-mock-provider/-/oidc-mock-provider-0.13.19.tgz -> mc-67c4b0098b88fdd4.tgz
-	https://registry.npmjs.org/@mongodb-js/oidc-plugin/-/oidc-plugin-2.2.0.tgz -> mc-009efcf49692dda9.tgz
+	https://registry.npmjs.org/@mongodb-js/oidc-mock-provider/-/oidc-mock-provider-0.13.22.tgz -> mc-61c04c83bc302af7.tgz
+	https://registry.npmjs.org/@mongodb-js/oidc-plugin/-/oidc-plugin-2.2.1.tgz -> mc-bbf9de0e4cceb5d7.tgz
 	https://registry.npmjs.org/@mongodb-js/prettier-config-devtools/-/prettier-config-devtools-1.0.1.tgz -> mc-4ca1c02ab64c6a50.tgz
 	https://registry.npmjs.org/@mongodb-js/saslprep/-/saslprep-1.4.12.tgz -> mc-73f5ceb015270d10.tgz
-	https://registry.npmjs.org/@mongodb-js/saslprep/-/saslprep-1.6.0.tgz -> mc-c51f6b1c2ff097eb.tgz
-	https://registry.npmjs.org/@mongodb-js/sbom-tools/-/sbom-tools-0.10.24.tgz -> mc-c3e244d1d03fbb6f.tgz
-	https://registry.npmjs.org/@mongodb-js/search-index-schema/-/search-index-schema-2.2.0.tgz -> mc-6a4c2b5f848161e3.tgz
-	https://registry.npmjs.org/@mongodb-js/shell-bson-parser/-/shell-bson-parser-1.6.3.tgz -> mc-32001ddd61e7db6a.tgz
-	https://registry.npmjs.org/@mongodb-js/signing-utils/-/signing-utils-0.5.19.tgz -> mc-fed0179925161e83.tgz
+	https://registry.npmjs.org/@mongodb-js/saslprep/-/saslprep-1.6.3.tgz -> mc-204a70beb501e12f.tgz
+	https://registry.npmjs.org/@mongodb-js/sbom-tools/-/sbom-tools-0.10.27.tgz -> mc-9277f34ce2c50366.tgz
+	https://registry.npmjs.org/@mongodb-js/search-index-schema/-/search-index-schema-3.0.0.tgz -> mc-6ec4fdaef044c741.tgz
+	https://registry.npmjs.org/@mongodb-js/shell-bson-parser/-/shell-bson-parser-2.2.3.tgz -> mc-550731f35774d78e.tgz
+	https://registry.npmjs.org/@mongodb-js/signing-utils/-/signing-utils-0.5.22.tgz -> mc-46fc66775d597d9b.tgz
 	https://registry.npmjs.org/@mongodb-js/socksv5/-/socksv5-0.0.11.tgz -> mc-ef0d4029f708073b.tgz
 	https://registry.npmjs.org/@mongodb-js/tracking-plan/-/tracking-plan-0.3.3.tgz -> mc-2c944443c648905e.tgz
-	https://registry.npmjs.org/@mongodb-js/ts-autocomplete/-/ts-autocomplete-0.5.13.tgz -> mc-641a930ebed88152.tgz
-	https://registry.npmjs.org/@mongosh/arg-parser/-/arg-parser-5.6.1.tgz -> mc-0aafa5f076522cff.tgz
-	https://registry.npmjs.org/@mongosh/async-rewriter2/-/async-rewriter2-2.4.19.tgz -> mc-840a393ab9f84120.tgz
-	https://registry.npmjs.org/@mongosh/autocomplete/-/autocomplete-5.5.0.tgz -> mc-f2b2153f4af9b18e.tgz
-	https://registry.npmjs.org/@mongosh/browser-repl/-/browser-repl-5.7.0.tgz -> mc-e0f71b94ac7f1d2b.tgz
-	https://registry.npmjs.org/@mongosh/browser-runtime-core/-/browser-runtime-core-5.7.0.tgz -> mc-d341cf55c5e10cd8.tgz
-	https://registry.npmjs.org/@mongosh/errors/-/errors-2.4.7.tgz -> mc-0daec508442bc7a3.tgz
+	https://registry.npmjs.org/@mongodb-js/ts-autocomplete/-/ts-autocomplete-0.5.21.tgz -> mc-884a05bd1b366a13.tgz
+	https://registry.npmjs.org/@mongosh/arg-parser/-/arg-parser-5.6.3.tgz -> mc-cc8da91e5ddaa2c6.tgz
+	https://registry.npmjs.org/@mongosh/async-rewriter2/-/async-rewriter2-2.6.0.tgz -> mc-e3dc4338bc86089f.tgz
+	https://registry.npmjs.org/@mongosh/autocomplete/-/autocomplete-5.9.9.tgz -> mc-4259cf51f351c459.tgz
+	https://registry.npmjs.org/@mongosh/browser-repl/-/browser-repl-7.2.4.tgz -> mc-6e1e3f05083cbdf5.tgz
+	https://registry.npmjs.org/@mongosh/browser-runtime-core/-/browser-runtime-core-5.11.9.tgz -> mc-ac524c42c125e8bf.tgz
 	https://registry.npmjs.org/@mongosh/errors/-/errors-2.6.0.tgz -> mc-ecc2f65f23b09a2b.tgz
-	https://registry.npmjs.org/@mongosh/history/-/history-2.4.13.tgz -> mc-19687c3383c5e368.tgz
-	https://registry.npmjs.org/@mongosh/i18n/-/i18n-2.24.0.tgz -> mc-3c8baf1663dff2a9.tgz
+	https://registry.npmjs.org/@mongosh/history/-/history-2.6.0.tgz -> mc-79f0d3ac94c0ac5f.tgz
 	https://registry.npmjs.org/@mongosh/i18n/-/i18n-2.26.0.tgz -> mc-6ea9d354328f94d3.tgz
-	https://registry.npmjs.org/@mongosh/logging/-/logging-5.2.0.tgz -> mc-f30cc19fcd62db32.tgz
-	https://registry.npmjs.org/@mongosh/node-runtime-worker-thread/-/node-runtime-worker-thread-5.2.13.tgz -> mc-99fa8341a7f01c5d.tgz
-	https://registry.npmjs.org/@mongosh/service-provider-core/-/service-provider-core-5.0.6.tgz -> mc-549e520358adf99a.tgz
-	https://registry.npmjs.org/@mongosh/service-provider-core/-/service-provider-core-5.2.0.tgz -> mc-0bf2412da0662482.tgz
-	https://registry.npmjs.org/@mongosh/service-provider-node-driver/-/service-provider-node-driver-5.2.0.tgz -> mc-1b539ad264f89a75.tgz
-	https://registry.npmjs.org/@mongosh/shell-api/-/shell-api-5.5.0.tgz -> mc-c085ddde6c0af2e0.tgz
-	https://registry.npmjs.org/@mongosh/shell-bson/-/shell-bson-3.0.6.tgz -> mc-91594cd7483c4439.tgz
-	https://registry.npmjs.org/@mongosh/shell-bson/-/shell-bson-3.0.8.tgz -> mc-aaba3e339a66a436.tgz
-	https://registry.npmjs.org/@mongosh/shell-evaluator/-/shell-evaluator-5.5.0.tgz -> mc-b0576ffd3fa980d5.tgz
-	https://registry.npmjs.org/@mongosh/types/-/types-5.2.0.tgz -> mc-61d181bae86c7e1b.tgz
+	https://registry.npmjs.org/@mongosh/logging/-/logging-5.4.4.tgz -> mc-0a1f2b24a85a1a2b.tgz
+	https://registry.npmjs.org/@mongosh/node-runtime-worker-thread/-/node-runtime-worker-thread-5.5.4.tgz -> mc-a9db079a41fccd55.tgz
+	https://registry.npmjs.org/@mongosh/service-provider-core/-/service-provider-core-5.6.2.tgz -> mc-d0c84b3b301f17a8.tgz
+	https://registry.npmjs.org/@mongosh/service-provider-node-driver/-/service-provider-node-driver-5.6.9.tgz -> mc-4b95433c663402e8.tgz
+	https://registry.npmjs.org/@mongosh/shell-api/-/shell-api-5.9.9.tgz -> mc-0206828944bc3b82.tgz
+	https://registry.npmjs.org/@mongosh/shell-bson/-/shell-bson-3.2.0.tgz -> mc-b2f2a14bab0a760b.tgz
+	https://registry.npmjs.org/@mongosh/shell-evaluator/-/shell-evaluator-5.9.9.tgz -> mc-bfe87dc42a545e7a.tgz
+	https://registry.npmjs.org/@mongosh/types/-/types-5.4.2.tgz -> mc-42eca511038fff7b.tgz
 	https://registry.npmjs.org/@napi-rs/wasm-runtime/-/wasm-runtime-0.2.4.tgz -> mc-fd646d1d8656c19f.tgz
 	https://registry.npmjs.org/@next/env/-/env-14.2.35.tgz -> mc-01ff3d94dbd599d6.tgz
 	https://registry.npmjs.org/@nicolo-ribaudo/eslint-scope-5-internals/-/eslint-scope-5-internals-5.1.1-v1.tgz -> mc-a620a7b4240d1260.tgz
+	https://registry.npmjs.org/@nodable/entities/-/entities-3.1.0.tgz -> mc-1ea7618903b70c57.tgz
 	https://registry.npmjs.org/@nodelib/fs.scandir/-/fs.scandir-2.1.5.tgz -> mc-f3d58e3cde7e815e.tgz
 	https://registry.npmjs.org/@nodelib/fs.stat/-/fs.stat-2.0.5.tgz -> mc-07a25b84c24c8194.tgz
 	https://registry.npmjs.org/@nodelib/fs.walk/-/fs.walk-1.2.8.tgz -> mc-25639fdc8867981c.tgz
@@ -487,7 +479,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@npmcli/git/-/git-2.1.0.tgz -> mc-6bca9d0979879210.tgz
 	https://registry.npmjs.org/@npmcli/git/-/git-4.0.3.tgz -> mc-e751e4f94e196f0f.tgz
 	https://registry.npmjs.org/@npmcli/git/-/git-6.0.3.tgz -> mc-087b05fcb48e6ced.tgz
-	https://registry.npmjs.org/@npmcli/git/-/git-7.0.1.tgz -> mc-14700cf6db463d2f.tgz
 	https://registry.npmjs.org/@npmcli/git/-/git-7.0.2.tgz -> mc-c5f8684567f4d3dc.tgz
 	https://registry.npmjs.org/@npmcli/installed-package-contents/-/installed-package-contents-1.0.7.tgz -> mc-51b33ed72eeb9875.tgz
 	https://registry.npmjs.org/@npmcli/installed-package-contents/-/installed-package-contents-2.0.1.tgz -> mc-971238ad1c8d3090.tgz
@@ -509,18 +500,19 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@npmcli/node-gyp/-/node-gyp-5.0.0.tgz -> mc-f59593a18f9dad78.tgz
 	https://registry.npmjs.org/@npmcli/package-json/-/package-json-3.0.0.tgz -> mc-ad33e361e8be9f33.tgz
 	https://registry.npmjs.org/@npmcli/package-json/-/package-json-7.0.2.tgz -> mc-6a35ecbd7c6d021b.tgz
-	https://registry.npmjs.org/@npmcli/package-json/-/package-json-7.0.4.tgz -> mc-029187d9e9c66c9a.tgz
 	https://registry.npmjs.org/@npmcli/package-json/-/package-json-7.0.5.tgz -> mc-cdc5d0ab72e26445.tgz
 	https://registry.npmjs.org/@npmcli/promise-spawn/-/promise-spawn-1.3.2.tgz -> mc-47748b8680ef4604.tgz
 	https://registry.npmjs.org/@npmcli/promise-spawn/-/promise-spawn-6.0.2.tgz -> mc-ee07dd58b8531d4b.tgz
 	https://registry.npmjs.org/@npmcli/promise-spawn/-/promise-spawn-8.0.3.tgz -> mc-a7c349cf048ac43e.tgz
 	https://registry.npmjs.org/@npmcli/promise-spawn/-/promise-spawn-9.0.1.tgz -> mc-9799a08466a51570.tgz
+	https://registry.npmjs.org/@npmcli/promise-spawn/-/promise-spawn-9.0.2.tgz -> mc-31dee376dfe692c6.tgz
 	https://registry.npmjs.org/@npmcli/query/-/query-3.0.0.tgz -> mc-24c202dab2aea237.tgz
 	https://registry.npmjs.org/@npmcli/query/-/query-4.0.1.tgz -> mc-292fa7217b882713.tgz
 	https://registry.npmjs.org/@npmcli/redact/-/redact-3.2.2.tgz -> mc-c07b6a7a40efcf8c.tgz
 	https://registry.npmjs.org/@npmcli/redact/-/redact-4.0.0.tgz -> mc-8a129af3cf3dd9d1.tgz
 	https://registry.npmjs.org/@npmcli/run-script/-/run-script-1.8.5.tgz -> mc-f04502ad7ddf6e94.tgz
 	https://registry.npmjs.org/@npmcli/run-script/-/run-script-10.0.3.tgz -> mc-d16135dcd339f4da.tgz
+	https://registry.npmjs.org/@npmcli/run-script/-/run-script-10.0.4.tgz -> mc-e84fde1c62674c92.tgz
 	https://registry.npmjs.org/@npmcli/run-script/-/run-script-6.0.0.tgz -> mc-7cf7087b3a247398.tgz
 	https://registry.npmjs.org/@nx/devkit/-/devkit-22.7.12.tgz -> mc-abc25678cce60b08.tgz
 	https://registry.npmjs.org/@nx/nx-darwin-arm64/-/nx-darwin-arm64-22.7.12.tgz -> mc-3ed3c8266b5af476.tgz
@@ -575,18 +567,17 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@octokit/types/-/types-13.5.0.tgz -> mc-53a9073894ecfced.tgz
 	https://registry.npmjs.org/@octokit/types/-/types-13.8.0.tgz -> mc-1ee887cd93d27db6.tgz
 	https://registry.npmjs.org/@octokit/types/-/types-6.16.6.tgz -> mc-9694638cb20a375e.tgz
-	https://registry.npmjs.org/@opentelemetry/api/-/api-1.9.0.tgz -> mc-e64648dbd21c6576.tgz
-	https://registry.npmjs.org/@oven/bun-darwin-aarch64/-/bun-darwin-aarch64-1.3.6.tgz -> mc-1a9dec230737eeed.tgz
-	https://registry.npmjs.org/@oven/bun-darwin-x64-baseline/-/bun-darwin-x64-baseline-1.3.6.tgz -> mc-299491842270936a.tgz
-	https://registry.npmjs.org/@oven/bun-darwin-x64/-/bun-darwin-x64-1.3.6.tgz -> mc-88f59c2c80dc02a5.tgz
-	https://registry.npmjs.org/@oven/bun-linux-aarch64-musl/-/bun-linux-aarch64-musl-1.3.6.tgz -> mc-1c995f08baeb243e.tgz
-	https://registry.npmjs.org/@oven/bun-linux-aarch64/-/bun-linux-aarch64-1.3.6.tgz -> mc-88ccdf161e258c43.tgz
-	https://registry.npmjs.org/@oven/bun-linux-x64-baseline/-/bun-linux-x64-baseline-1.3.6.tgz -> mc-b657135496467fae.tgz
-	https://registry.npmjs.org/@oven/bun-linux-x64-musl-baseline/-/bun-linux-x64-musl-baseline-1.3.6.tgz -> mc-687e01bc56d5174d.tgz
-	https://registry.npmjs.org/@oven/bun-linux-x64-musl/-/bun-linux-x64-musl-1.3.6.tgz -> mc-a22fbb992357e606.tgz
-	https://registry.npmjs.org/@oven/bun-linux-x64/-/bun-linux-x64-1.3.6.tgz -> mc-bc918d732fdcc098.tgz
-	https://registry.npmjs.org/@oven/bun-windows-x64-baseline/-/bun-windows-x64-baseline-1.3.6.tgz -> mc-ec4a183a02caab62.tgz
-	https://registry.npmjs.org/@oven/bun-windows-x64/-/bun-windows-x64-1.3.6.tgz -> mc-a9ca05847741306e.tgz
+	https://registry.npmjs.org/@oven/bun-darwin-aarch64/-/bun-darwin-aarch64-1.4.4.tgz -> mc-37c6decb3d5fc444.tgz
+	https://registry.npmjs.org/@oven/bun-darwin-x64-baseline/-/bun-darwin-x64-baseline-1.4.4.tgz -> mc-ca9d29a92a688dbc.tgz
+	https://registry.npmjs.org/@oven/bun-darwin-x64/-/bun-darwin-x64-1.4.4.tgz -> mc-69abfd389dfc6f64.tgz
+	https://registry.npmjs.org/@oven/bun-linux-aarch64-musl/-/bun-linux-aarch64-musl-1.4.4.tgz -> mc-6581b1200f3d780c.tgz
+	https://registry.npmjs.org/@oven/bun-linux-aarch64/-/bun-linux-aarch64-1.4.4.tgz -> mc-5ed3872d7a4693db.tgz
+	https://registry.npmjs.org/@oven/bun-linux-x64-baseline/-/bun-linux-x64-baseline-1.4.4.tgz -> mc-ca7656fb63cd5cf7.tgz
+	https://registry.npmjs.org/@oven/bun-linux-x64-musl-baseline/-/bun-linux-x64-musl-baseline-1.4.4.tgz -> mc-ff2679bc6d9655b5.tgz
+	https://registry.npmjs.org/@oven/bun-linux-x64-musl/-/bun-linux-x64-musl-1.4.4.tgz -> mc-a9362b4c5816a44c.tgz
+	https://registry.npmjs.org/@oven/bun-linux-x64/-/bun-linux-x64-1.4.4.tgz -> mc-8e57db422c0e79e9.tgz
+	https://registry.npmjs.org/@oven/bun-windows-x64-baseline/-/bun-windows-x64-baseline-1.4.4.tgz -> mc-8edcb01f093fc92e.tgz
+	https://registry.npmjs.org/@oven/bun-windows-x64/-/bun-windows-x64-1.4.4.tgz -> mc-8427bc6bdec930ba.tgz
 	https://registry.npmjs.org/@peculiar/asn1-asym-key/-/asn1-asym-key-2.10.0.tgz -> mc-aed50ce5eb150a35.tgz
 	https://registry.npmjs.org/@peculiar/asn1-cms/-/asn1-cms-2.10.0.tgz -> mc-27d2f1a8fab8f5f5.tgz
 	https://registry.npmjs.org/@peculiar/asn1-csr/-/asn1-csr-2.10.0.tgz -> mc-5850076220956116.tgz
@@ -604,7 +595,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@pkgjs/nv/-/nv-0.3.0.tgz -> mc-f016ccc2d231e018.tgz
 	https://registry.npmjs.org/@pkgjs/parseargs/-/parseargs-0.11.0.tgz -> mc-52ed522e1d4b516c.tgz
 	https://registry.npmjs.org/@pmmmwh/react-refresh-webpack-plugin/-/react-refresh-webpack-plugin-0.5.15.tgz -> mc-e73c39d532bcf02d.tgz
-	https://registry.npmjs.org/@polka/url/-/url-1.0.0-next.25.tgz -> mc-2c020e62cec77f89.tgz
+	https://registry.npmjs.org/@polka/url/-/url-1.0.0-next.29.tgz -> mc-18f4054804513972.tgz
 	https://registry.npmjs.org/@promptbook/utils/-/utils-0.69.5.tgz -> mc-69b3f6aa5524baef.tgz
 	https://registry.npmjs.org/@puppeteer/browsers/-/browsers-2.12.0.tgz -> mc-a5efb427cee9833e.tgz
 	https://registry.npmjs.org/@puppeteer/browsers/-/browsers-2.6.1.tgz -> mc-4913f18d712fcd0e.tgz
@@ -614,16 +605,19 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@react-aria/visually-hidden/-/visually-hidden-3.3.1.tgz -> mc-23376640e8bfa458.tgz
 	https://registry.npmjs.org/@react-stately/utils/-/utils-3.5.0.tgz -> mc-56d5a4df1bbd0e12.tgz
 	https://registry.npmjs.org/@react-types/shared/-/shared-3.13.1.tgz -> mc-c0f884a716df90f7.tgz
-	https://registry.npmjs.org/@rollup/rollup-darwin-arm64/-/rollup-darwin-arm64-4.55.1.tgz -> mc-f4e18188b6c1b1ba.tgz
-	https://registry.npmjs.org/@rollup/rollup-darwin-x64/-/rollup-darwin-x64-4.55.1.tgz -> mc-81bac84a6551d14c.tgz
-	https://registry.npmjs.org/@rollup/rollup-linux-arm64-gnu/-/rollup-linux-arm64-gnu-4.55.1.tgz -> mc-187236fb75422921.tgz
-	https://registry.npmjs.org/@rollup/rollup-linux-x64-gnu/-/rollup-linux-x64-gnu-4.55.1.tgz -> mc-c6ca44c7451d0454.tgz
-	https://registry.npmjs.org/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.55.1.tgz -> mc-fae279f13ef8d973.tgz
-	https://registry.npmjs.org/@rushstack/node-core-library/-/node-core-library-5.25.1.tgz -> mc-facdc8870916ccfc.tgz
+	https://registry.npmjs.org/@rollup/rollup-darwin-arm64/-/rollup-darwin-arm64-4.67.5.tgz -> mc-7e6760853aef9d66.tgz
+	https://registry.npmjs.org/@rollup/rollup-darwin-x64/-/rollup-darwin-x64-4.67.5.tgz -> mc-98708783317ffcdb.tgz
+	https://registry.npmjs.org/@rollup/rollup-linux-arm64-gnu/-/rollup-linux-arm64-gnu-4.67.5.tgz -> mc-eb4cf53cb84db029.tgz
+	https://registry.npmjs.org/@rollup/rollup-linux-x64-gnu/-/rollup-linux-x64-gnu-4.67.5.tgz -> mc-e7136e06cb780877.tgz
+	https://registry.npmjs.org/@rollup/rollup-win32-arm64-msvc/-/rollup-win32-arm64-msvc-4.67.5.tgz -> mc-55e139ef1df40b19.tgz
+	https://registry.npmjs.org/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.67.5.tgz -> mc-03e6cbc327998ca5.tgz
+	https://registry.npmjs.org/@rtsao/scc/-/scc-1.1.0.tgz -> mc-623fe2f354a4b2f0.tgz
+	https://registry.npmjs.org/@rushstack/node-core-library/-/node-core-library-5.25.2.tgz -> mc-9675bd831b58099d.tgz
 	https://registry.npmjs.org/@rushstack/problem-matcher/-/problem-matcher-0.2.1.tgz -> mc-23a8d59534d6fd21.tgz
 	https://registry.npmjs.org/@rushstack/rig-package/-/rig-package-0.7.4.tgz -> mc-2b280cd517e0346e.tgz
-	https://registry.npmjs.org/@rushstack/terminal/-/terminal-0.24.7.tgz -> mc-42ab06a88e3f7b36.tgz
-	https://registry.npmjs.org/@rushstack/ts-command-line/-/ts-command-line-5.3.17.tgz -> mc-bc0dde6404faa156.tgz
+	https://registry.npmjs.org/@rushstack/terminal/-/terminal-0.24.8.tgz -> mc-a9b869912197b61d.tgz
+	https://registry.npmjs.org/@rushstack/ts-command-line/-/ts-command-line-5.3.18.tgz -> mc-5640c61ac51661ad.tgz
+	https://registry.npmjs.org/@sec-ant/readable-stream/-/readable-stream-0.4.1.tgz -> mc-ef919a6e125e8fee.tgz
 	https://registry.npmjs.org/@segment/analytics-core/-/analytics-core-1.4.0.tgz -> mc-eca40ffd51bfde5b.tgz
 	https://registry.npmjs.org/@segment/analytics-generic-utils/-/analytics-generic-utils-1.1.0.tgz -> mc-3e0d0a5798abbf2b.tgz
 	https://registry.npmjs.org/@segment/analytics-node/-/analytics-node-1.1.4.tgz -> mc-d933da21594b3522.tgz
@@ -636,33 +630,20 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@sigstore/sign/-/sign-4.1.1.tgz -> mc-bad704f99b49445e.tgz
 	https://registry.npmjs.org/@sigstore/tuf/-/tuf-4.0.2.tgz -> mc-d91da3d3aadc70de.tgz
 	https://registry.npmjs.org/@sigstore/verify/-/verify-3.1.1.tgz -> mc-8c3363f666b8b1fa.tgz
-	https://registry.npmjs.org/@simple-git/args-pathspec/-/args-pathspec-1.0.3.tgz -> mc-27438c151cde0367.tgz
-	https://registry.npmjs.org/@simple-git/argv-parser/-/argv-parser-1.1.1.tgz -> mc-e27525b015e89f50.tgz
 	https://registry.npmjs.org/@sinclair/typebox/-/typebox-0.34.52.tgz -> mc-e0c13a64ec506b2f.tgz
 	https://registry.npmjs.org/@sindresorhus/is/-/is-0.14.0.tgz -> mc-4e1999e9d19496b3.tgz
 	https://registry.npmjs.org/@sindresorhus/is/-/is-0.7.0.tgz -> mc-ee5e4ec94ac3ce3c.tgz
 	https://registry.npmjs.org/@sindresorhus/is/-/is-2.1.1.tgz -> mc-ccde1c389db965d7.tgz
 	https://registry.npmjs.org/@sindresorhus/is/-/is-4.6.0.tgz -> mc-3e4fa7da8a39e6a0.tgz
 	https://registry.npmjs.org/@sinonjs/commons/-/commons-1.8.3.tgz -> mc-ac4f84d9b43fc303.tgz
-	https://registry.npmjs.org/@sinonjs/commons/-/commons-2.0.0.tgz -> mc-77323501855617ab.tgz
-	https://registry.npmjs.org/@sinonjs/commons/-/commons-3.0.0.tgz -> mc-12c83dee2e239173.tgz
 	https://registry.npmjs.org/@sinonjs/commons/-/commons-3.0.1.tgz -> mc-1e67b1bb9191442e.tgz
-	https://registry.npmjs.org/@sinonjs/fake-timers/-/fake-timers-10.3.0.tgz -> mc-c432979608f7af95.tgz
-	https://registry.npmjs.org/@sinonjs/fake-timers/-/fake-timers-11.2.2.tgz -> mc-c39255bea93825ab.tgz
-	https://registry.npmjs.org/@sinonjs/fake-timers/-/fake-timers-11.3.1.tgz -> mc-303e71cdf20835ef.tgz
-	https://registry.npmjs.org/@sinonjs/fake-timers/-/fake-timers-6.0.1.tgz -> mc-9be2b816fc3d4990.tgz
+	https://registry.npmjs.org/@sinonjs/fake-timers/-/fake-timers-15.4.0.tgz -> mc-a56687536d6847d5.tgz
 	https://registry.npmjs.org/@sinonjs/fake-timers/-/fake-timers-7.1.2.tgz -> mc-694a744360ca9362.tgz
-	https://registry.npmjs.org/@sinonjs/formatio/-/formatio-4.0.1.tgz -> mc-a609457a09cf7aee.tgz
-	https://registry.npmjs.org/@sinonjs/samsam/-/samsam-4.2.2.tgz -> mc-4517ae0b6b25aac5.tgz
-	https://registry.npmjs.org/@sinonjs/samsam/-/samsam-5.3.1.tgz -> mc-53f6a1a525a67280.tgz
-	https://registry.npmjs.org/@sinonjs/samsam/-/samsam-8.0.0.tgz -> mc-eb0edfd454613506.tgz
-	https://registry.npmjs.org/@sinonjs/samsam/-/samsam-8.0.2.tgz -> mc-527ee989a83b95a1.tgz
-	https://registry.npmjs.org/@sinonjs/samsam/-/samsam-8.0.3.tgz -> mc-d567f57a71535cbb.tgz
-	https://registry.npmjs.org/@sinonjs/text-encoding/-/text-encoding-0.7.2.tgz -> mc-cacab9595bbf8261.tgz
+	https://registry.npmjs.org/@sinonjs/samsam/-/samsam-10.0.2.tgz -> mc-28fb32a7044d5974.tgz
 	https://registry.npmjs.org/@smithy/abort-controller/-/abort-controller-4.2.12.tgz -> mc-58753661116c349b.tgz
 	https://registry.npmjs.org/@smithy/config-resolver/-/config-resolver-4.4.11.tgz -> mc-d10f6ac403eab253.tgz
-	https://registry.npmjs.org/@smithy/core/-/core-3.33.3.tgz -> mc-d7423dd83bb8f0c3.tgz
 	https://registry.npmjs.org/@smithy/core/-/core-3.35.1.tgz -> mc-e950620b47365d09.tgz
+	https://registry.npmjs.org/@smithy/core/-/core-3.40.0.tgz -> mc-2bde4b94c0a6d593.tgz
 	https://registry.npmjs.org/@smithy/credential-provider-imds/-/credential-provider-imds-4.2.12.tgz -> mc-0cb5acbabec92248.tgz
 	https://registry.npmjs.org/@smithy/credential-provider-imds/-/credential-provider-imds-4.5.2.tgz -> mc-97301df16b0a6bd6.tgz
 	https://registry.npmjs.org/@smithy/fetch-http-handler/-/fetch-http-handler-5.3.15.tgz -> mc-0421dbef526e11d3.tgz
@@ -685,12 +666,11 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@smithy/querystring-parser/-/querystring-parser-4.2.12.tgz -> mc-e74eca2da5d191b9.tgz
 	https://registry.npmjs.org/@smithy/service-error-classification/-/service-error-classification-4.2.12.tgz -> mc-73b4bbd55641c70b.tgz
 	https://registry.npmjs.org/@smithy/shared-ini-file-loader/-/shared-ini-file-loader-4.4.7.tgz -> mc-2f73e9e03183455d.tgz
-	https://registry.npmjs.org/@smithy/signature-v4/-/signature-v4-5.3.12.tgz -> mc-8ac6c6fec19ab487.tgz
 	https://registry.npmjs.org/@smithy/signature-v4/-/signature-v4-5.7.4.tgz -> mc-9c3e74c43b39c01a.tgz
+	https://registry.npmjs.org/@smithy/signature-v4/-/signature-v4-5.7.5.tgz -> mc-93d615d459b47b8e.tgz
 	https://registry.npmjs.org/@smithy/smithy-client/-/smithy-client-4.12.6.tgz -> mc-7d775d5a73931487.tgz
-	https://registry.npmjs.org/@smithy/types/-/types-4.13.1.tgz -> mc-b588c30948227db4.tgz
-	https://registry.npmjs.org/@smithy/types/-/types-4.18.0.tgz -> mc-e857c8ec5ecc1d68.tgz
 	https://registry.npmjs.org/@smithy/types/-/types-4.19.0.tgz -> mc-114ec691aad432c9.tgz
+	https://registry.npmjs.org/@smithy/types/-/types-4.20.0.tgz -> mc-ac409eac1615ef60.tgz
 	https://registry.npmjs.org/@smithy/url-parser/-/url-parser-4.2.12.tgz -> mc-973dffc3d7f1b585.tgz
 	https://registry.npmjs.org/@smithy/util-base64/-/util-base64-4.3.2.tgz -> mc-2495d722c3259b87.tgz
 	https://registry.npmjs.org/@smithy/util-body-length-browser/-/util-body-length-browser-4.2.2.tgz -> mc-67933e725c4c9b43.tgz
@@ -721,6 +701,8 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@testing-library/dom/-/dom-9.3.4.tgz -> mc-92d972b0cb7fdaba.tgz
 	https://registry.npmjs.org/@testing-library/react/-/react-14.3.1.tgz -> mc-35eb052eadb1a288.tgz
 	https://registry.npmjs.org/@testing-library/user-event/-/user-event-13.5.0.tgz -> mc-d159374695925174.tgz
+	https://registry.npmjs.org/@tokenizer/inflate/-/inflate-0.4.1.tgz -> mc-d4ca057f7a5d416a.tgz
+	https://registry.npmjs.org/@tokenizer/token/-/token-0.3.0.tgz -> mc-7523d7ab0c975e72.tgz
 	https://registry.npmjs.org/@tootallnate/once/-/once-1.1.2.tgz -> mc-014be63652abf01c.tgz
 	https://registry.npmjs.org/@tootallnate/once/-/once-2.0.0.tgz -> mc-9dc3bf442d1416a8.tgz
 	https://registry.npmjs.org/@tootallnate/quickjs-emscripten/-/quickjs-emscripten-0.23.0.tgz -> mc-5141ea9808d15859.tgz
@@ -758,15 +740,10 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@types/d3/-/d3-3.5.47.tgz -> mc-6746df408fd0d515.tgz
 	https://registry.npmjs.org/@types/d3/-/d3-3.5.49.tgz -> mc-ce277e9258a1108e.tgz
 	https://registry.npmjs.org/@types/debug/-/debug-4.1.13.tgz -> mc-cbdb80773402187a.tgz
-	https://registry.npmjs.org/@types/eslint-scope/-/eslint-scope-3.7.7.tgz -> mc-4d79669613654407.tgz
-	https://registry.npmjs.org/@types/eslint/-/eslint-9.6.1.tgz -> mc-6ea9fecb352cb6b0.tgz
-	https://registry.npmjs.org/@types/estree/-/estree-1.0.7.tgz -> mc-4320994e9e0afc33.tgz
-	https://registry.npmjs.org/@types/estree/-/estree-1.0.8.tgz -> mc-4db3aecb02ee6975.tgz
+	https://registry.npmjs.org/@types/estree/-/estree-1.0.10.tgz -> mc-6e5e989c0c72e16e.tgz
 	https://registry.npmjs.org/@types/express-http-proxy/-/express-http-proxy-1.6.6.tgz -> mc-fe704f450c69c236.tgz
 	https://registry.npmjs.org/@types/express-serve-static-core/-/express-serve-static-core-4.17.28.tgz -> mc-ee7a4a077035c410.tgz
-	https://registry.npmjs.org/@types/express-serve-static-core/-/express-serve-static-core-5.1.1.tgz -> mc-411e4a32bd804f60.tgz
 	https://registry.npmjs.org/@types/express/-/express-4.17.13.tgz -> mc-7264214044aff638.tgz
-	https://registry.npmjs.org/@types/express/-/express-5.0.6.tgz -> mc-eef1095cd3fc8466.tgz
 	https://registry.npmjs.org/@types/facepaint/-/facepaint-1.2.5.tgz -> mc-d7fb04735a40b177.tgz
 	https://registry.npmjs.org/@types/fs-extra/-/fs-extra-9.0.11.tgz -> mc-1131073afe7d529d.tgz
 	https://registry.npmjs.org/@types/geojson/-/geojson-7946.0.13.tgz -> mc-f3c5ee3369296a43.tgz
@@ -779,7 +756,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@types/html-minifier/-/html-minifier-4.0.1.tgz -> mc-922550ef1c8977e4.tgz
 	https://registry.npmjs.org/@types/html-webpack-plugin/-/html-webpack-plugin-3.2.9.tgz -> mc-4b5785dcc1262bf6.tgz
 	https://registry.npmjs.org/@types/http-cache-semantics/-/http-cache-semantics-4.0.4.tgz -> mc-0d8eeba58081c2fe.tgz
-	https://registry.npmjs.org/@types/http-errors/-/http-errors-2.0.5.tgz -> mc-61815e637e63f1b2.tgz
 	https://registry.npmjs.org/@types/http-proxy/-/http-proxy-1.17.9.tgz -> mc-86e8f7c53bb03d4c.tgz
 	https://registry.npmjs.org/@types/is-electron-renderer/-/is-electron-renderer-2.0.1.tgz -> mc-d83a809b99f671ad.tgz
 	https://registry.npmjs.org/@types/istanbul-lib-coverage/-/istanbul-lib-coverage-2.0.3.tgz -> mc-65992a1fd06a599c.tgz
@@ -787,9 +763,11 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@types/istanbul-reports/-/istanbul-reports-3.0.1.tgz -> mc-fe560cbcd42b4b34.tgz
 	https://registry.npmjs.org/@types/js-yaml/-/js-yaml-4.0.5.tgz -> mc-3f2326719b4edc5f.tgz
 	https://registry.npmjs.org/@types/json-schema/-/json-schema-7.0.15.tgz -> mc-e139267cb5b71a23.tgz
+	https://registry.npmjs.org/@types/json5/-/json5-0.0.29.tgz -> mc-c88b757621acc549.tgz
 	https://registry.npmjs.org/@types/keyv/-/keyv-3.1.1.tgz -> mc-937aefb76f431153.tgz
 	https://registry.npmjs.org/@types/leaflet-draw/-/leaflet-draw-1.0.11.tgz -> mc-f8bbdae4c83eee05.tgz
 	https://registry.npmjs.org/@types/leaflet/-/leaflet-1.9.8.tgz -> mc-551cd051c8a89ef3.tgz
+	https://registry.npmjs.org/@types/less/-/less-3.0.8.tgz -> mc-0e2ab6ebadeb82b6.tgz
 	https://registry.npmjs.org/@types/lodash/-/lodash-4.14.188.tgz -> mc-85fa826fadabb325.tgz
 	https://registry.npmjs.org/@types/mdast/-/mdast-3.0.15.tgz -> mc-325ff09e74a3e0e6.tgz
 	https://registry.npmjs.org/@types/mime/-/mime-1.3.2.tgz -> mc-9f0f25d5ca6117cc.tgz
@@ -810,7 +788,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@types/npmcli__package-json/-/npmcli__package-json-4.0.4.tgz -> mc-288231bdacaf3d52.tgz
 	https://registry.npmjs.org/@types/npmlog/-/npmlog-7.0.0.tgz -> mc-578b516e8c1cfc1a.tgz
 	https://registry.npmjs.org/@types/numeral/-/numeral-2.0.5.tgz -> mc-d38b2485e5e12151.tgz
-	https://registry.npmjs.org/@types/nunjucks/-/nunjucks-3.2.6.tgz -> mc-8516065d072e25b7.tgz
 	https://registry.npmjs.org/@types/pacote/-/pacote-11.1.8.tgz -> mc-e344fe891f16b859.tgz
 	https://registry.npmjs.org/@types/papaparse/-/papaparse-5.3.7.tgz -> mc-c35ffd5d66711055.tgz
 	https://registry.npmjs.org/@types/parse-json/-/parse-json-4.0.0.tgz -> mc-bb7d62ea8b5a8025.tgz
@@ -830,10 +807,8 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@types/responselike/-/responselike-1.0.0.tgz -> mc-2fa8ce57b81de27a.tgz
 	https://registry.npmjs.org/@types/retry/-/retry-0.12.0.tgz -> mc-2308c16e6bffc502.tgz
 	https://registry.npmjs.org/@types/semver/-/semver-7.3.13.tgz -> mc-3527bb53e18406e9.tgz
-	https://registry.npmjs.org/@types/send/-/send-1.2.1.tgz -> mc-bafa97c7ca9873a4.tgz
 	https://registry.npmjs.org/@types/serve-index/-/serve-index-1.9.1.tgz -> mc-2fb364636cbe8e75.tgz
 	https://registry.npmjs.org/@types/serve-static/-/serve-static-1.13.10.tgz -> mc-f07d0211ee513cd6.tgz
-	https://registry.npmjs.org/@types/serve-static/-/serve-static-2.2.0.tgz -> mc-705979c71dd081ec.tgz
 	https://registry.npmjs.org/@types/sinon-chai/-/sinon-chai-3.2.12.tgz -> mc-3f1719c9743437ec.tgz
 	https://registry.npmjs.org/@types/sinon/-/sinon-10.0.2.tgz -> mc-5ee50843565ab1da.tgz
 	https://registry.npmjs.org/@types/sinonjs__fake-timers/-/sinonjs__fake-timers-8.1.5.tgz -> mc-2cf91a6e1437ee7e.tgz
@@ -862,19 +837,19 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@types/yargs/-/yargs-16.0.4.tgz -> mc-2b7d9637c888a028.tgz
 	https://registry.npmjs.org/@types/yargs/-/yargs-17.0.33.tgz -> mc-5ecb249effa5e481.tgz
 	https://registry.npmjs.org/@types/yauzl/-/yauzl-2.9.2.tgz -> mc-6df030ff4ea0129d.tgz
-	https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.72.0.tgz -> mc-ac42c6a457cc2dd8.tgz
-	https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.72.0.tgz -> mc-fb99c19a14579e87.tgz
-	https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.72.0.tgz -> mc-e117a022d182716a.tgz
-	https://registry.npmjs.org/@typescript-eslint/scope-manager/-/scope-manager-8.72.0.tgz -> mc-5293b0c24f64d6f4.tgz
-	https://registry.npmjs.org/@typescript-eslint/tsconfig-utils/-/tsconfig-utils-8.72.0.tgz -> mc-07ffa420ca7f80c7.tgz
-	https://registry.npmjs.org/@typescript-eslint/type-utils/-/type-utils-8.72.0.tgz -> mc-b91bc8de369e36b9.tgz
-	https://registry.npmjs.org/@typescript-eslint/types/-/types-8.72.0.tgz -> mc-75b82fb64f7ad423.tgz
-	https://registry.npmjs.org/@typescript-eslint/typescript-estree/-/typescript-estree-8.72.0.tgz -> mc-990dc7e7350a1146.tgz
-	https://registry.npmjs.org/@typescript-eslint/utils/-/utils-8.72.0.tgz -> mc-7c703300d6936ae9.tgz
-	https://registry.npmjs.org/@typescript-eslint/visitor-keys/-/visitor-keys-8.72.0.tgz -> mc-d8862ff5664c45cb.tgz
+	https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.73.0.tgz -> mc-d9fcc02dd83a9628.tgz
+	https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.73.0.tgz -> mc-e1848947978b4886.tgz
+	https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.73.0.tgz -> mc-4b65b6309af55de0.tgz
+	https://registry.npmjs.org/@typescript-eslint/scope-manager/-/scope-manager-8.73.0.tgz -> mc-e48ba483cb4dc0de.tgz
+	https://registry.npmjs.org/@typescript-eslint/tsconfig-utils/-/tsconfig-utils-8.73.0.tgz -> mc-b50e131a85547de9.tgz
+	https://registry.npmjs.org/@typescript-eslint/type-utils/-/type-utils-8.73.0.tgz -> mc-5228da96ab3a6317.tgz
+	https://registry.npmjs.org/@typescript-eslint/types/-/types-8.73.0.tgz -> mc-2ffb4357fee55c0a.tgz
+	https://registry.npmjs.org/@typescript-eslint/typescript-estree/-/typescript-estree-8.73.0.tgz -> mc-f6bafa524803be82.tgz
+	https://registry.npmjs.org/@typescript-eslint/utils/-/utils-8.73.0.tgz -> mc-4a5fe8f37532ce98.tgz
+	https://registry.npmjs.org/@typescript-eslint/visitor-keys/-/visitor-keys-8.73.0.tgz -> mc-ebccc56949de02e2.tgz
 	https://registry.npmjs.org/@ungap/structured-clone/-/structured-clone-1.3.0.tgz -> mc-830181a70cfdb64d.tgz
 	https://registry.npmjs.org/@vercel/functions/-/functions-1.6.0.tgz -> mc-c3a4109ffd534383.tgz
-	https://registry.npmjs.org/@vercel/oidc/-/oidc-3.1.0.tgz -> mc-e8e07a4658b7b2b4.tgz
+	https://registry.npmjs.org/@vercel/oidc/-/oidc-3.2.0.tgz -> mc-22b09dd091220f82.tgz
 	https://registry.npmjs.org/@vscode/l10n/-/l10n-0.0.18.tgz -> mc-d3c24a1db5458485.tgz
 	https://registry.npmjs.org/@vue/compiler-core/-/compiler-core-3.5.6.tgz -> mc-526e2d4a9d691601.tgz
 	https://registry.npmjs.org/@vue/compiler-dom/-/compiler-dom-3.5.6.tgz -> mc-486d6be20c8926cf.tgz
@@ -887,39 +862,30 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@wdio/repl/-/repl-9.16.2.tgz -> mc-87924a12896651be.tgz
 	https://registry.npmjs.org/@wdio/types/-/types-9.23.3.tgz -> mc-854c94ecdc6d8351.tgz
 	https://registry.npmjs.org/@wdio/utils/-/utils-9.23.3.tgz -> mc-85ba589b7a343ad7.tgz
-	https://registry.npmjs.org/@webassemblyjs/ast/-/ast-1.12.1.tgz -> mc-f80dea31284af870.tgz
 	https://registry.npmjs.org/@webassemblyjs/ast/-/ast-1.14.1.tgz -> mc-214e18e069e14c89.tgz
-	https://registry.npmjs.org/@webassemblyjs/floating-point-hex-parser/-/floating-point-hex-parser-1.11.6.tgz -> mc-6eb30420293604fd.tgz
 	https://registry.npmjs.org/@webassemblyjs/floating-point-hex-parser/-/floating-point-hex-parser-1.13.2.tgz -> mc-1d07fb88fc92ed34.tgz
-	https://registry.npmjs.org/@webassemblyjs/helper-api-error/-/helper-api-error-1.11.6.tgz -> mc-acdb4b6ac3ffd2f8.tgz
 	https://registry.npmjs.org/@webassemblyjs/helper-api-error/-/helper-api-error-1.13.2.tgz -> mc-7d23dd27d355da82.tgz
-	https://registry.npmjs.org/@webassemblyjs/helper-buffer/-/helper-buffer-1.12.1.tgz -> mc-b998372bd5260fa6.tgz
 	https://registry.npmjs.org/@webassemblyjs/helper-buffer/-/helper-buffer-1.14.1.tgz -> mc-68cb33e60766ad85.tgz
-	https://registry.npmjs.org/@webassemblyjs/helper-numbers/-/helper-numbers-1.11.6.tgz -> mc-d8ba1b23405f6022.tgz
 	https://registry.npmjs.org/@webassemblyjs/helper-numbers/-/helper-numbers-1.13.2.tgz -> mc-a28240fb34a6fdef.tgz
-	https://registry.npmjs.org/@webassemblyjs/helper-wasm-bytecode/-/helper-wasm-bytecode-1.11.6.tgz -> mc-8677001d9aa78e0c.tgz
 	https://registry.npmjs.org/@webassemblyjs/helper-wasm-bytecode/-/helper-wasm-bytecode-1.13.2.tgz -> mc-f2a81284243959f6.tgz
-	https://registry.npmjs.org/@webassemblyjs/helper-wasm-section/-/helper-wasm-section-1.12.1.tgz -> mc-1269e866b241acb5.tgz
 	https://registry.npmjs.org/@webassemblyjs/helper-wasm-section/-/helper-wasm-section-1.14.1.tgz -> mc-bb5be15a10cad7f0.tgz
-	https://registry.npmjs.org/@webassemblyjs/ieee754/-/ieee754-1.11.6.tgz -> mc-3251a6e85fea0c0d.tgz
 	https://registry.npmjs.org/@webassemblyjs/ieee754/-/ieee754-1.13.2.tgz -> mc-fd12905db94da07f.tgz
-	https://registry.npmjs.org/@webassemblyjs/leb128/-/leb128-1.11.6.tgz -> mc-ad25dab0f37c4988.tgz
 	https://registry.npmjs.org/@webassemblyjs/leb128/-/leb128-1.13.2.tgz -> mc-e55df15f5e4d8da6.tgz
-	https://registry.npmjs.org/@webassemblyjs/utf8/-/utf8-1.11.6.tgz -> mc-12f7a067b4d7168d.tgz
 	https://registry.npmjs.org/@webassemblyjs/utf8/-/utf8-1.13.2.tgz -> mc-f0bca3eac41a3caa.tgz
-	https://registry.npmjs.org/@webassemblyjs/wasm-edit/-/wasm-edit-1.12.1.tgz -> mc-5d19dec800ea7cfd.tgz
 	https://registry.npmjs.org/@webassemblyjs/wasm-edit/-/wasm-edit-1.14.1.tgz -> mc-c7550caaf1a1a6dd.tgz
-	https://registry.npmjs.org/@webassemblyjs/wasm-gen/-/wasm-gen-1.12.1.tgz -> mc-d520b1a6eb2b6d9e.tgz
 	https://registry.npmjs.org/@webassemblyjs/wasm-gen/-/wasm-gen-1.14.1.tgz -> mc-bb31025f7fafd394.tgz
-	https://registry.npmjs.org/@webassemblyjs/wasm-opt/-/wasm-opt-1.12.1.tgz -> mc-4a857534f6201f1e.tgz
 	https://registry.npmjs.org/@webassemblyjs/wasm-opt/-/wasm-opt-1.14.1.tgz -> mc-102d6574c8688956.tgz
-	https://registry.npmjs.org/@webassemblyjs/wasm-parser/-/wasm-parser-1.12.1.tgz -> mc-aec48c25e6196fbc.tgz
 	https://registry.npmjs.org/@webassemblyjs/wasm-parser/-/wasm-parser-1.14.1.tgz -> mc-81e0d518cda9f40f.tgz
-	https://registry.npmjs.org/@webassemblyjs/wast-printer/-/wast-printer-1.12.1.tgz -> mc-0bf8562c9116565d.tgz
 	https://registry.npmjs.org/@webassemblyjs/wast-printer/-/wast-printer-1.14.1.tgz -> mc-bb4024471c3c4ac6.tgz
 	https://registry.npmjs.org/@webpack-cli/configtest/-/configtest-2.1.1.tgz -> mc-7c966abdbef73826.tgz
 	https://registry.npmjs.org/@webpack-cli/info/-/info-2.0.2.tgz -> mc-77f3fc4cd594a6b4.tgz
 	https://registry.npmjs.org/@webpack-cli/serve/-/serve-2.0.5.tgz -> mc-e486aeb1326874d2.tgz
+	https://registry.npmjs.org/@workflow/serde/-/serde-4.1.0.tgz -> mc-489976db234b7d50.tgz
+	https://registry.npmjs.org/@xhmikosr/decompress-tar/-/decompress-tar-9.0.2.tgz -> mc-d26b15207cec07cd.tgz
+	https://registry.npmjs.org/@xhmikosr/decompress-tarbz2/-/decompress-tarbz2-9.0.2.tgz -> mc-e58d49089a17c0a8.tgz
+	https://registry.npmjs.org/@xhmikosr/decompress-targz/-/decompress-targz-9.0.1.tgz -> mc-0a7eece0a6ac37f9.tgz
+	https://registry.npmjs.org/@xhmikosr/decompress-unzip/-/decompress-unzip-8.2.1.tgz -> mc-f2cbbf657712de17.tgz
+	https://registry.npmjs.org/@xhmikosr/decompress/-/decompress-11.1.4.tgz -> mc-de30f0f5a813841a.tgz
 	https://registry.npmjs.org/@xtuc/ieee754/-/ieee754-1.2.0.tgz -> mc-879f1e6f44212a5f.tgz
 	https://registry.npmjs.org/@xtuc/long/-/long-4.2.2.tgz -> mc-3893f23bfc71e4cc.tgz
 	https://registry.npmjs.org/@xyflow/react/-/react-12.5.1.tgz -> mc-38bb14d7ebdd1aad.tgz
@@ -928,8 +894,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/@zip.js/zip.js/-/zip.js-2.8.17.tgz -> mc-59b640b373c9de34.tgz
 	https://registry.npmjs.org/@zkochan/js-yaml/-/js-yaml-0.0.7.tgz -> mc-746183ac012976c3.tgz
 	https://registry.npmjs.org/JSONStream/-/JSONStream-1.3.5.tgz -> mc-64a5c7094618c26e.tgz
-	https://registry.npmjs.org/a-sync-waterfall/-/a-sync-waterfall-1.0.1.tgz -> mc-a68f98f07456ac91.tgz
-	https://registry.npmjs.org/abab/-/abab-2.0.6.tgz -> mc-b1abcff89e7c51e0.tgz
 	https://registry.npmjs.org/abbrev/-/abbrev-1.1.1.tgz -> mc-ff15a563ff1fe2f3.tgz
 	https://registry.npmjs.org/abbrev/-/abbrev-2.0.0.tgz -> mc-37dbbfde93389919.tgz
 	https://registry.npmjs.org/abbrev/-/abbrev-3.0.1.tgz -> mc-07e480939687b64b.tgz
@@ -938,7 +902,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/accepts/-/accepts-1.3.8.tgz -> mc-84537018919ce45a.tgz
 	https://registry.npmjs.org/accepts/-/accepts-2.0.0.tgz -> mc-482e50eb3eb87a5f.tgz
 	https://registry.npmjs.org/acorn-import-attributes/-/acorn-import-attributes-1.9.5.tgz -> mc-df5da8c96fb45ea2.tgz
-	https://registry.npmjs.org/acorn-import-phases/-/acorn-import-phases-1.0.4.tgz -> mc-dff67d994a3e1798.tgz
 	https://registry.npmjs.org/acorn-jsx/-/acorn-jsx-5.3.2.tgz -> mc-18225d14cfe5750a.tgz
 	https://registry.npmjs.org/acorn-walk/-/acorn-walk-8.2.0.tgz -> mc-5e7be18d38a78926.tgz
 	https://registry.npmjs.org/acorn/-/acorn-8.18.0.tgz -> mc-27993fd7bc5b03d4.tgz
@@ -951,11 +914,9 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/agent-base/-/agent-base-7.1.3.tgz -> mc-4b8ce8e056071eb6.tgz
 	https://registry.npmjs.org/agentkeepalive/-/agentkeepalive-4.2.1.tgz -> mc-996b5075ddce01b5.tgz
 	https://registry.npmjs.org/aggregate-error/-/aggregate-error-3.1.0.tgz -> mc-e24b1e7ef49805b0.tgz
-	https://registry.npmjs.org/ai/-/ai-6.0.86.tgz -> mc-fb4f40c4e34a555d.tgz
+	https://registry.npmjs.org/ai/-/ai-7.0.154.tgz -> mc-9c37be4e401fa841.tgz
 	https://registry.npmjs.org/ajv-draft-04/-/ajv-draft-04-1.0.0.tgz -> mc-fe87eaeff9913c98.tgz
-	https://registry.npmjs.org/ajv-formats/-/ajv-formats-2.1.1.tgz -> mc-78893f3200ae79b2.tgz
 	https://registry.npmjs.org/ajv-formats/-/ajv-formats-3.0.1.tgz -> mc-9894ed661c330425.tgz
-	https://registry.npmjs.org/ajv-keywords/-/ajv-keywords-3.5.2.tgz -> mc-50b204566e0438cd.tgz
 	https://registry.npmjs.org/ajv-keywords/-/ajv-keywords-5.1.0.tgz -> mc-c82d2ba0a99c0cd4.tgz
 	https://registry.npmjs.org/ajv/-/ajv-6.12.6.tgz -> mc-75806187fe770f2a.tgz
 	https://registry.npmjs.org/ajv/-/ajv-8.18.0.tgz -> mc-5c58d81ad7912764.tgz
@@ -967,7 +928,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/ampersand-state/-/ampersand-state-5.0.3.tgz -> mc-de698a20608caa91.tgz
 	https://registry.npmjs.org/ampersand-sync/-/ampersand-sync-5.1.0.tgz -> mc-09acf23c71143e74.tgz
 	https://registry.npmjs.org/ampersand-version/-/ampersand-version-1.0.2.tgz -> mc-5fe8b5d6c91e91c5.tgz
-	https://registry.npmjs.org/ansi-align/-/ansi-align-3.0.1.tgz -> mc-70c7ccffd6b29569.tgz
 	https://registry.npmjs.org/ansi-colors/-/ansi-colors-4.1.1.tgz -> mc-984a19389538ab67.tgz
 	https://registry.npmjs.org/ansi-colors/-/ansi-colors-4.1.3.tgz -> mc-6bef9d9066628123.tgz
 	https://registry.npmjs.org/ansi-html-community/-/ansi-html-community-0.0.8.tgz -> mc-bfdcbc2d8a298c93.tgz
@@ -978,7 +938,8 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/ansi-regex/-/ansi-regex-5.0.1.tgz -> mc-606bf7532831691d.tgz
 	https://registry.npmjs.org/ansi-regex/-/ansi-regex-6.0.1.tgz -> mc-d7dadfef398fc598.tgz
 	https://registry.npmjs.org/ansi-regex/-/ansi-regex-6.2.2.tgz -> mc-14cab99e71bd637b.tgz
-	https://registry.npmjs.org/ansi-regex/-/ansi-regex-6.4.0.tgz -> mc-7bac337139bb2957.tgz
+	https://registry.npmjs.org/ansi-regex/-/ansi-regex-6.5.0.tgz -> mc-0bef5c0250d59484.tgz
+	https://registry.npmjs.org/ansi-regex/-/ansi-regex-6.6.0.tgz -> mc-66b43ea51578c97f.tgz
 	https://registry.npmjs.org/ansi-styles/-/ansi-styles-2.2.1.tgz -> mc-73b3574af2813829.tgz
 	https://registry.npmjs.org/ansi-styles/-/ansi-styles-3.2.1.tgz -> mc-374f2b37249b3d09.tgz
 	https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz -> mc-c470e069fb07ede1.tgz
@@ -987,6 +948,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/ansi-styles/-/ansi-styles-6.2.3.tgz -> mc-d05c42e51b51271a.tgz
 	https://registry.npmjs.org/antlr4/-/antlr4-4.7.2.tgz -> mc-c8364348f23f4719.tgz
 	https://registry.npmjs.org/anymatch/-/anymatch-3.1.2.tgz -> mc-b29233032a63d504.tgz
+	https://registry.npmjs.org/anynum/-/anynum-1.0.1.tgz -> mc-8c8b68165a88f9b5.tgz
 	https://registry.npmjs.org/appdmg/-/appdmg-0.6.4.tgz -> mc-ef498c7584ebce08.tgz
 	https://registry.npmjs.org/append-transform/-/append-transform-2.0.0.tgz -> mc-b998c04715cc69f4.tgz
 	https://registry.npmjs.org/aproba/-/aproba-1.2.0.tgz -> mc-064477682042c0df.tgz
@@ -1013,18 +975,19 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/array-flatten/-/array-flatten-2.1.2.tgz -> mc-7ba0c4f72eafbda8.tgz
 	https://registry.npmjs.org/array-ify/-/array-ify-1.0.0.tgz -> mc-c2cdeaf9b57e45c0.tgz
 	https://registry.npmjs.org/array-includes/-/array-includes-3.1.8.tgz -> mc-9b8b0c352780d66d.tgz
+	https://registry.npmjs.org/array-includes/-/array-includes-3.2.0.tgz -> mc-165b0f9a4bc6a9a7.tgz
 	https://registry.npmjs.org/array-next/-/array-next-0.0.1.tgz -> mc-e19142e9f12f0291.tgz
 	https://registry.npmjs.org/array-union/-/array-union-1.0.2.tgz -> mc-d7591b5edbce890e.tgz
 	https://registry.npmjs.org/array-union/-/array-union-2.1.0.tgz -> mc-50371e147c39587d.tgz
 	https://registry.npmjs.org/array-uniq/-/array-uniq-1.0.3.tgz -> mc-936934656aaac547.tgz
 	https://registry.npmjs.org/array.prototype.findlast/-/array.prototype.findlast-1.2.5.tgz -> mc-be8b2b91abcb2bd5.tgz
+	https://registry.npmjs.org/array.prototype.findlastindex/-/array.prototype.findlastindex-1.2.6.tgz -> mc-85cab913306d1ccf.tgz
 	https://registry.npmjs.org/array.prototype.flat/-/array.prototype.flat-1.3.3.tgz -> mc-8ede876e1f9c4038.tgz
 	https://registry.npmjs.org/array.prototype.flatmap/-/array.prototype.flatmap-1.3.3.tgz -> mc-0cd54d98d65fc107.tgz
 	https://registry.npmjs.org/array.prototype.tosorted/-/array.prototype.tosorted-1.1.4.tgz -> mc-bd63874eb12b36fa.tgz
 	https://registry.npmjs.org/arraybuffer.prototype.slice/-/arraybuffer.prototype.slice-1.0.4.tgz -> mc-38ee8cb60211ba78.tgz
 	https://registry.npmjs.org/arrify/-/arrify-1.0.1.tgz -> mc-82abef3d82383c67.tgz
 	https://registry.npmjs.org/arrify/-/arrify-2.0.1.tgz -> mc-bdffd88e6c0f527a.tgz
-	https://registry.npmjs.org/asap/-/asap-2.0.6.tgz -> mc-49aeb51c4d82a3af.tgz
 	https://registry.npmjs.org/asar/-/asar-2.1.0.tgz -> mc-bfba97cad56a4214.tgz
 	https://registry.npmjs.org/asar/-/asar-3.1.0.tgz -> mc-8922492061fa82e4.tgz
 	https://registry.npmjs.org/asn1.js/-/asn1.js-4.10.1.tgz -> mc-cbb41f9e92654364.tgz
@@ -1036,6 +999,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/ast-types-flow/-/ast-types-flow-0.0.8.tgz -> mc-10694c5402af6509.tgz
 	https://registry.npmjs.org/ast-types/-/ast-types-0.13.4.tgz -> mc-622d6a1130e58080.tgz
 	https://registry.npmjs.org/astral-regex/-/astral-regex-2.0.0.tgz -> mc-49a06645abbf34a0.tgz
+	https://registry.npmjs.org/astring/-/astring-1.9.0.tgz -> mc-7052798127911036.tgz
 	https://registry.npmjs.org/async-function/-/async-function-1.0.0.tgz -> mc-66b23e70d4e22eb4.tgz
 	https://registry.npmjs.org/async/-/async-0.9.2.tgz -> mc-06e60b96a34b26a3.tgz
 	https://registry.npmjs.org/async/-/async-1.5.2.tgz -> mc-bd8e129761c82d1f.tgz
@@ -1044,7 +1008,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/at-least-node/-/at-least-node-1.0.0.tgz -> mc-f3fcdd2ce1a3b4be.tgz
 	https://registry.npmjs.org/attach-ware/-/attach-ware-1.1.1.tgz -> mc-e5d5c0b809c06fde.tgz
 	https://registry.npmjs.org/author-regex/-/author-regex-1.0.0.tgz -> mc-51594bd46acf2074.tgz
-	https://registry.npmjs.org/autoevals/-/autoevals-0.4.0.tgz -> mc-804d0c5ffbb6df1e.tgz
+	https://registry.npmjs.org/autoevals/-/autoevals-0.4.1.tgz -> mc-074913aad5019eed.tgz
 	https://registry.npmjs.org/autoprefixer/-/autoprefixer-9.8.6.tgz -> mc-69ad90c9b234fa72.tgz
 	https://registry.npmjs.org/available-typed-arrays/-/available-typed-arrays-1.0.7.tgz -> mc-3947810f4c001881.tgz
 	https://registry.npmjs.org/aws-sign2/-/aws-sign2-0.7.0.tgz -> mc-d92d66ad7bc1de52.tgz
@@ -1054,7 +1018,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/axios/-/axios-1.18.1.tgz -> mc-013a34f884bb194e.tgz
 	https://registry.npmjs.org/axobject-query/-/axobject-query-4.1.0.tgz -> mc-863f3f35f2e2e53e.tgz
 	https://registry.npmjs.org/b4a/-/b4a-1.6.7.tgz -> mc-d4def8a651169dd0.tgz
-	https://registry.npmjs.org/babel-loader/-/babel-loader-8.2.5.tgz -> mc-4956d1c945c929f6.tgz
+	https://registry.npmjs.org/babel-loader/-/babel-loader-10.1.1.tgz -> mc-d73f3ac9a6af216d.tgz
 	https://registry.npmjs.org/babel-plugin-istanbul/-/babel-plugin-istanbul-5.2.0.tgz -> mc-96f75172f9cb0010.tgz
 	https://registry.npmjs.org/babel-plugin-macros/-/babel-plugin-macros-3.1.0.tgz -> mc-dcdb901a2b568dc6.tgz
 	https://registry.npmjs.org/babel-plugin-polyfill-corejs2/-/babel-plugin-polyfill-corejs2-0.4.17.tgz -> mc-2f2f460a3277716d.tgz
@@ -1073,8 +1037,8 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/bare-stream/-/bare-stream-2.6.4.tgz -> mc-5504a87a78958953.tgz
 	https://registry.npmjs.org/base32-encode/-/base32-encode-1.2.0.tgz -> mc-99cadb78a85ccb2d.tgz
 	https://registry.npmjs.org/base64-js/-/base64-js-1.5.1.tgz -> mc-fbd0aae057146078.tgz
-	https://registry.npmjs.org/baseline-browser-mapping/-/baseline-browser-mapping-2.11.30.tgz -> mc-59e5910a79211eba.tgz
-	https://registry.npmjs.org/basic-ftp/-/basic-ftp-6.2.3.tgz -> mc-cf8779b2e1bc77c7.tgz
+	https://registry.npmjs.org/baseline-browser-mapping/-/baseline-browser-mapping-2.11.35.tgz -> mc-b7c84a5219b287ab.tgz
+	https://registry.npmjs.org/basic-ftp/-/basic-ftp-6.2.6.tgz -> mc-896bdd688f4512ce.tgz
 	https://registry.npmjs.org/batch/-/batch-0.6.1.tgz -> mc-d3bd66bd7664c609.tgz
 	https://registry.npmjs.org/bcrypt-pbkdf/-/bcrypt-pbkdf-1.0.2.tgz -> mc-de40372b2a6d9113.tgz
 	https://registry.npmjs.org/before-after-hook/-/before-after-hook-2.2.2.tgz -> mc-fd70ee763f91cb42.tgz
@@ -1085,7 +1049,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/binary-extensions/-/binary-extensions-2.2.0.tgz -> mc-c65514695ddc2c65.tgz
 	https://registry.npmjs.org/binary-search/-/binary-search-1.3.6.tgz -> mc-c07bdead4c634077.tgz
 	https://registry.npmjs.org/bindings/-/bindings-1.5.0.tgz -> mc-1fd8b560c5acc78e.tgz
-	https://registry.npmjs.org/bintrees/-/bintrees-1.0.2.tgz -> mc-b9aa61cb26799360.tgz
 	https://registry.npmjs.org/bl/-/bl-0.9.5.tgz -> mc-9ec4fd55e18f51b1.tgz
 	https://registry.npmjs.org/bl/-/bl-1.2.3.tgz -> mc-f7bc8ea2c728e268.tgz
 	https://registry.npmjs.org/bl/-/bl-4.1.0.tgz -> mc-bad8aae96f8e4d44.tgz
@@ -1099,19 +1062,16 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/boolbase/-/boolbase-1.0.0.tgz -> mc-3b97161f634fc888.tgz
 	https://registry.npmjs.org/boolean/-/boolean-3.2.0.tgz -> mc-2e867f4803d0badb.tgz
 	https://registry.npmjs.org/bowser/-/bowser-2.14.1.tgz -> mc-8be197bb54c5c4cf.tgz
-	https://registry.npmjs.org/boxen/-/boxen-8.0.1.tgz -> mc-377cb15eb7a7e084.tgz
 	https://registry.npmjs.org/bplist-creator/-/bplist-creator-0.0.8.tgz -> mc-6066064b7a7d73b8.tgz
 	https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.11.tgz -> mc-c2be2c717ee16383.tgz
 	https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.0.1.tgz -> mc-f3bb58e3e1eb7d82.tgz
 	https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.0.2.tgz -> mc-c8b13ba53d2d9091.tgz
-	https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.1.0.tgz -> mc-05cd388174a150e9.tgz
-	https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.1.1.tgz -> mc-70d4fdc6571a6d01.tgz
 	https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.0.12.tgz -> mc-0421525ed4c64f02.tgz
-	https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.0.2.tgz -> mc-3c5432c5727231ff.tgz
+	https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.0.13.tgz -> mc-7a0066aee4bf62c3.tgz
 	https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.0.5.tgz -> mc-969e1098fe9bc839.tgz
 	https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.0.8.tgz -> mc-d0523ba53e4d1e27.tgz
 	https://registry.npmjs.org/braces/-/braces-3.0.3.tgz -> mc-245cd6ce08988afc.tgz
-	https://registry.npmjs.org/braintrust/-/braintrust-2.2.2.tgz -> mc-6b56d223194cbbb9.tgz
+	https://registry.npmjs.org/braintrust/-/braintrust-3.40.0.tgz -> mc-b3d7403b0859eca0.tgz
 	https://registry.npmjs.org/brorand/-/brorand-1.1.0.tgz -> mc-da213dc07ee9c437.tgz
 	https://registry.npmjs.org/browser-process-hrtime/-/browser-process-hrtime-1.0.0.tgz -> mc-02d365292d7942f0.tgz
 	https://registry.npmjs.org/browser-stdout/-/browser-stdout-1.3.1.tgz -> mc-b6cf2a4871797512.tgz
@@ -1120,7 +1080,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/browserify-des/-/browserify-des-1.0.2.tgz -> mc-cb323881293d419e.tgz
 	https://registry.npmjs.org/browserify-rsa/-/browserify-rsa-4.1.0.tgz -> mc-b0c2be3da9a9ff7f.tgz
 	https://registry.npmjs.org/browserify-sign/-/browserify-sign-4.2.3.tgz -> mc-1c4693384e2583cb.tgz
-	https://registry.npmjs.org/browserslist/-/browserslist-4.29.4.tgz -> mc-47ae477d60720ef3.tgz
+	https://registry.npmjs.org/browserslist/-/browserslist-4.29.5.tgz -> mc-5a709f19f21a687a.tgz
 	https://registry.npmjs.org/bson/-/bson-6.10.4.tgz -> mc-37ff34da45bce129.tgz
 	https://registry.npmjs.org/bson/-/bson-7.3.2.tgz -> mc-9ec60f4e65c800c9.tgz
 	https://registry.npmjs.org/buffer-alloc-unsafe/-/buffer-alloc-unsafe-1.1.0.tgz -> mc-bf4cd5421f823496.tgz
@@ -1137,7 +1097,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/buildcheck/-/buildcheck-0.0.7.tgz -> mc-948c13574643f17c.tgz
 	https://registry.npmjs.org/builtins/-/builtins-1.0.3.tgz -> mc-6a8bebe7fb39a149.tgz
 	https://registry.npmjs.org/builtins/-/builtins-5.0.1.tgz -> mc-5c5a9741c6a95159.tgz
-	https://registry.npmjs.org/bundle-name/-/bundle-name-4.1.0.tgz -> mc-73c91e3a7c7e1030.tgz
+	https://registry.npmjs.org/bundle-name/-/bundle-name-4.1.1.tgz -> mc-dd9b1b6e511b53d4.tgz
 	https://registry.npmjs.org/byte-size/-/byte-size-8.1.1.tgz -> mc-3eb1997558931563.tgz
 	https://registry.npmjs.org/bytes.js/-/bytes.js-0.0.2.tgz -> mc-3ddeb86c5264ce52.tgz
 	https://registry.npmjs.org/bytes/-/bytes-3.0.0.tgz -> mc-ac8f176fc8df06ab.tgz
@@ -1146,7 +1106,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/cacache/-/cacache-16.1.3.tgz -> mc-70e0b0c49e049bcc.tgz
 	https://registry.npmjs.org/cacache/-/cacache-17.0.4.tgz -> mc-d6b6a4e62af66467.tgz
 	https://registry.npmjs.org/cacache/-/cacache-17.1.4.tgz -> mc-8584cf664e0e2587.tgz
-	https://registry.npmjs.org/cacache/-/cacache-20.0.3.tgz -> mc-481b5d22288cfe38.tgz
 	https://registry.npmjs.org/cacache/-/cacache-20.0.4.tgz -> mc-a100d92ffacb30fc.tgz
 	https://registry.npmjs.org/cacheable-lookup/-/cacheable-lookup-2.0.1.tgz -> mc-a61ed2d7c877d514.tgz
 	https://registry.npmjs.org/cacheable-lookup/-/cacheable-lookup-5.0.4.tgz -> mc-f5b17c391d7a5593.tgz
@@ -1156,6 +1115,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/caching-transform/-/caching-transform-4.0.0.tgz -> mc-e7c331ee338d4dd9.tgz
 	https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz -> mc-8645fee083179987.tgz
 	https://registry.npmjs.org/call-bind/-/call-bind-1.0.8.tgz -> mc-e66984d9d3433b85.tgz
+	https://registry.npmjs.org/call-bind/-/call-bind-1.0.9.tgz -> mc-2b81b7f258eeff26.tgz
 	https://registry.npmjs.org/call-bound/-/call-bound-1.0.4.tgz -> mc-6b882a98d03a3d17.tgz
 	https://registry.npmjs.org/callsite/-/callsite-1.0.0.tgz -> mc-8d4a590b94a64a8e.tgz
 	https://registry.npmjs.org/callsites/-/callsites-3.1.0.tgz -> mc-9e3ce4f72f4468d4.tgz
@@ -1164,10 +1124,8 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/camelcase/-/camelcase-1.2.1.tgz -> mc-3b7bb510f936bd28.tgz
 	https://registry.npmjs.org/camelcase/-/camelcase-3.0.0.tgz -> mc-a6cfa052aed61f66.tgz
 	https://registry.npmjs.org/camelcase/-/camelcase-5.3.1.tgz -> mc-86e86ec42a73eebb.tgz
-	https://registry.npmjs.org/camelcase/-/camelcase-6.2.0.tgz -> mc-8b22331918917d2e.tgz
 	https://registry.npmjs.org/camelcase/-/camelcase-6.3.0.tgz -> mc-3a03152334b99fc9.tgz
-	https://registry.npmjs.org/camelcase/-/camelcase-8.0.0.tgz -> mc-3de2f4d11dd69fd9.tgz
-	https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001816.tgz -> mc-919a98f683470686.tgz
+	https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001822.tgz -> mc-51332c9fb1d8488b.tgz
 	https://registry.npmjs.org/caseless/-/caseless-0.12.0.tgz -> mc-fd287e7aee4868d0.tgz
 	https://registry.npmjs.org/ccount/-/ccount-2.0.1.tgz -> mc-6f4687d4dffa0a66.tgz
 	https://registry.npmjs.org/chai-as-promised/-/chai-as-promised-7.1.1.tgz -> mc-586a6d7b31da26cc.tgz
@@ -1196,10 +1154,10 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/ci-info/-/ci-info-4.3.1.tgz -> mc-4c56fc1da6f6e8c1.tgz
 	https://registry.npmjs.org/ci-info/-/ci-info-4.4.0.tgz -> mc-64324b2cd67f0690.tgz
 	https://registry.npmjs.org/cipher-base/-/cipher-base-1.0.4.tgz -> mc-5ddafcb2df82154b.tgz
+	https://registry.npmjs.org/cjs-module-lexer/-/cjs-module-lexer-2.3.0.tgz -> mc-688d4cfbdf7c7ecb.tgz
 	https://registry.npmjs.org/classcat/-/classcat-5.0.5.tgz -> mc-1cb5688bd3c6f025.tgz
 	https://registry.npmjs.org/clean-css/-/clean-css-5.3.3.tgz -> mc-b6bba9895f9eb43a.tgz
 	https://registry.npmjs.org/clean-stack/-/clean-stack-2.2.0.tgz -> mc-5cc2208901da0bc8.tgz
-	https://registry.npmjs.org/cli-boxes/-/cli-boxes-3.0.0.tgz -> mc-7002350075352816.tgz
 	https://registry.npmjs.org/cli-color/-/cli-color-0.3.2.tgz -> mc-c3f585c02a25a2b1.tgz
 	https://registry.npmjs.org/cli-color/-/cli-color-2.0.3.tgz -> mc-51245d7507afa41d.tgz
 	https://registry.npmjs.org/cli-cursor/-/cli-cursor-3.1.0.tgz -> mc-b6417f8276ca9e7f.tgz
@@ -1241,10 +1199,11 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/comma-separated-tokens/-/comma-separated-tokens-2.0.3.tgz -> mc-4f8027a351d894c9.tgz
 	https://registry.npmjs.org/commander/-/commander-10.0.1.tgz -> mc-88d39dda4a8d3fa3.tgz
 	https://registry.npmjs.org/commander/-/commander-11.0.0.tgz -> mc-4b8ca30b2a00a180.tgz
+	https://registry.npmjs.org/commander/-/commander-14.0.3.tgz -> mc-f738a61bbb428d0e.tgz
 	https://registry.npmjs.org/commander/-/commander-2.20.3.tgz -> mc-f2fa08f9773437dc.tgz
 	https://registry.npmjs.org/commander/-/commander-2.9.0.tgz -> mc-04d50d5bf7a77bd2.tgz
 	https://registry.npmjs.org/commander/-/commander-5.1.0.tgz -> mc-7ed94bf8c1bded9f.tgz
-	https://registry.npmjs.org/commander/-/commander-7.2.0.tgz -> mc-16fab5f411457757.tgz
+	https://registry.npmjs.org/commander/-/commander-6.2.1.tgz -> mc-39f47812ec199bf6.tgz
 	https://registry.npmjs.org/commander/-/commander-8.3.0.tgz -> mc-a5e2ecba86c435cf.tgz
 	https://registry.npmjs.org/commander/-/commander-9.5.0.tgz -> mc-eae5dba410fb7fe6.tgz
 	https://registry.npmjs.org/common-ancestor-path/-/common-ancestor-path-1.0.1.tgz -> mc-455b51e8dddac541.tgz
@@ -1265,6 +1224,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/console-control-strings/-/console-control-strings-1.1.0.tgz -> mc-7b25538e20a940d2.tgz
 	https://registry.npmjs.org/content-disposition/-/content-disposition-0.5.4.tgz -> mc-815e78d0a3eca2e4.tgz
 	https://registry.npmjs.org/content-disposition/-/content-disposition-1.1.0.tgz -> mc-f83f804483e38c36.tgz
+	https://registry.npmjs.org/content-disposition/-/content-disposition-2.0.1.tgz -> mc-f0d7e0323b87f6d4.tgz
 	https://registry.npmjs.org/content-type/-/content-type-1.0.5.tgz -> mc-59d3080c8c3f3921.tgz
 	https://registry.npmjs.org/content-type/-/content-type-2.1.0.tgz -> mc-59481fa4ec4f2cee.tgz
 	https://registry.npmjs.org/conventional-changelog-angular/-/conventional-changelog-angular-7.0.0.tgz -> mc-b5b6cc8e5c38c27e.tgz
@@ -1283,11 +1243,12 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/copy-anything/-/copy-anything-2.0.6.tgz -> mc-761baf445eedbbb4.tgz
 	https://registry.npmjs.org/core-js-compat/-/core-js-compat-3.49.0.tgz -> mc-7237e293a90cd4f8.tgz
 	https://registry.npmjs.org/core-js-pure/-/core-js-pure-3.38.1.tgz -> mc-80ae1d6d7ce94db3.tgz
-	https://registry.npmjs.org/core-js/-/core-js-3.49.0.tgz -> mc-da41d1088d76eeb7.tgz
+	https://registry.npmjs.org/core-js/-/core-js-3.51.0.tgz -> mc-e207d8466bf366ba.tgz
 	https://registry.npmjs.org/core-util-is/-/core-util-is-1.0.2.tgz -> mc-e39e2607823c7687.tgz
 	https://registry.npmjs.org/cors/-/cors-2.8.5.tgz -> mc-335b3a6fe5bc5d9f.tgz
 	https://registry.npmjs.org/cosmiconfig/-/cosmiconfig-7.1.0.tgz -> mc-790b55c8e4278bda.tgz
 	https://registry.npmjs.org/cosmiconfig/-/cosmiconfig-9.0.0.tgz -> mc-902c565319aff6f4.tgz
+	https://registry.npmjs.org/cosmiconfig/-/cosmiconfig-9.0.2.tgz -> mc-ee4d2e7798ef5ae6.tgz
 	https://registry.npmjs.org/cpu-features/-/cpu-features-0.0.10.tgz -> mc-6f0f2d8598a4614b.tgz
 	https://registry.npmjs.org/crc-32/-/crc-32-1.2.2.tgz -> mc-e38429899e955930.tgz
 	https://registry.npmjs.org/crc32-stream/-/crc32-stream-0.3.4.tgz -> mc-0edac3bb521fabbc.tgz
@@ -1307,7 +1268,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/crypto-browserify/-/crypto-browserify-3.12.0.tgz -> mc-1ceaadbe7d472e1d.tgz
 	https://registry.npmjs.org/css-blank-pseudo/-/css-blank-pseudo-0.1.4.tgz -> mc-b3ccc97cb34d2a6a.tgz
 	https://registry.npmjs.org/css-has-pseudo/-/css-has-pseudo-0.10.0.tgz -> mc-8f07b800adb2a98a.tgz
-	https://registry.npmjs.org/css-loader/-/css-loader-4.3.0.tgz -> mc-8ea6c3eed56bf508.tgz
+	https://registry.npmjs.org/css-loader/-/css-loader-7.1.5.tgz -> mc-99c22ce41faaabc1.tgz
 	https://registry.npmjs.org/css-prefers-color-scheme/-/css-prefers-color-scheme-3.1.1.tgz -> mc-37d5436553f9e062.tgz
 	https://registry.npmjs.org/css-select/-/css-select-4.1.3.tgz -> mc-062a4b04edfe3c45.tgz
 	https://registry.npmjs.org/css-select/-/css-select-5.2.2.tgz -> mc-22de90a1cceaff78.tgz
@@ -1349,7 +1310,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/data-view-byte-length/-/data-view-byte-length-1.0.2.tgz -> mc-fc689a485bf8a029.tgz
 	https://registry.npmjs.org/data-view-byte-offset/-/data-view-byte-offset-1.0.1.tgz -> mc-df8358eeeeb63893.tgz
 	https://registry.npmjs.org/dateformat/-/dateformat-3.0.3.tgz -> mc-78a6b1e51bbc7928.tgz
-	https://registry.npmjs.org/debounce/-/debounce-1.2.1.tgz -> mc-63b7b3b692a5b928.tgz
 	https://registry.npmjs.org/debug/-/debug-2.6.9.tgz -> mc-033274509bd8b209.tgz
 	https://registry.npmjs.org/debug/-/debug-3.2.7.tgz -> mc-e40391c0227a9656.tgz
 	https://registry.npmjs.org/debug/-/debug-4.3.4.tgz -> mc-fee86c9a5a35a562.tgz
@@ -1376,8 +1336,8 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/deep-is/-/deep-is-0.1.3.tgz -> mc-7d03e431ca424a9c.tgz
 	https://registry.npmjs.org/deepmerge-ts/-/deepmerge-ts-7.1.5.tgz -> mc-8b16822f66539a6f.tgz
 	https://registry.npmjs.org/deepmerge/-/deepmerge-4.3.1.tgz -> mc-51c5aff017faaeb1.tgz
-	https://registry.npmjs.org/default-browser-id/-/default-browser-id-5.0.0.tgz -> mc-a414566dda89f688.tgz
-	https://registry.npmjs.org/default-browser/-/default-browser-5.2.1.tgz -> mc-11bd03ca0091b2a4.tgz
+	https://registry.npmjs.org/default-browser-id/-/default-browser-id-5.0.1.tgz -> mc-3f3df01aa8877021.tgz
+	https://registry.npmjs.org/default-browser/-/default-browser-5.5.1.tgz -> mc-00fa20e8a24fad55.tgz
 	https://registry.npmjs.org/default-gateway/-/default-gateway-6.0.3.tgz -> mc-2c6d5375ae1e45e8.tgz
 	https://registry.npmjs.org/default-require-extensions/-/default-require-extensions-3.0.0.tgz -> mc-568fd2253d52e0c8.tgz
 	https://registry.npmjs.org/defaults/-/defaults-1.0.4.tgz -> mc-2f4e0491e52b2ac0.tgz
@@ -1408,6 +1368,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/diff/-/diff-5.0.0.tgz -> mc-479c292a4d5fc551.tgz
 	https://registry.npmjs.org/diff/-/diff-5.2.0.tgz -> mc-3214628118267bfa.tgz
 	https://registry.npmjs.org/diff/-/diff-8.0.4.tgz -> mc-d92c79741f1a7300.tgz
+	https://registry.npmjs.org/diff/-/diff-9.0.0.tgz -> mc-a67682ae7e92e1c8.tgz
 	https://registry.npmjs.org/diffie-hellman/-/diffie-hellman-5.0.3.tgz -> mc-5b8ddfb598bd5137.tgz
 	https://registry.npmjs.org/difflib/-/difflib-0.2.4.tgz -> mc-66fa345f50f433c3.tgz
 	https://registry.npmjs.org/dir-compare/-/dir-compare-2.4.0.tgz -> mc-70f8981bb0ef0a87.tgz
@@ -1441,7 +1402,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/ds-store/-/ds-store-0.1.6.tgz -> mc-8f434f05af6b2bf4.tgz
 	https://registry.npmjs.org/dset/-/dset-3.1.4.tgz -> mc-9d939c79f8e6a35b.tgz
 	https://registry.npmjs.org/dunder-proto/-/dunder-proto-1.0.1.tgz -> mc-45b7183fb272447f.tgz
-	https://registry.npmjs.org/duplexer/-/duplexer-0.1.2.tgz -> mc-54d63ce353d091ca.tgz
 	https://registry.npmjs.org/duplexer2/-/duplexer2-0.1.4.tgz -> mc-72876ea7223a3a44.tgz
 	https://registry.npmjs.org/duplexer3/-/duplexer3-0.1.4.tgz -> mc-e16a46d7c4055726.tgz
 	https://registry.npmjs.org/eastasianwidth/-/eastasianwidth-0.2.0.tgz -> mc-5eb2402900462d0a.tgz
@@ -1462,10 +1422,10 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/electron-osx-sign/-/electron-osx-sign-0.5.0.tgz -> mc-84b3cd7ea8917aac.tgz
 	https://registry.npmjs.org/electron-packager-plugin-non-proprietary-codecs-ffmpeg/-/electron-packager-plugin-non-proprietary-codecs-ffmpeg-1.0.2.tgz -> mc-b0028680e871cf84.tgz
 	https://registry.npmjs.org/electron-packager/-/electron-packager-15.5.1.tgz -> mc-81f141482ef5bb3f.tgz
-	https://registry.npmjs.org/electron-to-chromium/-/electron-to-chromium-1.5.463.tgz -> mc-715e9084a07cb8e9.tgz
+	https://registry.npmjs.org/electron-to-chromium/-/electron-to-chromium-1.5.486.tgz -> mc-dabbda4f0d5535f0.tgz
 	https://registry.npmjs.org/electron-window/-/electron-window-0.8.1.tgz -> mc-bf0aa981b701cec2.tgz
 	https://registry.npmjs.org/electron-winstaller/-/electron-winstaller-5.1.0.tgz -> mc-4eb0414311dfef0a.tgz
-	https://registry.npmjs.org/electron/-/electron-45.0.0.tgz -> mc-9a3d1dc73f7f6166.tgz
+	https://registry.npmjs.org/electron/-/electron-45.3.2.tgz -> mc-13d64eed6e43ccbe.tgz
 	https://registry.npmjs.org/elkjs/-/elkjs-0.11.0.tgz -> mc-bd4e9f0908d56043.tgz
 	https://registry.npmjs.org/elliptic/-/elliptic-6.5.5.tgz -> mc-aae4964b781b1e9a.tgz
 	https://registry.npmjs.org/email-validator/-/email-validator-2.0.4.tgz -> mc-eea177cc4d9bb598.tgz
@@ -1477,11 +1437,11 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/encode-utf8/-/encode-utf8-1.0.3.tgz -> mc-830e88267b1ab6e1.tgz
 	https://registry.npmjs.org/encodeurl/-/encodeurl-1.0.2.tgz -> mc-b59e3caf4befffcf.tgz
 	https://registry.npmjs.org/encodeurl/-/encodeurl-2.0.0.tgz -> mc-aa5a341ec288b2b0.tgz
+	https://registry.npmjs.org/encodeurl/-/encodeurl-2.0.1.tgz -> mc-38c8295e4fe2171f.tgz
 	https://registry.npmjs.org/encoding-sniffer/-/encoding-sniffer-0.2.1.tgz -> mc-2ac49c28ecc60ca8.tgz
 	https://registry.npmjs.org/encoding/-/encoding-0.1.13.tgz -> mc-3bf98d5e97ca1409.tgz
 	https://registry.npmjs.org/end-of-stream/-/end-of-stream-1.4.5.tgz -> mc-2c3302b2b8559fed.tgz
-	https://registry.npmjs.org/enhanced-resolve/-/enhanced-resolve-5.17.1.tgz -> mc-76a62a85a5450664.tgz
-	https://registry.npmjs.org/enhanced-resolve/-/enhanced-resolve-5.18.3.tgz -> mc-cbf2433dd13716f8.tgz
+	https://registry.npmjs.org/enhanced-resolve/-/enhanced-resolve-5.26.1.tgz -> mc-fa818a1ea2ae8064.tgz
 	https://registry.npmjs.org/enquirer/-/enquirer-2.3.6.tgz -> mc-4e939ceac1ae1926.tgz
 	https://registry.npmjs.org/ensure-error/-/ensure-error-3.0.1.tgz -> mc-a8cddfb75cb7d206.tgz
 	https://registry.npmjs.org/ent/-/ent-2.2.2.tgz -> mc-c1152c90e2e6cefc.tgz
@@ -1498,12 +1458,14 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/error-ex/-/error-ex-1.3.2.tgz -> mc-936cb6607cd216d5.tgz
 	https://registry.npmjs.org/error-stack-parser/-/error-stack-parser-2.1.4.tgz -> mc-ef9c9847dbfdbf7d.tgz
 	https://registry.npmjs.org/es-abstract/-/es-abstract-1.23.9.tgz -> mc-d0c012f6c517899d.tgz
+	https://registry.npmjs.org/es-abstract/-/es-abstract-1.24.2.tgz -> mc-3d4e31d18adb1ef2.tgz
 	https://registry.npmjs.org/es-define-property/-/es-define-property-1.0.1.tgz -> mc-0d628a1c7bfcf326.tgz
 	https://registry.npmjs.org/es-errors/-/es-errors-1.3.0.tgz -> mc-bf0bdfb9bb777e9b.tgz
 	https://registry.npmjs.org/es-get-iterator/-/es-get-iterator-1.1.3.tgz -> mc-1f28f85ebb294b3f.tgz
 	https://registry.npmjs.org/es-iterator-helpers/-/es-iterator-helpers-1.2.1.tgz -> mc-6d1e5199194b98ec.tgz
-	https://registry.npmjs.org/es-module-lexer/-/es-module-lexer-1.2.1.tgz -> mc-9b347d39a8e84625.tgz
+	https://registry.npmjs.org/es-module-lexer/-/es-module-lexer-2.3.2.tgz -> mc-ce002376835eab9b.tgz
 	https://registry.npmjs.org/es-object-atoms/-/es-object-atoms-1.1.1.tgz -> mc-16f7c39aa92b87e2.tgz
+	https://registry.npmjs.org/es-object-atoms/-/es-object-atoms-1.1.2.tgz -> mc-9fad61a330853c71.tgz
 	https://registry.npmjs.org/es-set-tostringtag/-/es-set-tostringtag-2.1.0.tgz -> mc-51838b8c6bffeaa8.tgz
 	https://registry.npmjs.org/es-shim-unscopables/-/es-shim-unscopables-1.1.0.tgz -> mc-ca2da7001b137e4a.tgz
 	https://registry.npmjs.org/es-to-primitive/-/es-to-primitive-1.3.0.tgz -> mc-63a368144eb9d708.tgz
@@ -1521,10 +1483,14 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/escape-html/-/escape-html-1.0.3.tgz -> mc-eef0893c60643e52.tgz
 	https://registry.npmjs.org/escape-string-regexp/-/escape-string-regexp-1.0.5.tgz -> mc-93c437d744350d95.tgz
 	https://registry.npmjs.org/escape-string-regexp/-/escape-string-regexp-4.0.0.tgz -> mc-e2f5d2ef8e769aef.tgz
+	https://registry.npmjs.org/escape-string-regexp/-/escape-string-regexp-5.0.0.tgz -> mc-70dfd0e928a7f0e6.tgz
 	https://registry.npmjs.org/escodegen/-/escodegen-2.1.0.tgz -> mc-d6178205e0658a27.tgz
 	https://registry.npmjs.org/eslint-config-prettier/-/eslint-config-prettier-8.10.0.tgz -> mc-ac8c481752ce2d71.tgz
+	https://registry.npmjs.org/eslint-import-resolver-node/-/eslint-import-resolver-node-0.3.10.tgz -> mc-cf1e0f6e2e1087aa.tgz
+	https://registry.npmjs.org/eslint-module-utils/-/eslint-module-utils-2.14.0.tgz -> mc-dfb1cb25e5cd4d90.tgz
 	https://registry.npmjs.org/eslint-plugin-chai-friendly/-/eslint-plugin-chai-friendly-1.2.1.tgz -> mc-b573169efe33bae6.tgz
 	https://registry.npmjs.org/eslint-plugin-filename-rules/-/eslint-plugin-filename-rules-1.3.1.tgz -> mc-7771fb8d8527538a.tgz
+	https://registry.npmjs.org/eslint-plugin-import/-/eslint-plugin-import-2.32.0.tgz -> mc-af86b1a67f2c02e7.tgz
 	https://registry.npmjs.org/eslint-plugin-jsx-a11y/-/eslint-plugin-jsx-a11y-6.10.2.tgz -> mc-ef82bfcd2acd5749.tgz
 	https://registry.npmjs.org/eslint-plugin-mocha/-/eslint-plugin-mocha-8.2.0.tgz -> mc-f01df627eb57345c.tgz
 	https://registry.npmjs.org/eslint-plugin-mocha/-/eslint-plugin-mocha-9.0.0.tgz -> mc-1f81a4fd84914e26.tgz
@@ -1544,6 +1510,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/espree/-/espree-9.6.1.tgz -> mc-00ba80b2c489b415.tgz
 	https://registry.npmjs.org/esprima/-/esprima-4.0.1.tgz -> mc-e48cbcf24d50c7f8.tgz
 	https://registry.npmjs.org/esquery/-/esquery-1.6.0.tgz -> mc-1b53db8ed1b94f74.tgz
+	https://registry.npmjs.org/esquery/-/esquery-1.7.0.tgz -> mc-557b29302b489837.tgz
 	https://registry.npmjs.org/esrecurse/-/esrecurse-4.3.0.tgz -> mc-885b72dfbc9ddc90.tgz
 	https://registry.npmjs.org/estraverse/-/estraverse-4.3.0.tgz -> mc-6365fe93acb01ad8.tgz
 	https://registry.npmjs.org/estraverse/-/estraverse-5.2.0.tgz -> mc-085ff293b73af926.tgz
@@ -1567,9 +1534,10 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/expand-template/-/expand-template-2.0.3.tgz -> mc-968d191dab680857.tgz
 	https://registry.npmjs.org/expand-tilde/-/expand-tilde-2.0.2.tgz -> mc-69a3f03236bef234.tgz
 	https://registry.npmjs.org/exponential-backoff/-/exponential-backoff-3.1.1.tgz -> mc-f349da2d2e7d1e40.tgz
-	https://registry.npmjs.org/express-rate-limit/-/express-rate-limit-8.2.1.tgz -> mc-b747425b5cf06bd5.tgz
+	https://registry.npmjs.org/express-rate-limit/-/express-rate-limit-8.7.3.tgz -> mc-c47a89fbd0c032a9.tgz
 	https://registry.npmjs.org/express/-/express-4.22.1.tgz -> mc-8484094d94612d10.tgz
 	https://registry.npmjs.org/express/-/express-5.2.1.tgz -> mc-837b58c128607c67.tgz
+	https://registry.npmjs.org/express/-/express-5.3.0.tgz -> mc-75723131ddfc2ee7.tgz
 	https://registry.npmjs.org/ext-list/-/ext-list-2.2.2.tgz -> mc-e986abe022a58c4b.tgz
 	https://registry.npmjs.org/ext-name/-/ext-name-5.0.0.tgz -> mc-1967e235a301b12c.tgz
 	https://registry.npmjs.org/ext/-/ext-1.4.0.tgz -> mc-772361f713b9ac02.tgz
@@ -1583,12 +1551,9 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/fast-json-stable-stringify/-/fast-json-stable-stringify-2.1.0.tgz -> mc-a4fb0aea126214d3.tgz
 	https://registry.npmjs.org/fast-levenshtein/-/fast-levenshtein-2.0.6.tgz -> mc-53ee7a8a0dfa7afd.tgz
 	https://registry.npmjs.org/fast-memoize/-/fast-memoize-2.5.2.tgz -> mc-d84e028d168969db.tgz
-	https://registry.npmjs.org/fast-string-truncated-width/-/fast-string-truncated-width-3.0.3.tgz -> mc-59d77e7ff035be0a.tgz
-	https://registry.npmjs.org/fast-string-width/-/fast-string-width-3.0.2.tgz -> mc-3b2522ba838f5375.tgz
 	https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.8.tgz -> mc-f11c267d9b16accd.tgz
-	https://registry.npmjs.org/fast-wrap-ansi/-/fast-wrap-ansi-0.2.0.tgz -> mc-4a6e372cfc07178b.tgz
-	https://registry.npmjs.org/fast-xml-builder/-/fast-xml-builder-1.1.4.tgz -> mc-07efe24a98eebef5.tgz
-	https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.5.8.tgz -> mc-984017f5b9f89798.tgz
+	https://registry.npmjs.org/fast-xml-builder/-/fast-xml-builder-1.3.2.tgz -> mc-b01ccebce3131c8a.tgz
+	https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.12.1.tgz -> mc-27a706de4a644f32.tgz
 	https://registry.npmjs.org/fastest-levenshtein/-/fastest-levenshtein-1.0.12.tgz -> mc-8c1ce5b0ccf25c58.tgz
 	https://registry.npmjs.org/fastq/-/fastq-1.11.0.tgz -> mc-e9964d737873981d.tgz
 	https://registry.npmjs.org/faye-websocket/-/faye-websocket-0.11.4.tgz -> mc-ff0af379889ece81.tgz
@@ -1600,6 +1565,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/figures/-/figures-3.2.0.tgz -> mc-a33a489f14bbf683.tgz
 	https://registry.npmjs.org/file-entry-cache/-/file-entry-cache-6.0.1.tgz -> mc-d0ea62c1834694f8.tgz
 	https://registry.npmjs.org/file-type/-/file-type-11.1.0.tgz -> mc-f5fced458d4659eb.tgz
+	https://registry.npmjs.org/file-type/-/file-type-21.3.4.tgz -> mc-059bd0304926ed50.tgz
 	https://registry.npmjs.org/file-type/-/file-type-3.9.0.tgz -> mc-20a021faf14ea5d5.tgz
 	https://registry.npmjs.org/file-type/-/file-type-4.4.0.tgz -> mc-0d98e18fe14aef73.tgz
 	https://registry.npmjs.org/file-type/-/file-type-5.2.0.tgz -> mc-c26fc16086a4a84a.tgz
@@ -1612,7 +1578,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/finalhandler/-/finalhandler-1.3.2.tgz -> mc-8d0ad078b40ff38d.tgz
 	https://registry.npmjs.org/finalhandler/-/finalhandler-2.1.1.tgz -> mc-58887308ca8ccec8.tgz
 	https://registry.npmjs.org/find-cache-dir/-/find-cache-dir-3.3.1.tgz -> mc-73a67c1bc6ed1f0e.tgz
-	https://registry.npmjs.org/find-cache-dir/-/find-cache-dir-3.3.2.tgz -> mc-7f3ed6f1328ec204.tgz
 	https://registry.npmjs.org/find-root/-/find-root-0.1.2.tgz -> mc-8028453eae26da96.tgz
 	https://registry.npmjs.org/find-root/-/find-root-1.1.0.tgz -> mc-0dbba872a2caf144.tgz
 	https://registry.npmjs.org/find-up/-/find-up-1.1.2.tgz -> mc-4b934211886da94d.tgz
@@ -1698,6 +1663,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/get-stream/-/get-stream-5.2.0.tgz -> mc-4534b67d562912e1.tgz
 	https://registry.npmjs.org/get-stream/-/get-stream-6.0.0.tgz -> mc-440dfbae9c240800.tgz
 	https://registry.npmjs.org/get-stream/-/get-stream-6.0.1.tgz -> mc-eaee58dba7372932.tgz
+	https://registry.npmjs.org/get-stream/-/get-stream-9.0.1.tgz -> mc-a5c3604fb58c086e.tgz
 	https://registry.npmjs.org/get-symbol-description/-/get-symbol-description-1.1.0.tgz -> mc-2a4fb3ace2642cfe.tgz
 	https://registry.npmjs.org/get-uri/-/get-uri-6.0.3.tgz -> mc-ac27a91fbb9cfa25.tgz
 	https://registry.npmjs.org/getos/-/getos-3.2.1.tgz -> mc-32260bdfd8e2f1fc.tgz
@@ -1712,14 +1678,14 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/github-from-package/-/github-from-package-0.0.0.tgz -> mc-e07d888b7becbf5e.tgz
 	https://registry.npmjs.org/glob-parent/-/glob-parent-5.1.2.tgz -> mc-0cbcfd98fa641bfe.tgz
 	https://registry.npmjs.org/glob-parent/-/glob-parent-6.0.2.tgz -> mc-4045ccd200bba9a7.tgz
-	https://registry.npmjs.org/glob-to-regexp/-/glob-to-regexp-0.4.1.tgz -> mc-211499fca8fa38fe.tgz
 	https://registry.npmjs.org/glob/-/glob-10.2.6.tgz -> mc-7f0896d506b90213.tgz
 	https://registry.npmjs.org/glob/-/glob-10.3.3.tgz -> mc-ba993bf7bc5fc1f4.tgz
 	https://registry.npmjs.org/glob/-/glob-10.4.5.tgz -> mc-0cc3cd0d0bd17cb0.tgz
 	https://registry.npmjs.org/glob/-/glob-10.5.0.tgz -> mc-d7c7c2c4bf12cdfa.tgz
 	https://registry.npmjs.org/glob/-/glob-11.1.0.tgz -> mc-a1d259e5ab5815af.tgz
-	https://registry.npmjs.org/glob/-/glob-13.0.5.tgz -> mc-b84f7582bca2362a.tgz
 	https://registry.npmjs.org/glob/-/glob-13.0.6.tgz -> mc-c5e28cd4cf2e3408.tgz
+	https://registry.npmjs.org/glob/-/glob-13.0.7.tgz -> mc-e128dfb0393b6c59.tgz
+	https://registry.npmjs.org/glob/-/glob-14.0.4.tgz -> mc-d206ae501c7d9584.tgz
 	https://registry.npmjs.org/glob/-/glob-3.2.11.tgz -> mc-07186bc0c74473b0.tgz
 	https://registry.npmjs.org/glob/-/glob-7.2.0.tgz -> mc-6a45fd82904a42e1.tgz
 	https://registry.npmjs.org/glob/-/glob-7.2.3.tgz -> mc-6b437420e82a9a57.tgz
@@ -1745,7 +1711,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/graceful-readlink/-/graceful-readlink-1.0.1.tgz -> mc-836a79c266b31dc1.tgz
 	https://registry.npmjs.org/grapheme-splitter/-/grapheme-splitter-1.0.4.tgz -> mc-e3093628a0525b03.tgz
 	https://registry.npmjs.org/graphemer/-/graphemer-1.4.0.tgz -> mc-26637abc08398879.tgz
-	https://registry.npmjs.org/gzip-size/-/gzip-size-6.0.0.tgz -> mc-aa306df69d1e6f00.tgz
 	https://registry.npmjs.org/handle-thing/-/handle-thing-2.0.1.tgz -> mc-9ee7c8fff2fe0810.tgz
 	https://registry.npmjs.org/handlebars/-/handlebars-4.7.9.tgz -> mc-fe5e4ee3ef4751cc.tgz
 	https://registry.npmjs.org/har-schema/-/har-schema-2.0.0.tgz -> mc-8dd92f0774c08fcd.tgz
@@ -1776,7 +1741,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/hast/-/hast-0.0.2.tgz -> mc-07f9c2687312b01b.tgz
 	https://registry.npmjs.org/hastscript/-/hastscript-7.2.0.tgz -> mc-9029d95cb4bd3c45.tgz
 	https://registry.npmjs.org/he/-/he-1.2.0.tgz -> mc-e4f4aac879af7fb6.tgz
-	https://registry.npmjs.org/heap-js/-/heap-js-2.3.0.tgz -> mc-f62f018bba73bf4c.tgz
+	https://registry.npmjs.org/heap-js/-/heap-js-2.7.1.tgz -> mc-f36a45f702e3a7fb.tgz
 	https://registry.npmjs.org/heap/-/heap-0.2.7.tgz -> mc-312904dbca04ff55.tgz
 	https://registry.npmjs.org/hermes-estree/-/hermes-estree-0.25.1.tgz -> mc-e8b1c750cb5a5480.tgz
 	https://registry.npmjs.org/hermes-parser/-/hermes-parser-0.25.1.tgz -> mc-6427b469e012969e.tgz
@@ -1786,19 +1751,19 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/hmac-drbg/-/hmac-drbg-1.0.1.tgz -> mc-a38bc472966b8adb.tgz
 	https://registry.npmjs.org/hoist-non-react-statics/-/hoist-non-react-statics-3.3.2.tgz -> mc-16012312b5567970.tgz
 	https://registry.npmjs.org/homedir-polyfill/-/homedir-polyfill-1.0.3.tgz -> mc-021ff9e5ef05e323.tgz
-	https://registry.npmjs.org/hono/-/hono-4.13.13.tgz -> mc-91f98d90371d703f.tgz
+	https://registry.npmjs.org/hono/-/hono-4.13.16.tgz -> mc-e646950f653a0e34.tgz
 	https://registry.npmjs.org/hosted-git-info/-/hosted-git-info-2.8.9.tgz -> mc-b4ef699c1649cd50.tgz
 	https://registry.npmjs.org/hosted-git-info/-/hosted-git-info-4.0.2.tgz -> mc-d1658cb45878aba9.tgz
 	https://registry.npmjs.org/hosted-git-info/-/hosted-git-info-4.1.0.tgz -> mc-dcf3d5d9bbd90a0d.tgz
 	https://registry.npmjs.org/hosted-git-info/-/hosted-git-info-6.1.1.tgz -> mc-f36ad088f8283282.tgz
 	https://registry.npmjs.org/hosted-git-info/-/hosted-git-info-8.1.0.tgz -> mc-9efaadab41f9684d.tgz
-	https://registry.npmjs.org/hosted-git-info/-/hosted-git-info-9.0.2.tgz -> mc-f8693be4bc230d3e.tgz
 	https://registry.npmjs.org/hosted-git-info/-/hosted-git-info-9.0.3.tgz -> mc-e11b075679d6ab7c.tgz
 	https://registry.npmjs.org/hostile/-/hostile-1.3.3.tgz -> mc-7aff689c265f0682.tgz
 	https://registry.npmjs.org/hpack.js/-/hpack.js-2.1.6.tgz -> mc-621e32b78fd710f2.tgz
 	https://registry.npmjs.org/html-encoding-sniffer/-/html-encoding-sniffer-4.0.0.tgz -> mc-819d870d351b6c2a.tgz
 	https://registry.npmjs.org/html-entities/-/html-entities-2.5.2.tgz -> mc-2f2a6bc108255306.tgz
 	https://registry.npmjs.org/html-escaper/-/html-escaper-2.0.2.tgz -> mc-6d985ecd5b48c6e2.tgz
+	https://registry.npmjs.org/html-escaper/-/html-escaper-3.0.3.tgz -> mc-5bf3ec7e172ce6bc.tgz
 	https://registry.npmjs.org/html-minifier-terser/-/html-minifier-terser-6.1.0.tgz -> mc-6fa18efe525654f2.tgz
 	https://registry.npmjs.org/html-to-image/-/html-to-image-1.11.11.tgz -> mc-36cff5eb61c8a887.tgz
 	https://registry.npmjs.org/html-tokenize/-/html-tokenize-2.0.1.tgz -> mc-f96090b3eb48d6e1.tgz
@@ -1830,7 +1795,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.6.3.tgz -> mc-6c0b54dd53b65a34.tgz
 	https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.2.tgz -> mc-e94aefd6bb45c241.tgz
 	https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.3.tgz -> mc-f24cb3a2bee3b223.tgz
-	https://registry.npmjs.org/icss-utils/-/icss-utils-4.1.1.tgz -> mc-159e1c06201e4b1f.tgz
+	https://registry.npmjs.org/icss-utils/-/icss-utils-5.1.0.tgz -> mc-af83d9d59ef58748.tgz
 	https://registry.npmjs.org/idb-keyval/-/idb-keyval-6.2.2.tgz -> mc-889a395bf8b22909.tgz
 	https://registry.npmjs.org/identity-obj-proxy/-/identity-obj-proxy-3.0.0.tgz -> mc-9eda931d1a760bf7.tgz
 	https://registry.npmjs.org/ieee754/-/ieee754-1.2.1.tgz -> mc-f9acca71ba276b5d.tgz
@@ -1862,13 +1827,13 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/init-package-json/-/init-package-json-8.2.2.tgz -> mc-929cc931fbbea9f4.tgz
 	https://registry.npmjs.org/inline-style-parser/-/inline-style-parser-0.1.1.tgz -> mc-b0d947c05c3b8b8f.tgz
 	https://registry.npmjs.org/inquirer/-/inquirer-12.9.6.tgz -> mc-a4710909c2b9ae78.tgz
+	https://registry.npmjs.org/inspect-with-kind/-/inspect-with-kind-1.0.5.tgz -> mc-86a4bcb2b4144a16.tgz
 	https://registry.npmjs.org/install/-/install-0.13.0.tgz -> mc-3a29d816583812f9.tgz
 	https://registry.npmjs.org/internal-slot/-/internal-slot-1.1.0.tgz -> mc-3f28b0af10c25d54.tgz
 	https://registry.npmjs.org/interpret/-/interpret-3.1.1.tgz -> mc-9ba7856b8515fcf4.tgz
 	https://registry.npmjs.org/interruptor/-/interruptor-2.0.1.tgz -> mc-1e0b58527a51910e.tgz
 	https://registry.npmjs.org/into-stream/-/into-stream-3.1.0.tgz -> mc-6ac5ac3518877399.tgz
 	https://registry.npmjs.org/invert-kv/-/invert-kv-1.0.0.tgz -> mc-68093d0f7c27007c.tgz
-	https://registry.npmjs.org/ip-address/-/ip-address-10.0.1.tgz -> mc-1149dc47bd70a0e1.tgz
 	https://registry.npmjs.org/ip-address/-/ip-address-10.5.0.tgz -> mc-d7d0e4603168b4db.tgz
 	https://registry.npmjs.org/ip-regex/-/ip-regex-5.0.0.tgz -> mc-5200d58f5852ad5c.tgz
 	https://registry.npmjs.org/ipaddr.js/-/ipaddr.js-1.9.1.tgz -> mc-808e22b14477f922.tgz
@@ -1900,6 +1865,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/is-function/-/is-function-1.0.2.tgz -> mc-fdf11a95402c5494.tgz
 	https://registry.npmjs.org/is-generator-function/-/is-generator-function-1.0.10.tgz -> mc-985b02a61b2c8b6b.tgz
 	https://registry.npmjs.org/is-glob/-/is-glob-4.0.3.tgz -> mc-20086cdd9509b3b0.tgz
+	https://registry.npmjs.org/is-in-ssh/-/is-in-ssh-1.0.0.tgz -> mc-346dc7f8d704ceec.tgz
 	https://registry.npmjs.org/is-inside-container/-/is-inside-container-1.0.0.tgz -> mc-7a9637cf0e644898.tgz
 	https://registry.npmjs.org/is-interactive/-/is-interactive-1.0.0.tgz -> mc-c0e09871e5a8663b.tgz
 	https://registry.npmjs.org/is-ip/-/is-ip-5.0.1.tgz -> mc-0ed557b95947caf6.tgz
@@ -1908,6 +1874,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/is-my-ip-valid/-/is-my-ip-valid-1.0.0.tgz -> mc-db0adbf271aaaceb.tgz
 	https://registry.npmjs.org/is-my-json-valid/-/is-my-json-valid-2.20.5.tgz -> mc-f78627498d05df11.tgz
 	https://registry.npmjs.org/is-natural-number/-/is-natural-number-4.0.1.tgz -> mc-c2c01c5000b4f3d6.tgz
+	https://registry.npmjs.org/is-negative-zero/-/is-negative-zero-2.0.3.tgz -> mc-323b50ee9f8469b4.tgz
 	https://registry.npmjs.org/is-number-object/-/is-number-object-1.1.1.tgz -> mc-3d2da65d451edb40.tgz
 	https://registry.npmjs.org/is-number/-/is-number-7.0.0.tgz -> mc-cc0d58ecfce55b06.tgz
 	https://registry.npmjs.org/is-obj/-/is-obj-2.0.0.tgz -> mc-e64581441de224e5.tgz
@@ -1935,12 +1902,14 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/is-stream/-/is-stream-1.1.0.tgz -> mc-3e40cd2eff4ffd2d.tgz
 	https://registry.npmjs.org/is-stream/-/is-stream-2.0.0.tgz -> mc-bd846ebe73246e17.tgz
 	https://registry.npmjs.org/is-stream/-/is-stream-2.0.1.tgz -> mc-1e0e8933697c4584.tgz
+	https://registry.npmjs.org/is-stream/-/is-stream-4.0.1.tgz -> mc-e263deb0478dcaf9.tgz
 	https://registry.npmjs.org/is-string/-/is-string-1.1.1.tgz -> mc-bf9cd39664db72ab.tgz
 	https://registry.npmjs.org/is-symbol/-/is-symbol-1.1.1.tgz -> mc-d6ed705e51bb874c.tgz
 	https://registry.npmjs.org/is-text-path/-/is-text-path-1.0.1.tgz -> mc-f3467e6d7d1f57b9.tgz
 	https://registry.npmjs.org/is-typed-array/-/is-typed-array-1.1.15.tgz -> mc-0943dd15c789917b.tgz
 	https://registry.npmjs.org/is-typedarray/-/is-typedarray-1.0.0.tgz -> mc-d9c53a1ccdf2bec8.tgz
 	https://registry.npmjs.org/is-unicode-supported/-/is-unicode-supported-0.1.0.tgz -> mc-a34f302a505de8f4.tgz
+	https://registry.npmjs.org/is-unsafe/-/is-unsafe-2.0.3.tgz -> mc-0f53c9a3756b88c7.tgz
 	https://registry.npmjs.org/is-url/-/is-url-1.2.4.tgz -> mc-bb7e3a26090fb64e.tgz
 	https://registry.npmjs.org/is-utf8/-/is-utf8-0.2.1.tgz -> mc-72c461e83775aeb6.tgz
 	https://registry.npmjs.org/is-valid-identifier/-/is-valid-identifier-2.0.2.tgz -> mc-7ca9264c1fea543e.tgz
@@ -1950,7 +1919,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/is-what/-/is-what-3.14.1.tgz -> mc-8fe2c057d952d55e.tgz
 	https://registry.npmjs.org/is-windows/-/is-windows-1.0.2.tgz -> mc-b3d7bfbad63ace7a.tgz
 	https://registry.npmjs.org/is-wsl/-/is-wsl-2.2.0.tgz -> mc-f23eb533e8b8e80a.tgz
-	https://registry.npmjs.org/is-wsl/-/is-wsl-3.1.0.tgz -> mc-d2a11398d5b16007.tgz
+	https://registry.npmjs.org/is-wsl/-/is-wsl-3.1.1.tgz -> mc-b3f0af571794eb13.tgz
 	https://registry.npmjs.org/isarray/-/isarray-0.0.1.tgz -> mc-6e79d4f4132e0e77.tgz
 	https://registry.npmjs.org/isarray/-/isarray-1.0.0.tgz -> mc-1929750b36a52ace.tgz
 	https://registry.npmjs.org/isarray/-/isarray-2.0.5.tgz -> mc-dc3c987d484e7276.tgz
@@ -2012,6 +1981,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/json-stable-stringify-without-jsonify/-/json-stable-stringify-without-jsonify-1.0.1.tgz -> mc-2097545824284386.tgz
 	https://registry.npmjs.org/json-stringify-nice/-/json-stringify-nice-1.1.4.tgz -> mc-28b41b6d08dfb981.tgz
 	https://registry.npmjs.org/json-stringify-safe/-/json-stringify-safe-5.0.1.tgz -> mc-e2b8aff72cbae3ee.tgz
+	https://registry.npmjs.org/json5/-/json5-1.0.2.tgz -> mc-cd9b6296b24f296b.tgz
 	https://registry.npmjs.org/json5/-/json5-2.2.3.tgz -> mc-ec4de4b41ad2a8c7.tgz
 	https://registry.npmjs.org/jsonc-parser/-/jsonc-parser-3.2.0.tgz -> mc-5c80e7ade2a8aa4c.tgz
 	https://registry.npmjs.org/jsonc-parser/-/jsonc-parser-3.3.1.tgz -> mc-ce771f68e8ba27c0.tgz
@@ -2027,8 +1997,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/just-diff-apply/-/just-diff-apply-5.5.0.tgz -> mc-8bda34a4a5fc9ad7.tgz
 	https://registry.npmjs.org/just-diff/-/just-diff-5.2.0.tgz -> mc-30325ec38e50f0b6.tgz
 	https://registry.npmjs.org/just-diff/-/just-diff-6.0.2.tgz -> mc-9b5065fea87ec69d.tgz
-	https://registry.npmjs.org/just-extend/-/just-extend-4.2.1.tgz -> mc-5ef1f9492f7feaa2.tgz
-	https://registry.npmjs.org/just-extend/-/just-extend-6.2.0.tgz -> mc-70b6d927c9ed9b6a.tgz
 	https://registry.npmjs.org/kerberos/-/kerberos-7.0.0.tgz -> mc-57a2db71ff2cc4c8.tgz
 	https://registry.npmjs.org/key-tree-store/-/key-tree-store-1.3.0.tgz -> mc-a3de8161182c3e71.tgz
 	https://registry.npmjs.org/keyv/-/keyv-3.0.0.tgz -> mc-a98f2dc857db43c4.tgz
@@ -2038,7 +2006,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/klaw/-/klaw-3.0.0.tgz -> mc-006db5e927b6fa80.tgz
 	https://registry.npmjs.org/kleur/-/kleur-3.0.3.tgz -> mc-3778be3e12de3b1f.tgz
 	https://registry.npmjs.org/kleur/-/kleur-4.1.5.tgz -> mc-388ffff1c363fda4.tgz
-	https://registry.npmjs.org/klona/-/klona-2.0.5.tgz -> mc-fc9c380dbeb87a92.tgz
 	https://registry.npmjs.org/language-subtag-registry/-/language-subtag-registry-0.3.21.tgz -> mc-1b0b04cfb09c976f.tgz
 	https://registry.npmjs.org/language-tags/-/language-tags-1.0.9.tgz -> mc-5fdc816ec8a4fe02.tgz
 	https://registry.npmjs.org/launch-editor/-/launch-editor-2.6.0.tgz -> mc-7e43b3ce4d901b74.tgz
@@ -2049,7 +2016,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/leaflet-draw/-/leaflet-draw-1.0.4.tgz -> mc-7089507e03e1a971.tgz
 	https://registry.npmjs.org/leaflet/-/leaflet-1.5.1.tgz -> mc-8c9c17c20d180e83.tgz
 	https://registry.npmjs.org/lerna/-/lerna-9.0.7.tgz -> mc-43dd66dee7c98793.tgz
-	https://registry.npmjs.org/less-loader/-/less-loader-10.0.1.tgz -> mc-7f75e1838ab72b97.tgz
+	https://registry.npmjs.org/less-loader/-/less-loader-13.1.0.tgz -> mc-1029b031fe1af3d9.tgz
 	https://registry.npmjs.org/less/-/less-3.13.1.tgz -> mc-592a5ee8d9d1b634.tgz
 	https://registry.npmjs.org/levn/-/levn-0.4.1.tgz -> mc-b4bc87e85e309130.tgz
 	https://registry.npmjs.org/libnpmaccess/-/libnpmaccess-10.0.3.tgz -> mc-d8f3065e8ad9b86b.tgz
@@ -2062,7 +2029,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/load-json-file/-/load-json-file-2.0.0.tgz -> mc-e24a3c8e27783978.tgz
 	https://registry.npmjs.org/load-json-file/-/load-json-file-4.0.0.tgz -> mc-e926f9f530b37f49.tgz
 	https://registry.npmjs.org/load-json-file/-/load-json-file-6.2.0.tgz -> mc-73ac7e12aaac0432.tgz
-	https://registry.npmjs.org/loader-runner/-/loader-runner-4.3.0.tgz -> mc-b6badafa2dfe60d2.tgz
 	https://registry.npmjs.org/loader-utils/-/loader-utils-2.0.4.tgz -> mc-5ce55dc6f3dcdce7.tgz
 	https://registry.npmjs.org/locate-app/-/locate-app-2.5.0.tgz -> mc-7b182bef724c9af1.tgz
 	https://registry.npmjs.org/locate-path/-/locate-path-2.0.0.tgz -> mc-998c11a1c84a4aa9.tgz
@@ -2094,7 +2060,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/log-symbols/-/log-symbols-4.1.0.tgz -> mc-aa4d3474e7d623ed.tgz
 	https://registry.npmjs.org/loglevel-plugin-prefix/-/loglevel-plugin-prefix-0.8.4.tgz -> mc-a1dfb6239bdbeecc.tgz
 	https://registry.npmjs.org/loglevel/-/loglevel-1.9.2.tgz -> mc-0419af79c3e21907.tgz
-	https://registry.npmjs.org/lolex/-/lolex-5.1.2.tgz -> mc-9c29e88dbd4498a5.tgz
 	https://registry.npmjs.org/loose-envify/-/loose-envify-1.4.0.tgz -> mc-1ba9524360655f44.tgz
 	https://registry.npmjs.org/lottie-web/-/lottie-web-5.13.0.tgz -> mc-6b159c66873234b1.tgz
 	https://registry.npmjs.org/loupe/-/loupe-2.3.4.tgz -> mc-7da8320d4c181158.tgz
@@ -2104,7 +2069,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/lowercase-keys/-/lowercase-keys-1.0.1.tgz -> mc-c598050d4ab62dd4.tgz
 	https://registry.npmjs.org/lowercase-keys/-/lowercase-keys-2.0.0.tgz -> mc-ca3aaae54b7d8fbd.tgz
 	https://registry.npmjs.org/lru-cache/-/lru-cache-10.4.3.tgz -> mc-07e5b35bf33e981c.tgz
-	https://registry.npmjs.org/lru-cache/-/lru-cache-11.2.6.tgz -> mc-9e397f837271a59d.tgz
 	https://registry.npmjs.org/lru-cache/-/lru-cache-11.3.5.tgz -> mc-8773e1074e9b47a0.tgz
 	https://registry.npmjs.org/lru-cache/-/lru-cache-11.5.3.tgz -> mc-9295bfa8c240991e.tgz
 	https://registry.npmjs.org/lru-cache/-/lru-cache-2.7.3.tgz -> mc-d55c24654742cf5b.tgz
@@ -2116,7 +2080,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/lru-queue/-/lru-queue-0.1.0.tgz -> mc-1ebbf3dbb609f981.tgz
 	https://registry.npmjs.org/lz-string/-/lz-string-1.5.0.tgz -> mc-e5c3e0ea92c6d94d.tgz
 	https://registry.npmjs.org/macos-alias/-/macos-alias-0.2.12.tgz -> mc-f6694d00136ec704.tgz
-	https://registry.npmjs.org/macos-export-certificate-and-key/-/macos-export-certificate-and-key-2.0.1.tgz -> mc-60a47b0fd0b89a77.tgz
 	https://registry.npmjs.org/magic-string/-/magic-string-0.30.11.tgz -> mc-5db8c30e070e7ea0.tgz
 	https://registry.npmjs.org/make-dir/-/make-dir-1.3.0.tgz -> mc-0224bc0f97f1fa25.tgz
 	https://registry.npmjs.org/make-dir/-/make-dir-2.1.0.tgz -> mc-3987b2a45d2612a5.tgz
@@ -2125,7 +2088,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/make-fetch-happen/-/make-fetch-happen-10.2.1.tgz -> mc-f7970dd16c9cfdb0.tgz
 	https://registry.npmjs.org/make-fetch-happen/-/make-fetch-happen-11.1.1.tgz -> mc-5c18f5e0d25b37fd.tgz
 	https://registry.npmjs.org/make-fetch-happen/-/make-fetch-happen-15.0.2.tgz -> mc-2232a3211252cca0.tgz
-	https://registry.npmjs.org/make-fetch-happen/-/make-fetch-happen-15.0.3.tgz -> mc-739f8d3084e94468.tgz
 	https://registry.npmjs.org/make-fetch-happen/-/make-fetch-happen-15.0.5.tgz -> mc-f286a96746f32a29.tgz
 	https://registry.npmjs.org/make-fetch-happen/-/make-fetch-happen-15.0.6.tgz -> mc-7df594b2e0c019a0.tgz
 	https://registry.npmjs.org/make-fetch-happen/-/make-fetch-happen-9.0.3.tgz -> mc-bb87162e685ae11b.tgz
@@ -2141,6 +2103,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/media-type/-/media-type-0.3.0.tgz -> mc-29ada4e0eb59a3b7.tgz
 	https://registry.npmjs.org/media-typer/-/media-typer-0.3.0.tgz -> mc-76d81bb1d7747fe9.tgz
 	https://registry.npmjs.org/media-typer/-/media-typer-1.1.0.tgz -> mc-7fa7d3c1d61cd129.tgz
+	https://registry.npmjs.org/media-typer/-/media-typer-1.1.1.tgz -> mc-d465bbdc17e6792b.tgz
 	https://registry.npmjs.org/memfs/-/memfs-3.5.3.tgz -> mc-4fd10f859d62fdc3.tgz
 	https://registry.npmjs.org/memoize-one/-/memoize-one-5.2.1.tgz -> mc-617b9d059b4cf8df.tgz
 	https://registry.npmjs.org/memoizee/-/memoizee-0.3.10.tgz -> mc-1d320ae472fb2f66.tgz
@@ -2150,6 +2113,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/merge-descriptors/-/merge-descriptors-1.0.3.tgz -> mc-6a213d3c06956b79.tgz
 	https://registry.npmjs.org/merge-descriptors/-/merge-descriptors-2.0.0.tgz -> mc-2fdc7412d521d0d6.tgz
 	https://registry.npmjs.org/merge-stream/-/merge-stream-2.0.0.tgz -> mc-a0eceb9e610c6cd2.tgz
+	https://registry.npmjs.org/meriyah/-/meriyah-6.1.4.tgz -> mc-20fa6a160d7721a5.tgz
 	https://registry.npmjs.org/methods/-/methods-1.1.2.tgz -> mc-7ebbe72e52cc581a.tgz
 	https://registry.npmjs.org/micromark-core-commonmark/-/micromark-core-commonmark-1.1.0.tgz -> mc-63cd94b0c0372cb9.tgz
 	https://registry.npmjs.org/micromark-factory-destination/-/micromark-factory-destination-1.1.0.tgz -> mc-db8c92c96c20784c.tgz
@@ -2190,28 +2154,29 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/minimalistic-crypto-utils/-/minimalistic-crypto-utils-1.0.1.tgz -> mc-3135b23ec2ff8569.tgz
 	https://registry.npmjs.org/minimatch/-/minimatch-0.3.0.tgz -> mc-e3e4bee027768e7b.tgz
 	https://registry.npmjs.org/minimatch/-/minimatch-10.0.1.tgz -> mc-3bc641ccc132af9a.tgz
-	https://registry.npmjs.org/minimatch/-/minimatch-10.2.1.tgz -> mc-67bb1d5c7a0f51ab.tgz
 	https://registry.npmjs.org/minimatch/-/minimatch-10.2.3.tgz -> mc-9d9e1e23ad133171.tgz
 	https://registry.npmjs.org/minimatch/-/minimatch-10.2.5.tgz -> mc-ea8099b3d071cd57.tgz
 	https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz -> mc-8ecdeb5586e70eaa.tgz
+	https://registry.npmjs.org/minimatch/-/minimatch-11.0.5.tgz -> mc-ea365de67533dbfe.tgz
+	https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz -> mc-57238f97f945efe9.tgz
 	https://registry.npmjs.org/minimatch/-/minimatch-3.0.4.tgz -> mc-cce4b6405c97d9d1.tgz
 	https://registry.npmjs.org/minimatch/-/minimatch-3.1.2.tgz -> mc-463a5a9b6a7dc31d.tgz
 	https://registry.npmjs.org/minimatch/-/minimatch-3.1.4.tgz -> mc-7d1612070dbadbf3.tgz
+	https://registry.npmjs.org/minimatch/-/minimatch-3.1.5.tgz -> mc-3d86972e665a2ed3.tgz
 	https://registry.npmjs.org/minimatch/-/minimatch-5.0.1.tgz -> mc-83ad43662a7d83c3.tgz
 	https://registry.npmjs.org/minimatch/-/minimatch-5.1.6.tgz -> mc-15adda7d10b6483b.tgz
 	https://registry.npmjs.org/minimatch/-/minimatch-7.4.6.tgz -> mc-f75bee15d25ce58c.tgz
 	https://registry.npmjs.org/minimatch/-/minimatch-9.0.3.tgz -> mc-c93ab0d13bf3b665.tgz
 	https://registry.npmjs.org/minimatch/-/minimatch-9.0.5.tgz -> mc-a84f9e61f48bc2d4.tgz
-	https://registry.npmjs.org/minimatch/-/minimatch-9.0.9.tgz -> mc-0e4d04cf560a45a5.tgz
 	https://registry.npmjs.org/minimist-options/-/minimist-options-4.1.0.tgz -> mc-881c8665cdb6dfb0.tgz
 	https://registry.npmjs.org/minimist/-/minimist-1.2.8.tgz -> mc-cc08772184cddef4.tgz
+	https://registry.npmjs.org/minimizer-webpack-plugin/-/minimizer-webpack-plugin-5.14.0.tgz -> mc-5cd4036f4c6974c2.tgz
 	https://registry.npmjs.org/minipass-collect/-/minipass-collect-1.0.2.tgz -> mc-ddaa6506b24fb030.tgz
 	https://registry.npmjs.org/minipass-collect/-/minipass-collect-2.0.1.tgz -> mc-f7eee3f448bc3b95.tgz
 	https://registry.npmjs.org/minipass-fetch/-/minipass-fetch-1.3.3.tgz -> mc-1bf1926336aa24eb.tgz
 	https://registry.npmjs.org/minipass-fetch/-/minipass-fetch-2.1.2.tgz -> mc-a681ddcf1dd28d04.tgz
 	https://registry.npmjs.org/minipass-fetch/-/minipass-fetch-3.0.4.tgz -> mc-b7a4768d457eeea2.tgz
 	https://registry.npmjs.org/minipass-fetch/-/minipass-fetch-4.0.1.tgz -> mc-c997974af8c0907b.tgz
-	https://registry.npmjs.org/minipass-fetch/-/minipass-fetch-5.0.1.tgz -> mc-0489589667e13d37.tgz
 	https://registry.npmjs.org/minipass-fetch/-/minipass-fetch-5.0.2.tgz -> mc-0bbe6715330fbc75.tgz
 	https://registry.npmjs.org/minipass-flush/-/minipass-flush-1.0.5.tgz -> mc-8c0aaa7278a4c9e5.tgz
 	https://registry.npmjs.org/minipass-json-stream/-/minipass-json-stream-1.0.1.tgz -> mc-6cc83b7b0ca7d47b.tgz
@@ -2242,25 +2207,23 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/modern-tar/-/modern-tar-0.7.3.tgz -> mc-c3bd4207dcf7883e.tgz
 	https://registry.npmjs.org/modify-filename/-/modify-filename-1.1.0.tgz -> mc-1d99bc060ff91ecf.tgz
 	https://registry.npmjs.org/modify-values/-/modify-values-1.0.1.tgz -> mc-b56898e8d7a7e5e0.tgz
+	https://registry.npmjs.org/module-details-from-path/-/module-details-from-path-1.0.4.tgz -> mc-55e111a3c359c1fb.tgz
 	https://registry.npmjs.org/moment/-/moment-2.29.4.tgz -> mc-90a0b9873be6491a.tgz
-	https://registry.npmjs.org/mongodb-assistant-eval/-/mongodb-assistant-eval-0.0.8.tgz -> mc-1f671132f7f8b496.tgz
+	https://registry.npmjs.org/mongodb-assistant-eval/-/mongodb-assistant-eval-0.1.1.tgz -> mc-45bf27822bb3051f.tgz
 	https://registry.npmjs.org/mongodb-build-info/-/mongodb-build-info-1.9.12.tgz -> mc-84eea219be9fcee5.tgz
 	https://registry.npmjs.org/mongodb-client-encryption/-/mongodb-client-encryption-7.2.1.tgz -> mc-4df53c7ec3775f95.tgz
 	https://registry.npmjs.org/mongodb-cloud-info/-/mongodb-cloud-info-2.3.22.tgz -> mc-9989baf076e42314.tgz
 	https://registry.npmjs.org/mongodb-connection-string-url/-/mongodb-connection-string-url-2.6.0.tgz -> mc-f48a3de5a46dffcc.tgz
-	https://registry.npmjs.org/mongodb-connection-string-url/-/mongodb-connection-string-url-7.0.1.tgz -> mc-d04c9d2cf8419547.tgz
-	https://registry.npmjs.org/mongodb-connection-string-url/-/mongodb-connection-string-url-7.0.2.tgz -> mc-5859c8bbbb12b57e.tgz
-	https://registry.npmjs.org/mongodb-download-url/-/mongodb-download-url-2.0.2.tgz -> mc-d0456d1bebaed19a.tgz
+	https://registry.npmjs.org/mongodb-connection-string-url/-/mongodb-connection-string-url-7.0.3.tgz -> mc-43c921410a4ed284.tgz
 	https://registry.npmjs.org/mongodb-js-cli/-/mongodb-js-cli-0.0.3.tgz -> mc-15a3bed3d9cabaa3.tgz
-	https://registry.npmjs.org/mongodb-log-writer/-/mongodb-log-writer-2.5.14.tgz -> mc-1f918aee991cc480.tgz
-	https://registry.npmjs.org/mongodb-mcp-server/-/mongodb-mcp-server-1.10.0.tgz -> mc-8db2443b26b4712a.tgz
+	https://registry.npmjs.org/mongodb-log-writer/-/mongodb-log-writer-3.0.6.tgz -> mc-e647a34a9da22c0e.tgz
 	https://registry.npmjs.org/mongodb-ns/-/mongodb-ns-3.2.1.tgz -> mc-48a2c68b5f21cd4a.tgz
 	https://registry.npmjs.org/mongodb-redact/-/mongodb-redact-1.4.6.tgz -> mc-01de63677e4da605.tgz
 	https://registry.npmjs.org/mongodb-schema/-/mongodb-schema-12.7.0.tgz -> mc-b56ca638a8252f86.tgz
 	https://registry.npmjs.org/mongodb/-/mongodb-6.21.0.tgz -> mc-8dbc9aa16c1b2d6b.tgz
 	https://registry.npmjs.org/mongodb/-/mongodb-7.5.0.tgz -> mc-6254fad5a05dac71.tgz
 	https://registry.npmjs.org/mri/-/mri-1.2.0.tgz -> mc-32885ed7d58f1f77.tgz
-	https://registry.npmjs.org/mrmime/-/mrmime-2.0.0.tgz -> mc-677b97a0cfa44532.tgz
+	https://registry.npmjs.org/mrmime/-/mrmime-2.0.1.tgz -> mc-72577a5e40557df7.tgz
 	https://registry.npmjs.org/ms/-/ms-2.0.0.tgz -> mc-f198855d1e25a693.tgz
 	https://registry.npmjs.org/ms/-/ms-2.1.2.tgz -> mc-9146e412a2f4fb1e.tgz
 	https://registry.npmjs.org/ms/-/ms-2.1.3.tgz -> mc-7f1f904879825b70.tgz
@@ -2270,10 +2233,9 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/murmur-32/-/murmur-32-0.2.0.tgz -> mc-e99e69bda19a411c.tgz
 	https://registry.npmjs.org/mustache/-/mustache-4.2.0.tgz -> mc-a8dbf1744fc9bbcd.tgz
 	https://registry.npmjs.org/mute-stream/-/mute-stream-2.0.0.tgz -> mc-6114e7d03116a09b.tgz
-	https://registry.npmjs.org/mute-stream/-/mute-stream-3.0.0.tgz -> mc-38336173d2d9bb69.tgz
 	https://registry.npmjs.org/nan/-/nan-2.24.0.tgz -> mc-ddf9dd7ee9b31d6b.tgz
+	https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz -> mc-35340a18a328e7a2.tgz
 	https://registry.npmjs.org/nanoid/-/nanoid-3.3.3.tgz -> mc-be5579dd9de12227.tgz
-	https://registry.npmjs.org/nanoid/-/nanoid-3.3.7.tgz -> mc-35c07d4e1a4ab4fb.tgz
 	https://registry.npmjs.org/napi-build-utils/-/napi-build-utils-2.0.0.tgz -> mc-f78b15005a04e5b8.tgz
 	https://registry.npmjs.org/native-request/-/native-request-1.1.0.tgz -> mc-133bc388cc4cd36b.tgz
 	https://registry.npmjs.org/natural-compare/-/natural-compare-1.4.0.tgz -> mc-8e9609d0af243837.tgz
@@ -2285,27 +2247,24 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/next-tick/-/next-tick-0.2.2.tgz -> mc-3420f0960dda44d9.tgz
 	https://registry.npmjs.org/next-tick/-/next-tick-1.1.0.tgz -> mc-999b65f67fec0f54.tgz
 	https://registry.npmjs.org/nice-try/-/nice-try-1.0.5.tgz -> mc-00ccf7924483f951.tgz
-	https://registry.npmjs.org/nise/-/nise-3.0.1.tgz -> mc-3ce56902811a8ace.tgz
-	https://registry.npmjs.org/nise/-/nise-4.1.0.tgz -> mc-944451512be06e52.tgz
-	https://registry.npmjs.org/nise/-/nise-5.1.5.tgz -> mc-8509bc89781972c5.tgz
-	https://registry.npmjs.org/nise/-/nise-5.1.9.tgz -> mc-7791fb7aed95ad9c.tgz
 	https://registry.npmjs.org/no-case/-/no-case-3.0.4.tgz -> mc-e0fbb53d2f654deb.tgz
 	https://registry.npmjs.org/node-abi/-/node-abi-3.75.0.tgz -> mc-1656768dfeac5542.tgz
-	https://registry.npmjs.org/node-abi/-/node-abi-4.39.0.tgz -> mc-51fc89f70c87f572.tgz
+	https://registry.npmjs.org/node-abi/-/node-abi-4.40.0.tgz -> mc-5cc0cae35a6b97ca.tgz
 	https://registry.npmjs.org/node-addon-api/-/node-addon-api-8.9.2.tgz -> mc-35379a0079d7665b.tgz
 	https://registry.npmjs.org/node-api-version/-/node-api-version-0.2.1.tgz -> mc-bca10c1fb688936a.tgz
 	https://registry.npmjs.org/node-cache/-/node-cache-5.1.2.tgz -> mc-77d322ceca607d67.tgz
 	https://registry.npmjs.org/node-domexception/-/node-domexception-1.0.0.tgz -> mc-d09a2850070a4c5e.tgz
+	https://registry.npmjs.org/node-exports-info/-/node-exports-info-1.6.2.tgz -> mc-dbc738f8109ea0e1.tgz
 	https://registry.npmjs.org/node-fetch/-/node-fetch-2.7.0.tgz -> mc-114c6b15fc655f4d.tgz
 	https://registry.npmjs.org/node-fetch/-/node-fetch-3.3.2.tgz -> mc-a01ad5221658cec5.tgz
 	https://registry.npmjs.org/node-forge/-/node-forge-1.3.1.tgz -> mc-88d807dc465c06c3.tgz
 	https://registry.npmjs.org/node-gyp/-/node-gyp-12.2.0.tgz -> mc-f7957a93ffa546f8.tgz
 	https://registry.npmjs.org/node-gyp/-/node-gyp-7.1.2.tgz -> mc-bd545fdf3bf839ec.tgz
 	https://registry.npmjs.org/node-gyp/-/node-gyp-9.4.1.tgz -> mc-bd1bb6d11d5572d5.tgz
-	https://registry.npmjs.org/node-loader/-/node-loader-2.0.0.tgz -> mc-12f7a94da64f0541.tgz
+	https://registry.npmjs.org/node-loader/-/node-loader-2.1.0.tgz -> mc-170971a606f12d32.tgz
 	https://registry.npmjs.org/node-machine-id/-/node-machine-id-1.1.12.tgz -> mc-40816448eb5d86d6.tgz
 	https://registry.npmjs.org/node-preload/-/node-preload-0.2.1.tgz -> mc-0e2f8133a8f4b244.tgz
-	https://registry.npmjs.org/node-releases/-/node-releases-2.0.59.tgz -> mc-8688f40e7f8f8d91.tgz
+	https://registry.npmjs.org/node-releases/-/node-releases-2.0.63.tgz -> mc-1c6d1517d88f4606.tgz
 	https://registry.npmjs.org/nopt/-/nopt-5.0.0.tgz -> mc-63d5d22e8feacb61.tgz
 	https://registry.npmjs.org/nopt/-/nopt-6.0.0.tgz -> mc-bfaa72b09ebe2057.tgz
 	https://registry.npmjs.org/nopt/-/nopt-7.0.0.tgz -> mc-974aedfbd4d52794.tgz
@@ -2339,6 +2298,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/npm-package-arg/-/npm-package-arg-13.0.2.tgz -> mc-705cc47bc9ff26cb.tgz
 	https://registry.npmjs.org/npm-package-arg/-/npm-package-arg-8.1.5.tgz -> mc-b09ef858ded86eea.tgz
 	https://registry.npmjs.org/npm-packlist/-/npm-packlist-10.0.3.tgz -> mc-b5e6ca1afb35ae4c.tgz
+	https://registry.npmjs.org/npm-packlist/-/npm-packlist-10.0.4.tgz -> mc-810c5fa28d0b18b6.tgz
 	https://registry.npmjs.org/npm-packlist/-/npm-packlist-2.2.2.tgz -> mc-36a53530a685cfd5.tgz
 	https://registry.npmjs.org/npm-packlist/-/npm-packlist-7.0.4.tgz -> mc-b0448f0016f7f502.tgz
 	https://registry.npmjs.org/npm-pick-manifest/-/npm-pick-manifest-10.0.0.tgz -> mc-9a6ee5e089839d37.tgz
@@ -2359,7 +2319,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/number-is-nan/-/number-is-nan-1.0.1.tgz -> mc-157a00e14814dcdc.tgz
 	https://registry.npmjs.org/numeral/-/numeral-1.5.6.tgz -> mc-2585c350a43801d3.tgz
 	https://registry.npmjs.org/numeral/-/numeral-2.0.6.tgz -> mc-a1c1da55ef43e9fd.tgz
-	https://registry.npmjs.org/nunjucks/-/nunjucks-3.2.4.tgz -> mc-d00fe1ae959e216a.tgz
 	https://registry.npmjs.org/nwsapi/-/nwsapi-2.2.25.tgz -> mc-b74ac9b01e19fcd2.tgz
 	https://registry.npmjs.org/nx/-/nx-22.7.12.tgz -> mc-267bc345ebf21df7.tgz
 	https://registry.npmjs.org/nyc/-/nyc-15.1.0.tgz -> mc-d8ab93a85ce69ea6.tgz
@@ -2373,13 +2332,14 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/object.assign/-/object.assign-4.1.7.tgz -> mc-3040cf19dd887770.tgz
 	https://registry.npmjs.org/object.entries/-/object.entries-1.1.9.tgz -> mc-702468cf48916a59.tgz
 	https://registry.npmjs.org/object.fromentries/-/object.fromentries-2.0.8.tgz -> mc-d61aa45482034daf.tgz
+	https://registry.npmjs.org/object.groupby/-/object.groupby-1.0.3.tgz -> mc-14b83c699858a6cc.tgz
 	https://registry.npmjs.org/object.values/-/object.values-1.2.1.tgz -> mc-232da0eef4dd5a6a.tgz
 	https://registry.npmjs.org/obuf/-/obuf-1.1.2.tgz -> mc-b56510e76e219469.tgz
 	https://registry.npmjs.org/on-finished/-/on-finished-2.4.1.tgz -> mc-0a145b07f904b70f.tgz
 	https://registry.npmjs.org/on-headers/-/on-headers-1.0.2.tgz -> mc-e2bdcad2493046d6.tgz
 	https://registry.npmjs.org/once/-/once-1.4.0.tgz -> mc-523e7684a4db0bf7.tgz
 	https://registry.npmjs.org/onetime/-/onetime-5.1.2.tgz -> mc-82a667bb70158930.tgz
-	https://registry.npmjs.org/open/-/open-10.1.2.tgz -> mc-3cc68401779ac065.tgz
+	https://registry.npmjs.org/open/-/open-11.0.4.tgz -> mc-32e52a037e4c4917.tgz
 	https://registry.npmjs.org/open/-/open-8.4.2.tgz -> mc-662309af2579c132.tgz
 	https://registry.npmjs.org/openai/-/openai-6.32.0.tgz -> mc-c12b66dc858123b2.tgz
 	https://registry.npmjs.org/openapi-fetch/-/openapi-fetch-0.17.0.tgz -> mc-7ac59ca93b095452.tgz
@@ -2415,6 +2375,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/p-map/-/p-map-4.0.0.tgz -> mc-8d6f303a2388e6b5.tgz
 	https://registry.npmjs.org/p-map/-/p-map-7.0.4.tgz -> mc-146e33881d180d6e.tgz
 	https://registry.npmjs.org/p-map/-/p-map-7.0.8.tgz -> mc-ac53d36b26fba74c.tgz
+	https://registry.npmjs.org/p-map/-/p-map-7.1.1.tgz -> mc-5f4b67725162af80.tgz
 	https://registry.npmjs.org/p-pipe/-/p-pipe-3.1.0.tgz -> mc-d3d60c6c36a0a8b1.tgz
 	https://registry.npmjs.org/p-queue/-/p-queue-6.6.2.tgz -> mc-72472a076790978f.tgz
 	https://registry.npmjs.org/p-queue/-/p-queue-7.4.1.tgz -> mc-459ec86bc82405df.tgz
@@ -2433,10 +2394,10 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/pacote/-/pacote-11.3.5.tgz -> mc-3b52e806c41bb1f0.tgz
 	https://registry.npmjs.org/pacote/-/pacote-15.0.8.tgz -> mc-e350fbcd34c773fd.tgz
 	https://registry.npmjs.org/pacote/-/pacote-21.0.1.tgz -> mc-d497d446001cbd4c.tgz
-	https://registry.npmjs.org/pacote/-/pacote-21.3.1.tgz -> mc-aebecb4ff62d630c.tgz
 	https://registry.npmjs.org/pacote/-/pacote-21.5.1.tgz -> mc-5f659e88858f6d8c.tgz
+	https://registry.npmjs.org/pacote/-/pacote-21.5.3.tgz -> mc-ae6fd9b2a86680d5.tgz
 	https://registry.npmjs.org/pako/-/pako-1.0.11.tgz -> mc-5d1e1e080de5c15e.tgz
-	https://registry.npmjs.org/papaparse/-/papaparse-5.3.2.tgz -> mc-38b2f7ebc95e2c39.tgz
+	https://registry.npmjs.org/papaparse/-/papaparse-5.7.1.tgz -> mc-dea3ddda29b6d3eb.tgz
 	https://registry.npmjs.org/param-case/-/param-case-1.1.2.tgz -> mc-9077171ca31513f9.tgz
 	https://registry.npmjs.org/param-case/-/param-case-3.0.4.tgz -> mc-9c72324fec0912f1.tgz
 	https://registry.npmjs.org/parent-module/-/parent-module-1.0.1.tgz -> mc-b7a5be42b888fcb2.tgz
@@ -2464,18 +2425,16 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/path-exists/-/path-exists-3.0.0.tgz -> mc-4c93139c1ad80898.tgz
 	https://registry.npmjs.org/path-exists/-/path-exists-4.0.0.tgz -> mc-7e3134f4c1f04e9b.tgz
 	https://registry.npmjs.org/path-exists/-/path-exists-5.0.0.tgz -> mc-65a9a039b15a4538.tgz
-	https://registry.npmjs.org/path-expression-matcher/-/path-expression-matcher-1.2.0.tgz -> mc-9517a01a72f7981e.tgz
+	https://registry.npmjs.org/path-expression-matcher/-/path-expression-matcher-1.6.2.tgz -> mc-d72d6b1b4c9c3c13.tgz
 	https://registry.npmjs.org/path-is-absolute/-/path-is-absolute-1.0.1.tgz -> mc-d57930811b9b0121.tgz
 	https://registry.npmjs.org/path-is-inside/-/path-is-inside-1.0.2.tgz -> mc-a7c17ca9b0563f92.tgz
 	https://registry.npmjs.org/path-key/-/path-key-2.0.1.tgz -> mc-c1e07c0e9d59160d.tgz
 	https://registry.npmjs.org/path-key/-/path-key-3.1.1.tgz -> mc-c8f90202160445d8.tgz
 	https://registry.npmjs.org/path-parse/-/path-parse-1.0.7.tgz -> mc-9f13fd4b6f858c06.tgz
 	https://registry.npmjs.org/path-scurry/-/path-scurry-1.11.1.tgz -> mc-b6c12011d1e7e374.tgz
-	https://registry.npmjs.org/path-scurry/-/path-scurry-2.0.1.tgz -> mc-a784e4820934531d.tgz
 	https://registry.npmjs.org/path-scurry/-/path-scurry-2.0.2.tgz -> mc-b06e0f56d4391d77.tgz
+	https://registry.npmjs.org/path-scurry/-/path-scurry-3.0.0.tgz -> mc-729cef00aef6bc87.tgz
 	https://registry.npmjs.org/path-to-regexp/-/path-to-regexp-0.1.13.tgz -> mc-abb6fca4cad376cf.tgz
-	https://registry.npmjs.org/path-to-regexp/-/path-to-regexp-1.9.0.tgz -> mc-d9263b71c8366444.tgz
-	https://registry.npmjs.org/path-to-regexp/-/path-to-regexp-6.3.0.tgz -> mc-2fd8c49a078b83ec.tgz
 	https://registry.npmjs.org/path-to-regexp/-/path-to-regexp-8.4.2.tgz -> mc-a73023a0bf121283.tgz
 	https://registry.npmjs.org/path-type/-/path-type-1.1.0.tgz -> mc-dc90a91387d3f11a.tgz
 	https://registry.npmjs.org/path-type/-/path-type-2.0.0.tgz -> mc-0008357ff23e39ed.tgz
@@ -2523,13 +2482,13 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/postcss-image-set-function/-/postcss-image-set-function-3.0.1.tgz -> mc-69af55e766131d58.tgz
 	https://registry.npmjs.org/postcss-initial/-/postcss-initial-3.0.4.tgz -> mc-3b4de9d9a949f172.tgz
 	https://registry.npmjs.org/postcss-lab-function/-/postcss-lab-function-2.0.1.tgz -> mc-90cfb53bbdd3973d.tgz
-	https://registry.npmjs.org/postcss-loader/-/postcss-loader-6.1.1.tgz -> mc-874ba73285d559f1.tgz
+	https://registry.npmjs.org/postcss-loader/-/postcss-loader-8.2.1.tgz -> mc-c44138be2de17121.tgz
 	https://registry.npmjs.org/postcss-logical/-/postcss-logical-3.0.0.tgz -> mc-305778175252837e.tgz
 	https://registry.npmjs.org/postcss-media-minmax/-/postcss-media-minmax-4.0.0.tgz -> mc-167e12b179fe7c83.tgz
-	https://registry.npmjs.org/postcss-modules-extract-imports/-/postcss-modules-extract-imports-2.0.0.tgz -> mc-8b3240b427d599ac.tgz
-	https://registry.npmjs.org/postcss-modules-local-by-default/-/postcss-modules-local-by-default-3.0.3.tgz -> mc-1cbfe8704990a7b2.tgz
-	https://registry.npmjs.org/postcss-modules-scope/-/postcss-modules-scope-2.2.0.tgz -> mc-39769f151cc8121d.tgz
-	https://registry.npmjs.org/postcss-modules-values/-/postcss-modules-values-3.0.0.tgz -> mc-09f2160bc2e95d3f.tgz
+	https://registry.npmjs.org/postcss-modules-extract-imports/-/postcss-modules-extract-imports-3.1.0.tgz -> mc-820c9fd90dd5e563.tgz
+	https://registry.npmjs.org/postcss-modules-local-by-default/-/postcss-modules-local-by-default-4.2.0.tgz -> mc-f125410b56718700.tgz
+	https://registry.npmjs.org/postcss-modules-scope/-/postcss-modules-scope-3.2.1.tgz -> mc-d2e94cd3f086e70b.tgz
+	https://registry.npmjs.org/postcss-modules-values/-/postcss-modules-values-4.0.0.tgz -> mc-2b7292d3792ee2d8.tgz
 	https://registry.npmjs.org/postcss-nesting/-/postcss-nesting-7.0.1.tgz -> mc-82c255e648378132.tgz
 	https://registry.npmjs.org/postcss-overflow-shorthand/-/postcss-overflow-shorthand-2.0.0.tgz -> mc-9bec730b36ea02f0.tgz
 	https://registry.npmjs.org/postcss-page-break/-/postcss-page-break-2.0.0.tgz -> mc-9a7bb66c8f5dcc50.tgz
@@ -2542,15 +2501,16 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-5.0.0.tgz -> mc-cf217c323d8f6275.tgz
 	https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-6.0.11.tgz -> mc-ba61e84c2abaaef5.tgz
 	https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.6.tgz -> mc-9983b2365415dfe3.tgz
-	https://registry.npmjs.org/postcss-value-parser/-/postcss-value-parser-4.1.0.tgz -> mc-497f731c1f25701e.tgz
+	https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.0.tgz -> mc-e632118d3f501269.tgz
+	https://registry.npmjs.org/postcss-value-parser/-/postcss-value-parser-4.2.0.tgz -> mc-3bfe00d6de888dc0.tgz
 	https://registry.npmjs.org/postcss-values-parser/-/postcss-values-parser-2.0.1.tgz -> mc-b3f913b9999a9657.tgz
 	https://registry.npmjs.org/postcss/-/postcss-7.0.39.tgz -> mc-a6a420f04a3ebb4e.tgz
 	https://registry.npmjs.org/postcss/-/postcss-8.4.47.tgz -> mc-c443595b89ab0c14.tgz
+	https://registry.npmjs.org/powershell-utils/-/powershell-utils-0.2.1.tgz -> mc-f006cf0c575e4c44.tgz
 	https://registry.npmjs.org/prebuild-install/-/prebuild-install-7.1.3.tgz -> mc-04e8d21256607573.tgz
 	https://registry.npmjs.org/prelude-ls/-/prelude-ls-1.2.1.tgz -> mc-83a895b491900942.tgz
 	https://registry.npmjs.org/prepend-http/-/prepend-http-2.0.0.tgz -> mc-971db424759ef38b.tgz
 	https://registry.npmjs.org/prettier/-/prettier-2.8.8.tgz -> mc-3370f9115ebfdd54.tgz
-	https://registry.npmjs.org/prettier/-/prettier-3.7.4.tgz -> mc-fcd3e944e8af0883.tgz
 	https://registry.npmjs.org/prettier/-/prettier-3.9.9.tgz -> mc-79ad7c94904b4a88.tgz
 	https://registry.npmjs.org/pretty-error/-/pretty-error-4.0.0.tgz -> mc-d68063235efc827c.tgz
 	https://registry.npmjs.org/pretty-format/-/pretty-format-27.3.1.tgz -> mc-de95eccfe8359a61.tgz
@@ -2564,7 +2524,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/process/-/process-0.11.10.tgz -> mc-5d6694e104efc9e7.tgz
 	https://registry.npmjs.org/proggy/-/proggy-3.0.0.tgz -> mc-92fe5922a66c7894.tgz
 	https://registry.npmjs.org/progress/-/progress-2.0.3.tgz -> mc-7926417c13e732e6.tgz
-	https://registry.npmjs.org/prom-client/-/prom-client-15.1.3.tgz -> mc-b8d07db9dfc4df26.tgz
 	https://registry.npmjs.org/promise-all-reject-late/-/promise-all-reject-late-1.0.1.tgz -> mc-88fea19d9e7aacc1.tgz
 	https://registry.npmjs.org/promise-call-limit/-/promise-call-limit-1.0.1.tgz -> mc-8e2a7d089ff2d768.tgz
 	https://registry.npmjs.org/promise-call-limit/-/promise-call-limit-3.0.2.tgz -> mc-62c727fc65aec3c9.tgz
@@ -2698,10 +2657,11 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/resolve-dir/-/resolve-dir-1.0.1.tgz -> mc-e9dbd8eee9f7e968.tgz
 	https://registry.npmjs.org/resolve-from/-/resolve-from-4.0.0.tgz -> mc-e5d210b50f31adcb.tgz
 	https://registry.npmjs.org/resolve-from/-/resolve-from-5.0.0.tgz -> mc-3fb8e1cfd66b0f9a.tgz
-	https://registry.npmjs.org/resolve-mongodb-srv/-/resolve-mongodb-srv-1.1.5.tgz -> mc-6823817e55429326.tgz
+	https://registry.npmjs.org/resolve-mongodb-srv/-/resolve-mongodb-srv-1.1.7.tgz -> mc-5c4dc751e7d37d7a.tgz
 	https://registry.npmjs.org/resolve.exports/-/resolve.exports-2.0.3.tgz -> mc-b44c82df6ad106d4.tgz
 	https://registry.npmjs.org/resolve/-/resolve-1.22.12.tgz -> mc-36e6f13e9211ea02.tgz
 	https://registry.npmjs.org/resolve/-/resolve-2.0.0-next.5.tgz -> mc-33e0e7fad7a71e5c.tgz
+	https://registry.npmjs.org/resolve/-/resolve-2.0.0-next.7.tgz -> mc-f32abc37c83cd35b.tgz
 	https://registry.npmjs.org/responselike/-/responselike-1.0.2.tgz -> mc-76361fa6b1eb8257.tgz
 	https://registry.npmjs.org/responselike/-/responselike-2.0.0.tgz -> mc-88784a5b96adf06a.tgz
 	https://registry.npmjs.org/resq/-/resq-1.11.0.tgz -> mc-81e38827c048677d.tgz
@@ -2721,7 +2681,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/router/-/router-2.2.0.tgz -> mc-eddff489a7cd429f.tgz
 	https://registry.npmjs.org/rrweb-cssom/-/rrweb-cssom-0.7.1.tgz -> mc-06cf369d981259d5.tgz
 	https://registry.npmjs.org/rrweb-cssom/-/rrweb-cssom-0.8.0.tgz -> mc-3d1d0db562e4f27e.tgz
-	https://registry.npmjs.org/run-applescript/-/run-applescript-7.0.0.tgz -> mc-d44ffcf66673690e.tgz
+	https://registry.npmjs.org/run-applescript/-/run-applescript-7.1.0.tgz -> mc-e87af079f9cfb12f.tgz
 	https://registry.npmjs.org/run-async/-/run-async-4.0.6.tgz -> mc-e20d69aaa3198ecd.tgz
 	https://registry.npmjs.org/run-parallel/-/run-parallel-1.2.0.tgz -> mc-f934e9a5fdb8f500.tgz
 	https://registry.npmjs.org/rxjs/-/rxjs-7.8.2.tgz -> mc-34e9a55ca2eb0136.tgz
@@ -2736,14 +2696,13 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/safer-buffer/-/safer-buffer-2.1.2.tgz -> mc-a018e03477d3cceb.tgz
 	https://registry.npmjs.org/saxes/-/saxes-6.0.0.tgz -> mc-9d7c403cfeb89598.tgz
 	https://registry.npmjs.org/scheduler/-/scheduler-0.23.2.tgz -> mc-1a52bb2adc3e596b.tgz
-	https://registry.npmjs.org/schema-utils/-/schema-utils-2.7.1.tgz -> mc-0963c3df266c2bcf.tgz
-	https://registry.npmjs.org/schema-utils/-/schema-utils-3.3.0.tgz -> mc-2f81b5b9dbd9ab7b.tgz
-	https://registry.npmjs.org/schema-utils/-/schema-utils-4.2.0.tgz -> mc-b5a24d92671ced3b.tgz
-	https://registry.npmjs.org/schema-utils/-/schema-utils-4.3.3.tgz -> mc-4baa68433fe63f21.tgz
+	https://registry.npmjs.org/schema-utils/-/schema-utils-4.8.3.tgz -> mc-2cbbf920f3dcb557.tgz
 	https://registry.npmjs.org/seek-bzip/-/seek-bzip-1.0.6.tgz -> mc-4ff04a7b16bc6817.tgz
+	https://registry.npmjs.org/seek-bzip/-/seek-bzip-2.0.0.tgz -> mc-ca7b33a2f78c0144.tgz
 	https://registry.npmjs.org/select-hose/-/select-hose-2.0.0.tgz -> mc-72048452259597a4.tgz
 	https://registry.npmjs.org/select/-/select-1.1.2.tgz -> mc-a96bef19231d19b2.tgz
 	https://registry.npmjs.org/selfsigned/-/selfsigned-2.4.1.tgz -> mc-a7811f65178329ca.tgz
+	https://registry.npmjs.org/semifies/-/semifies-1.0.0.tgz -> mc-d8b5024e8576267b.tgz
 	https://registry.npmjs.org/semver-compare/-/semver-compare-1.0.0.tgz -> mc-8adb57f0c81af7a3.tgz
 	https://registry.npmjs.org/semver/-/semver-5.7.2.tgz -> mc-efceb9eb7225dfe8.tgz
 	https://registry.npmjs.org/semver/-/semver-6.3.1.tgz -> mc-c11f472dbb89a47a.tgz
@@ -2756,7 +2715,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/serialize-error/-/serialize-error-12.0.0.tgz -> mc-b3e63e5b2f4723b9.tgz
 	https://registry.npmjs.org/serialize-error/-/serialize-error-7.0.1.tgz -> mc-4370af3078b8d287.tgz
 	https://registry.npmjs.org/serialize-javascript/-/serialize-javascript-6.0.0.tgz -> mc-e51a5a06d419a594.tgz
-	https://registry.npmjs.org/serialize-javascript/-/serialize-javascript-6.0.2.tgz -> mc-caab2df476554708.tgz
 	https://registry.npmjs.org/serve-index/-/serve-index-1.9.1.tgz -> mc-5eceedbfd2cdef00.tgz
 	https://registry.npmjs.org/serve-static/-/serve-static-1.16.3.tgz -> mc-c64caf35f5115fe7.tgz
 	https://registry.npmjs.org/serve-static/-/serve-static-2.2.1.tgz -> mc-5505110dbd07c296.tgz
@@ -2787,12 +2745,9 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/sigstore/-/sigstore-4.1.1.tgz -> mc-dc361915548cec5d.tgz
 	https://registry.npmjs.org/simple-concat/-/simple-concat-1.0.1.tgz -> mc-c6cd21ec1eb44960.tgz
 	https://registry.npmjs.org/simple-get/-/simple-get-4.0.1.tgz -> mc-9c285e974d0c66e0.tgz
-	https://registry.npmjs.org/simple-git/-/simple-git-3.36.0.tgz -> mc-30b2268aeeba7c99.tgz
 	https://registry.npmjs.org/sinon-chai/-/sinon-chai-3.7.0.tgz -> mc-daa7a333e0bf5545.tgz
-	https://registry.npmjs.org/sinon/-/sinon-17.0.1.tgz -> mc-c1022f0ba6f177a2.tgz
-	https://registry.npmjs.org/sinon/-/sinon-8.1.1.tgz -> mc-59d7ae03aa6d1745.tgz
-	https://registry.npmjs.org/sinon/-/sinon-9.2.4.tgz -> mc-9a3fa0d27ad0e285.tgz
-	https://registry.npmjs.org/sirv/-/sirv-2.0.4.tgz -> mc-e9afe296373f4448.tgz
+	https://registry.npmjs.org/sinon/-/sinon-22.1.0.tgz -> mc-89676dd0b94a4579.tgz
+	https://registry.npmjs.org/sirv/-/sirv-3.0.2.tgz -> mc-1e9132e4c1660a7a.tgz
 	https://registry.npmjs.org/sisteransi/-/sisteransi-1.0.5.tgz -> mc-0bb3e505547aebe7.tgz
 	https://registry.npmjs.org/slash/-/slash-3.0.0.tgz -> mc-5f8dad28100ccbb5.tgz
 	https://registry.npmjs.org/slice-ansi/-/slice-ansi-4.0.0.tgz -> mc-d02ba442e60de160.tgz
@@ -2806,13 +2761,13 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/socks-proxy-agent/-/socks-proxy-agent-5.0.1.tgz -> mc-7ed62e2b4b60d4cf.tgz
 	https://registry.npmjs.org/socks-proxy-agent/-/socks-proxy-agent-7.0.0.tgz -> mc-53af55ee7b4cc0a1.tgz
 	https://registry.npmjs.org/socks-proxy-agent/-/socks-proxy-agent-8.0.5.tgz -> mc-f828c464e0e5243d.tgz
-	https://registry.npmjs.org/socks/-/socks-2.8.9.tgz -> mc-dae5804eff2916b3.tgz
+	https://registry.npmjs.org/socks/-/socks-2.8.10.tgz -> mc-690d651ffd7dbc18.tgz
 	https://registry.npmjs.org/sort-keys-length/-/sort-keys-length-1.0.1.tgz -> mc-18a5f913bb25b431.tgz
 	https://registry.npmjs.org/sort-keys/-/sort-keys-1.1.2.tgz -> mc-46e8ccf2a14e0a7b.tgz
 	https://registry.npmjs.org/sort-keys/-/sort-keys-2.0.0.tgz -> mc-c41ed20e0553ee15.tgz
 	https://registry.npmjs.org/source-code-pro/-/source-code-pro-2.38.0.tgz -> mc-f98c85ca1f4e8557.tgz
 	https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.1.tgz -> mc-1f28c3431ddd7e5f.tgz
-	https://registry.npmjs.org/source-map-loader/-/source-map-loader-4.0.1.tgz -> mc-2a44bda9ae3d88be.tgz
+	https://registry.npmjs.org/source-map-loader/-/source-map-loader-5.0.0.tgz -> mc-2af230755edf9670.tgz
 	https://registry.npmjs.org/source-map-support/-/source-map-support-0.5.21.tgz -> mc-1fa5a7f63f08b409.tgz
 	https://registry.npmjs.org/source-map/-/source-map-0.5.7.tgz -> mc-bd0fa736c8185523.tgz
 	https://registry.npmjs.org/source-map/-/source-map-0.6.1.tgz -> mc-22f4722c7d9f6ad5.tgz
@@ -2855,6 +2810,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/statuses/-/statuses-2.0.1.tgz -> mc-1659956bb9206676.tgz
 	https://registry.npmjs.org/statuses/-/statuses-2.0.2.tgz -> mc-fba6ecc667315ab3.tgz
 	https://registry.npmjs.org/stop-iteration-iterator/-/stop-iteration-iterator-1.0.0.tgz -> mc-da17ae071a980ff8.tgz
+	https://registry.npmjs.org/stop-iteration-iterator/-/stop-iteration-iterator-1.1.0.tgz -> mc-7db69a73f22acf0f.tgz
 	https://registry.npmjs.org/stream-buffers/-/stream-buffers-2.2.0.tgz -> mc-5d14509dd2a3f56a.tgz
 	https://registry.npmjs.org/stream-chain/-/stream-chain-2.2.5.tgz -> mc-e092fdba9a9fae99.tgz
 	https://registry.npmjs.org/stream-combiner2/-/stream-combiner2-1.1.1.tgz -> mc-4cf338a16b64c0e1.tgz
@@ -2867,7 +2823,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/string-width/-/string-width-4.2.3.tgz -> mc-1a335a70f926f1e4.tgz
 	https://registry.npmjs.org/string-width/-/string-width-5.1.2.tgz -> mc-6de718ddb6fb5ca0.tgz
 	https://registry.npmjs.org/string-width/-/string-width-7.2.0.tgz -> mc-25e8ccbb8796301d.tgz
-	https://registry.npmjs.org/string-width/-/string-width-8.2.2.tgz -> mc-73a3eb252734108b.tgz
 	https://registry.npmjs.org/string-width/-/string-width-8.3.0.tgz -> mc-ba1145f2efdac5f6.tgz
 	https://registry.npmjs.org/string.prototype.includes/-/string.prototype.includes-2.0.1.tgz -> mc-e2485d1d5255b3ec.tgz
 	https://registry.npmjs.org/string.prototype.matchall/-/string.prototype.matchall-4.0.12.tgz -> mc-8383f57167deb0d4.tgz
@@ -2892,14 +2847,16 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/strip-bom/-/strip-bom-3.0.0.tgz -> mc-8718b3ce2bb46e86.tgz
 	https://registry.npmjs.org/strip-bom/-/strip-bom-4.0.0.tgz -> mc-354310ddff8d3fd0.tgz
 	https://registry.npmjs.org/strip-dirs/-/strip-dirs-2.1.0.tgz -> mc-5dca461236d64928.tgz
+	https://registry.npmjs.org/strip-dirs/-/strip-dirs-3.0.0.tgz -> mc-1b587a0b1ad0f2c7.tgz
 	https://registry.npmjs.org/strip-eof/-/strip-eof-1.0.0.tgz -> mc-f7cf339a5e536c81.tgz
 	https://registry.npmjs.org/strip-final-newline/-/strip-final-newline-2.0.0.tgz -> mc-e4381700a4726fbd.tgz
 	https://registry.npmjs.org/strip-indent/-/strip-indent-3.0.0.tgz -> mc-0280264227e0570a.tgz
 	https://registry.npmjs.org/strip-json-comments/-/strip-json-comments-2.0.1.tgz -> mc-bcece9b3ef6ff896.tgz
 	https://registry.npmjs.org/strip-json-comments/-/strip-json-comments-3.1.1.tgz -> mc-3431c3a26416f07d.tgz
 	https://registry.npmjs.org/strip-outer/-/strip-outer-1.0.1.tgz -> mc-facb7a986744ace0.tgz
-	https://registry.npmjs.org/strnum/-/strnum-2.2.2.tgz -> mc-f7ccf4f2edbe6067.tgz
-	https://registry.npmjs.org/style-loader/-/style-loader-3.2.1.tgz -> mc-653a679066d6664d.tgz
+	https://registry.npmjs.org/strnum/-/strnum-2.5.1.tgz -> mc-b85d04447a9d80a4.tgz
+	https://registry.npmjs.org/strtok3/-/strtok3-10.7.0.tgz -> mc-43fb3290b517843b.tgz
+	https://registry.npmjs.org/style-loader/-/style-loader-4.0.0.tgz -> mc-a53d5eff164b4eca.tgz
 	https://registry.npmjs.org/style-mod/-/style-mod-4.1.2.tgz -> mc-ff49c1dec611a079.tgz
 	https://registry.npmjs.org/style-to-object/-/style-to-object-0.4.4.tgz -> mc-ef299591a07347f0.tgz
 	https://registry.npmjs.org/stylis/-/stylis-4.2.0.tgz -> mc-3cce41a4f494a738.tgz
@@ -2910,12 +2867,11 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/supports-color/-/supports-color-8.1.1.tgz -> mc-3ff4f25f8de6e9a2.tgz
 	https://registry.npmjs.org/supports-preserve-symlinks-flag/-/supports-preserve-symlinks-flag-1.0.0.tgz -> mc-2f6952617f040704.tgz
 	https://registry.npmjs.org/symbol-tree/-/symbol-tree-3.2.4.tgz -> mc-cdd64f91be671d75.tgz
-	https://registry.npmjs.org/system-ca/-/system-ca-3.0.0.tgz -> mc-ad15c340676ca201.tgz
+	https://registry.npmjs.org/system-ca/-/system-ca-3.0.1.tgz -> mc-f9d6143929293bdb.tgz
 	https://registry.npmjs.org/tabbable/-/tabbable-5.3.3.tgz -> mc-1a6cd82e47a1be53.tgz
 	https://registry.npmjs.org/tabbable/-/tabbable-6.3.0.tgz -> mc-d3e904c572bea4e7.tgz
 	https://registry.npmjs.org/table/-/table-6.9.0.tgz -> mc-d3d2400d2e5ca160.tgz
-	https://registry.npmjs.org/tapable/-/tapable-2.2.1.tgz -> mc-6c5950818151b8ad.tgz
-	https://registry.npmjs.org/tapable/-/tapable-2.3.0.tgz -> mc-01743f2859e687bc.tgz
+	https://registry.npmjs.org/tapable/-/tapable-2.3.3.tgz -> mc-a3ad811e7540da27.tgz
 	https://registry.npmjs.org/tar-fs/-/tar-fs-2.1.4.tgz -> mc-b18cd0f12615dd03.tgz
 	https://registry.npmjs.org/tar-fs/-/tar-fs-3.1.1.tgz -> mc-332ebf311ce8becb.tgz
 	https://registry.npmjs.org/tar-stream/-/tar-stream-0.4.7.tgz -> mc-778923859aa4c6ec.tgz
@@ -2926,12 +2882,8 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/tar/-/tar-7.5.11.tgz -> mc-89a646c658a2ff2c.tgz
 	https://registry.npmjs.org/tar/-/tar-7.5.13.tgz -> mc-bb9971f858dbbc7c.tgz
 	https://registry.npmjs.org/tar/-/tar-7.5.22.tgz -> mc-8e42048f31a77ea8.tgz
-	https://registry.npmjs.org/tar/-/tar-7.5.9.tgz -> mc-7f1c8ba2afe2a2aa.tgz
-	https://registry.npmjs.org/tdigest/-/tdigest-0.1.2.tgz -> mc-37e4b2ef3ab56dec.tgz
 	https://registry.npmjs.org/temp/-/temp-0.9.4.tgz -> mc-1707054820579d8f.tgz
 	https://registry.npmjs.org/termi-link/-/termi-link-1.1.0.tgz -> mc-7236d502f554fa06.tgz
-	https://registry.npmjs.org/terser-webpack-plugin/-/terser-webpack-plugin-5.3.10.tgz -> mc-4d2f6efe93fa21a9.tgz
-	https://registry.npmjs.org/terser-webpack-plugin/-/terser-webpack-plugin-5.3.14.tgz -> mc-e2330c54898ef568.tgz
 	https://registry.npmjs.org/terser/-/terser-5.51.2.tgz -> mc-4486089e1dff5440.tgz
 	https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-6.0.0.tgz -> mc-6ed39f596045d3c1.tgz
 	https://registry.npmjs.org/tesseract.js/-/tesseract.js-6.0.1.tgz -> mc-f3eecb2a0a4267a3.tgz
@@ -2966,6 +2918,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/to-readable-stream/-/to-readable-stream-2.1.0.tgz -> mc-e3b44ddd1de01089.tgz
 	https://registry.npmjs.org/to-regex-range/-/to-regex-range-5.0.1.tgz -> mc-f9e0119859209c62.tgz
 	https://registry.npmjs.org/toidentifier/-/toidentifier-1.0.1.tgz -> mc-8d0d03293fe41033.tgz
+	https://registry.npmjs.org/token-types/-/token-types-6.2.0.tgz -> mc-9ab0e401909288af.tgz
 	https://registry.npmjs.org/toposort/-/toposort-2.0.2.tgz -> mc-165cd636e06a9652.tgz
 	https://registry.npmjs.org/totalist/-/totalist-3.0.1.tgz -> mc-0564b381263459ed.tgz
 	https://registry.npmjs.org/tough-cookie/-/tough-cookie-2.5.0.tgz -> mc-1e4681dc79507659.tgz
@@ -2982,8 +2935,8 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/trim/-/trim-0.0.1.tgz -> mc-2b175063e2c57c3a.tgz
 	https://registry.npmjs.org/trough/-/trough-2.2.0.tgz -> mc-dca85b8ce223db20.tgz
 	https://registry.npmjs.org/ts-api-utils/-/ts-api-utils-2.5.0.tgz -> mc-b86e14b1e4f51a39.tgz
-	https://registry.npmjs.org/ts-levenshtein/-/ts-levenshtein-1.0.7.tgz -> mc-3250617e322ef212.tgz
 	https://registry.npmjs.org/ts-node/-/ts-node-10.9.2.tgz -> mc-cee7a9be8bc02d0f.tgz
+	https://registry.npmjs.org/tsconfig-paths/-/tsconfig-paths-3.15.0.tgz -> mc-f1440951d51a9654.tgz
 	https://registry.npmjs.org/tsconfig-paths/-/tsconfig-paths-4.2.0.tgz -> mc-24d5dc5166903084.tgz
 	https://registry.npmjs.org/tslib/-/tslib-1.14.1.tgz -> mc-1d08da3a88e16c81.tgz
 	https://registry.npmjs.org/tslib/-/tslib-2.3.0.tgz -> mc-4ee558795a750072.tgz
@@ -2992,6 +2945,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/tslib/-/tslib-2.6.3.tgz -> mc-abbaa77157256221.tgz
 	https://registry.npmjs.org/tslib/-/tslib-2.7.0.tgz -> mc-694a491ffb8039e8.tgz
 	https://registry.npmjs.org/tslib/-/tslib-2.8.1.tgz -> mc-22c327e2a43612f6.tgz
+	https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz -> mc-96d522e2b3684af4.tgz
 	https://registry.npmjs.org/tsyringe/-/tsyringe-4.10.0.tgz -> mc-86746a4dee7652ca.tgz
 	https://registry.npmjs.org/tuf-js/-/tuf-js-4.1.0.tgz -> mc-aecfd627c99d694c.tgz
 	https://registry.npmjs.org/tunnel-agent/-/tunnel-agent-0.6.0.tgz -> mc-723e265fd3e27724.tgz
@@ -3022,6 +2976,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz -> mc-c031722b962ec9c5.tgz
 	https://registry.npmjs.org/typescript/-/typescript-6.0.3.tgz -> mc-f7603f6588bc731c.tgz
 	https://registry.npmjs.org/uglify-js/-/uglify-js-3.19.3.tgz -> mc-ab1d0c09d5322035.tgz
+	https://registry.npmjs.org/uint8array-extras/-/uint8array-extras-1.6.0.tgz -> mc-7bdba20755efd75a.tgz
 	https://registry.npmjs.org/unbox-primitive/-/unbox-primitive-1.1.0.tgz -> mc-3064cdf6cd65e8e1.tgz
 	https://registry.npmjs.org/unbzip2-stream/-/unbzip2-stream-1.4.3.tgz -> mc-c64a5313bcf4101a.tgz
 	https://registry.npmjs.org/undici-types/-/undici-types-5.26.5.tgz -> mc-7783f0828ebb133f.tgz
@@ -3032,6 +2987,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/undici/-/undici-6.25.0.tgz -> mc-63323d65550e50cd.tgz
 	https://registry.npmjs.org/undici/-/undici-7.21.0.tgz -> mc-69029cabb00f660a.tgz
 	https://registry.npmjs.org/undici/-/undici-7.29.0.tgz -> mc-a64553710f4526aa.tgz
+	https://registry.npmjs.org/undici/-/undici-7.30.1.tgz -> mc-12131471974bf5e0.tgz
 	https://registry.npmjs.org/unherit/-/unherit-1.1.3.tgz -> mc-0a2c8ca70229bf22.tgz
 	https://registry.npmjs.org/unicode-canonical-property-names-ecmascript/-/unicode-canonical-property-names-ecmascript-2.0.1.tgz -> mc-d0cb83d4ac05bce5.tgz
 	https://registry.npmjs.org/unicode-match-property-ecmascript/-/unicode-match-property-ecmascript-2.0.0.tgz -> mc-5a581620b876ad6e.tgz
@@ -3043,11 +2999,9 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/unique-filename/-/unique-filename-1.1.1.tgz -> mc-1a22f28097bb40af.tgz
 	https://registry.npmjs.org/unique-filename/-/unique-filename-2.0.1.tgz -> mc-9331d2f1b301724a.tgz
 	https://registry.npmjs.org/unique-filename/-/unique-filename-3.0.0.tgz -> mc-efbbe2eb4bfdb1bb.tgz
-	https://registry.npmjs.org/unique-filename/-/unique-filename-5.0.0.tgz -> mc-b984c022feee3e3e.tgz
 	https://registry.npmjs.org/unique-slug/-/unique-slug-2.0.2.tgz -> mc-c34fd4a17b590a57.tgz
 	https://registry.npmjs.org/unique-slug/-/unique-slug-3.0.0.tgz -> mc-0ded9f83ffb0348b.tgz
 	https://registry.npmjs.org/unique-slug/-/unique-slug-4.0.0.tgz -> mc-e546dca901f6364e.tgz
-	https://registry.npmjs.org/unique-slug/-/unique-slug-6.0.0.tgz -> mc-619401b8f60db254.tgz
 	https://registry.npmjs.org/unist-util-generated/-/unist-util-generated-2.0.1.tgz -> mc-aec9cd202d4ae3af.tgz
 	https://registry.npmjs.org/unist-util-is/-/unist-util-is-5.2.1.tgz -> mc-2b85169baba7c4ac.tgz
 	https://registry.npmjs.org/unist-util-position/-/unist-util-position-4.0.4.tgz -> mc-30daa2bf1baec7cc.tgz
@@ -3060,6 +3014,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/universalify/-/universalify-2.0.0.tgz -> mc-44911a2b6cf72d7c.tgz
 	https://registry.npmjs.org/unorm/-/unorm-1.6.0.tgz -> mc-4303847849362c85.tgz
 	https://registry.npmjs.org/unpipe/-/unpipe-1.0.0.tgz -> mc-2b1a33d10510bc98.tgz
+	https://registry.npmjs.org/unplugin/-/unplugin-2.3.11.tgz -> mc-d3c06ed5659f790e.tgz
 	https://registry.npmjs.org/unused-filename/-/unused-filename-2.1.0.tgz -> mc-0e2c75a190ba2e8f.tgz
 	https://registry.npmjs.org/unzip-crx-3/-/unzip-crx-3-0.2.0.tgz -> mc-2eb0736b48037b7a.tgz
 	https://registry.npmjs.org/upath/-/upath-2.0.1.tgz -> mc-15fd6365e822a19d.tgz
@@ -3083,9 +3038,9 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/util/-/util-0.12.5.tgz -> mc-30d9e838766fce68.tgz
 	https://registry.npmjs.org/utila/-/utila-0.4.0.tgz -> mc-a34c6409c8aaf54d.tgz
 	https://registry.npmjs.org/utils-merge/-/utils-merge-1.0.1.tgz -> mc-9c54cdb241005f90.tgz
+	https://registry.npmjs.org/uuid/-/uuid-11.1.1.tgz -> mc-fb34f5c6d60e4d0a.tgz
 	https://registry.npmjs.org/uuid/-/uuid-3.4.0.tgz -> mc-07fb8243701f8f0e.tgz
 	https://registry.npmjs.org/uuid/-/uuid-8.3.2.tgz -> mc-4a5f97d0ae56bb22.tgz
-	https://registry.npmjs.org/uuid/-/uuid-9.0.1.tgz -> mc-962eb4b5e5daa1a2.tgz
 	https://registry.npmjs.org/uvu/-/uvu-0.5.6.tgz -> mc-737a83a9df752f07.tgz
 	https://registry.npmjs.org/v8-compile-cache-lib/-/v8-compile-cache-lib-3.0.1.tgz -> mc-1bf4ecb627f4a452.tgz
 	https://registry.npmjs.org/validate-npm-package-license/-/validate-npm-package-license-3.0.4.tgz -> mc-b59e37abaa74ad5f.tgz
@@ -3115,8 +3070,7 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/ware/-/ware-1.3.0.tgz -> mc-0f7bbafec8fc47cf.tgz
 	https://registry.npmjs.org/warning/-/warning-4.0.3.tgz -> mc-4c4e5d196a61cb95.tgz
 	https://registry.npmjs.org/wasm-feature-detect/-/wasm-feature-detect-1.8.0.tgz -> mc-e156ce7cb7adeee8.tgz
-	https://registry.npmjs.org/watchpack/-/watchpack-2.4.2.tgz -> mc-e6371a33425dfdb3.tgz
-	https://registry.npmjs.org/watchpack/-/watchpack-2.4.4.tgz -> mc-9978696c182130b1.tgz
+	https://registry.npmjs.org/watchpack/-/watchpack-2.6.3.tgz -> mc-1ac72d19c29fcb00.tgz
 	https://registry.npmjs.org/wbuf/-/wbuf-1.7.3.tgz -> mc-ce2edfd0e7d9599f.tgz
 	https://registry.npmjs.org/wcwidth/-/wcwidth-1.0.1.tgz -> mc-f5ccacd01998a413.tgz
 	https://registry.npmjs.org/web-namespaces/-/web-namespaces-2.0.1.tgz -> mc-87772f7c0876ef57.tgz
@@ -3127,23 +3081,21 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/webdriverio/-/webdriverio-9.23.3.tgz -> mc-8a48f18a08fa0635.tgz
 	https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-3.0.1.tgz -> mc-b00d1c16c2f4ddd1.tgz
 	https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-7.0.0.tgz -> mc-27d5d0e741c1fe79.tgz
-	https://registry.npmjs.org/webpack-bundle-analyzer/-/webpack-bundle-analyzer-4.10.2.tgz -> mc-c31dcfb7e36a12df.tgz
+	https://registry.npmjs.org/webpack-bundle-analyzer/-/webpack-bundle-analyzer-5.4.2.tgz -> mc-1c9305d40b6f780a.tgz
 	https://registry.npmjs.org/webpack-cli/-/webpack-cli-5.1.4.tgz -> mc-4b051542653c05c9.tgz
 	https://registry.npmjs.org/webpack-dev-middleware/-/webpack-dev-middleware-5.3.4.tgz -> mc-3d8b2f9c040538a1.tgz
 	https://registry.npmjs.org/webpack-dev-server/-/webpack-dev-server-4.15.2.tgz -> mc-7995ef19fbbb08fd.tgz
 	https://registry.npmjs.org/webpack-merge/-/webpack-merge-5.10.0.tgz -> mc-89ed1c4c5e16b910.tgz
-	https://registry.npmjs.org/webpack-merge/-/webpack-merge-5.9.0.tgz -> mc-76fb864d5fc1e787.tgz
-	https://registry.npmjs.org/webpack-sources/-/webpack-sources-3.2.3.tgz -> mc-152d88d863e5d755.tgz
-	https://registry.npmjs.org/webpack-sources/-/webpack-sources-3.3.3.tgz -> mc-67a87bcbd3e60080.tgz
-	https://registry.npmjs.org/webpack/-/webpack-5.102.1.tgz -> mc-19fd4e1623a5115e.tgz
-	https://registry.npmjs.org/webpack/-/webpack-5.94.0.tgz -> mc-3cc944434117a976.tgz
+	https://registry.npmjs.org/webpack-merge/-/webpack-merge-6.0.1.tgz -> mc-bc937f7867eaec1a.tgz
+	https://registry.npmjs.org/webpack-sources/-/webpack-sources-3.7.0.tgz -> mc-bdc40bcf998da41d.tgz
+	https://registry.npmjs.org/webpack-virtual-modules/-/webpack-virtual-modules-0.6.2.tgz -> mc-f668470a677d4afc.tgz
+	https://registry.npmjs.org/webpack/-/webpack-5.112.2.tgz -> mc-871c9399203be9b9.tgz
 	https://registry.npmjs.org/websocket-driver/-/websocket-driver-0.7.4.tgz -> mc-36f56b6b7d8288b3.tgz
 	https://registry.npmjs.org/websocket-extensions/-/websocket-extensions-0.1.4.tgz -> mc-e7746df9a9bb6b15.tgz
 	https://registry.npmjs.org/whatwg-encoding/-/whatwg-encoding-3.1.1.tgz -> mc-ff782e218ba58aa9.tgz
 	https://registry.npmjs.org/whatwg-mimetype/-/whatwg-mimetype-4.0.0.tgz -> mc-38fd02b81718a42d.tgz
 	https://registry.npmjs.org/whatwg-url/-/whatwg-url-11.0.0.tgz -> mc-a494fc1ca98eed23.tgz
 	https://registry.npmjs.org/whatwg-url/-/whatwg-url-14.0.0.tgz -> mc-4b162c9802d23408.tgz
-	https://registry.npmjs.org/whatwg-url/-/whatwg-url-14.2.0.tgz -> mc-053dcca91f4c5e50.tgz
 	https://registry.npmjs.org/whatwg-url/-/whatwg-url-5.0.0.tgz -> mc-f472a0a57f5eb0af.tgz
 	https://registry.npmjs.org/which-boxed-primitive/-/which-boxed-primitive-1.1.1.tgz -> mc-8303e7905cdb50de.tgz
 	https://registry.npmjs.org/which-builtin-type/-/which-builtin-type-1.2.1.tgz -> mc-8fb567ff6e1b5ca4.tgz
@@ -3161,7 +3113,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/which/-/which-6.0.1.tgz -> mc-c08cb19ed428128e.tgz
 	https://registry.npmjs.org/why-is-node-running/-/why-is-node-running-2.3.0.tgz -> mc-6aade581bf027ed9.tgz
 	https://registry.npmjs.org/wide-align/-/wide-align-1.1.5.tgz -> mc-088850461d4556b1.tgz
-	https://registry.npmjs.org/widest-line/-/widest-line-5.0.0.tgz -> mc-bf39540e1905eb13.tgz
 	https://registry.npmjs.org/wildcard/-/wildcard-2.0.1.tgz -> mc-b62e541ed86b00ff.tgz
 	https://registry.npmjs.org/win-export-certificate-and-key/-/win-export-certificate-and-key-3.0.2.tgz -> mc-a1a87f6d19533d4d.tgz
 	https://registry.npmjs.org/window-size/-/window-size-0.2.0.tgz -> mc-ad1141ef8b856d4b.tgz
@@ -3181,10 +3132,12 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/write-file-atomic/-/write-file-atomic-5.0.0.tgz -> mc-8d66ec434c91e834.tgz
 	https://registry.npmjs.org/write-file-atomic/-/write-file-atomic-5.0.1.tgz -> mc-ed3affc30509c9cd.tgz
 	https://registry.npmjs.org/write-file-atomic/-/write-file-atomic-6.0.0.tgz -> mc-45634836cb9a28c3.tgz
-	https://registry.npmjs.org/ws/-/ws-7.5.10.tgz -> mc-50a188b4ecfad0d5.tgz
 	https://registry.npmjs.org/ws/-/ws-8.18.0.tgz -> mc-e84a92303fcb496e.tgz
+	https://registry.npmjs.org/ws/-/ws-8.22.2.tgz -> mc-815259f5eb11e6b2.tgz
+	https://registry.npmjs.org/wsl-utils/-/wsl-utils-1.0.1.tgz -> mc-f09bd49888c8b8a2.tgz
 	https://registry.npmjs.org/xhr/-/xhr-2.6.0.tgz -> mc-2edc57e26d9b0116.tgz
 	https://registry.npmjs.org/xml-name-validator/-/xml-name-validator-5.0.0.tgz -> mc-95934bf610f85e57.tgz
+	https://registry.npmjs.org/xml-naming/-/xml-naming-0.3.0.tgz -> mc-a47eff42894b1b10.tgz
 	https://registry.npmjs.org/xmlbuilder/-/xmlbuilder-15.1.1.tgz -> mc-0a3f4fbb953592c4.tgz
 	https://registry.npmjs.org/xmlchars/-/xmlchars-2.2.0.tgz -> mc-f4abd4ccdd3dc378.tgz
 	https://registry.npmjs.org/xtend/-/xtend-2.1.2.tgz -> mc-f4e14c98bdd17f2c.tgz
@@ -3199,8 +3152,8 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/yallist/-/yallist-4.0.0.tgz -> mc-189c4835377bb241.tgz
 	https://registry.npmjs.org/yallist/-/yallist-5.0.0.tgz -> mc-5ef673a61373df71.tgz
 	https://registry.npmjs.org/yaml/-/yaml-1.10.2.tgz -> mc-2d7af2a79feb8fb1.tgz
-	https://registry.npmjs.org/yaml/-/yaml-2.8.3.tgz -> mc-7f982dbe5ea0c054.tgz
 	https://registry.npmjs.org/yaml/-/yaml-2.9.0.tgz -> mc-4a0ec57d30623e92.tgz
+	https://registry.npmjs.org/yaml/-/yaml-2.9.1.tgz -> mc-ada61bb3927cfaf3.tgz
 	https://registry.npmjs.org/yargs-parser/-/yargs-parser-13.1.2.tgz -> mc-126393fb868aa830.tgz
 	https://registry.npmjs.org/yargs-parser/-/yargs-parser-18.1.3.tgz -> mc-de9ff51eb842e8ef.tgz
 	https://registry.npmjs.org/yargs-parser/-/yargs-parser-2.4.1.tgz -> mc-ac0e2dc38c4c92c8.tgz
@@ -3212,10 +3165,11 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/yargs/-/yargs-15.4.1.tgz -> mc-8285780e6b8fdb28.tgz
 	https://registry.npmjs.org/yargs/-/yargs-16.2.0.tgz -> mc-9d1c7738b4573b49.tgz
 	https://registry.npmjs.org/yargs/-/yargs-17.7.2.tgz -> mc-57421eda1c306d3c.tgz
-	https://registry.npmjs.org/yargs/-/yargs-18.1.0.tgz -> mc-a5d7bf98a80ebf2a.tgz
+	https://registry.npmjs.org/yargs/-/yargs-17.7.3.tgz -> mc-c8d700e933dd4d99.tgz
 	https://registry.npmjs.org/yargs/-/yargs-18.2.0.tgz -> mc-0a2f636b04255b5d.tgz
 	https://registry.npmjs.org/yargs/-/yargs-4.8.1.tgz -> mc-08e7d0fa3d448c23.tgz
 	https://registry.npmjs.org/yauzl/-/yauzl-2.10.0.tgz -> mc-df8328d0c6fdab9e.tgz
+	https://registry.npmjs.org/yauzl/-/yauzl-3.4.0.tgz -> mc-36a79cc676609b45.tgz
 	https://registry.npmjs.org/yn/-/yn-3.1.1.tgz -> mc-024f6556ddfde5b2.tgz
 	https://registry.npmjs.org/yocto-queue/-/yocto-queue-0.1.0.tgz -> mc-46d09f78e9797b7c.tgz
 	https://registry.npmjs.org/yocto-queue/-/yocto-queue-1.2.2.tgz -> mc-ada9b9152badc229.tgz
@@ -3228,8 +3182,6 @@ MONGODB_COMPASS_NPM_SRC_URI="
 	https://registry.npmjs.org/zod-to-json-schema/-/zod-to-json-schema-3.25.1.tgz -> mc-25325dc0776f30ff.tgz
 	https://registry.npmjs.org/zod-validation-error/-/zod-validation-error-4.0.2.tgz -> mc-5556171a30f6ba9d.tgz
 	https://registry.npmjs.org/zod/-/zod-3.23.8.tgz -> mc-65930ff0b67ff0c3.tgz
-	https://registry.npmjs.org/zod/-/zod-3.25.76.tgz -> mc-9ff8e7a647d4ed12.tgz
-	https://registry.npmjs.org/zod/-/zod-4.3.6.tgz -> mc-c3a5628fbb4a31c1.tgz
 	https://registry.npmjs.org/zod/-/zod-4.6.7.tgz -> mc-003fa70f1150efb1.tgz
 	https://registry.npmjs.org/zustand/-/zustand-4.5.7.tgz -> mc-2dcb0239342ec394.tgz
 	https://registry.npmjs.org/zwitch/-/zwitch-2.0.4.tgz -> mc-2c263de31c3bdeee.tgz
