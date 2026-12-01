@@ -26,7 +26,8 @@ S="${WORKDIR}/kirocli"
 # specific Gentoo license entry exists for this; the download URLs are plain
 # public HTTPS URLs requiring no authentication, but redistribution/mirroring
 # rights are not granted.
-LICENSE="all-rights-reserved"
+# The publisher also lists the embedded Bun, WebKit and tinycc licenses.
+LICENSE="all-rights-reserved MIT LGPL-2 LGPL-2.1"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 REQUIRED_USE="elibc_glibc"

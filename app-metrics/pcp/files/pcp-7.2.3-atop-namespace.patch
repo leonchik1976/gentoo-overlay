@@ -21,8 +21,8 @@
  [Unit]
  Description=PCP atop advanced performance monitor
  Documentation=man:pcp-atop(1)
--BindsTo=atop-daily.timer
-+BindsTo=pcp-atop-daily.timer
+-Wants=atop-daily.timer
++Wants=pcp-atop-daily.timer
  
  [Service]
  Type=simple
@@ -34,7 +34,7 @@
 +Also=pcp-atop-daily.timer
 --- a/src/pcp/atop/atop-daily.service
 +++ b/src/pcp/atop/atop-daily.service
-@@ -5,7 +5,7 @@
+@@ -5,9 +5,9 @@
  [Service]
  Type=oneshot
  # restart seals yesterday's archive (pmiEnd on stop), then ExecStartPre
@@ -42,19 +42,10 @@
 +# in pcp-atop.service atomically renames prior-day files, forks background
  # compression and culls old archives before recording resumes on the new
  # date-stamped archive.  Compression runs in parallel with recording.
--ExecStart=/bin/sh -c 'systemctl restart atop.service'
-+ExecStart=/bin/sh -c 'systemctl restart pcp-atop.service'
---- a/src/pcp/atop/atop-daily.timer
-+++ b/src/pcp/atop/atop-daily.timer
-@@ -1,7 +1,7 @@
- [Unit]
- Description=Daily atop archive maintenance
- Documentation=man:pcp-atop(1)
--BindsTo=atop.service
-+BindsTo=pcp-atop.service
- 
- [Timer]
- OnCalendar=daily
+ # Use try-restart so a service stopped by the administrator stays stopped;
+ # the timer deliberately outlives the service (Wants, not BindsTo).
+-ExecStart=/bin/sh -c 'systemctl try-restart atop.service'
++ExecStart=/bin/sh -c 'systemctl try-restart pcp-atop.service'
 --- a/src/pcp/atop/atop.conf
 +++ b/src/pcp/atop/atop.conf
 @@ -1,6 +1,6 @@
@@ -133,21 +124,28 @@
  archive files.
 --- a/qa/2007
 +++ b/qa/2007
-@@ -14,7 +14,7 @@
+@@ -14,8 +14,8 @@
  . ./common.check
  
  [ -f $PCP_BINADM_DIR/pcp-atop ] || _notrun "pcp-atop not installed"
 -[ -f $PCP_SYSTEMDUNIT_DIR/atop.service ] || _notrun "atop.service not found"
+-[ -f $PCP_SYSTEMDUNIT_DIR/atop-daily.timer ] || _notrun "atop-daily.timer not found"
 +[ -f $PCP_SYSTEMDUNIT_DIR/pcp-atop.service ] || _notrun "pcp-atop.service not found"
++[ -f $PCP_SYSTEMDUNIT_DIR/pcp-atop-daily.timer ] || _notrun "pcp-atop-daily.timer not found"
  [ "$PCPQA_SYSTEMD" = yes ] || _notrun "systemctl not installed or not active"
  
  pmda=$PCP_PMDAS_DIR/pmimport/pmda_pmimport.$DSO_SUFFIX
-@@ -22,16 +22,16 @@
+@@ -23,26 +23,26 @@
  
  # remember whether atop was already running before the test
  atop_was_active=false
 -$sudo systemctl is-active --quiet atop 2>/dev/null && atop_was_active=true
 +$sudo systemctl is-active --quiet pcp-atop 2>/dev/null && atop_was_active=true
+ 
+ # and whether the daily timer was active
+ timer_was_active=false
+-$sudo systemctl is-active --quiet atop-daily.timer 2>/dev/null && timer_was_active=true
++$sudo systemctl is-active --quiet pcp-atop-daily.timer 2>/dev/null && timer_was_active=true
  
  _cleanup()
  {
@@ -160,14 +158,24 @@
 -        $sudo systemctl stop atop 2>/dev/null
 +        $sudo systemctl stop pcp-atop 2>/dev/null
      fi
+     if $timer_was_active
+     then
+-        $sudo systemctl start atop-daily.timer 2>/dev/null
++        $sudo systemctl start pcp-atop-daily.timer 2>/dev/null
+     else
+-        $sudo systemctl stop atop-daily.timer 2>/dev/null
++        $sudo systemctl stop pcp-atop-daily.timer 2>/dev/null
+     fi
      cd $here
      $sudo rm -rf $tmp $tmp.*
-@@ -68,14 +68,14 @@
+@@ -79,15 +79,15 @@
  # real QA test starts here
  
- # ensure we start from a stopped state
+ # ensure we start from a stopped state (service and timer)
 -$sudo systemctl stop atop 2>/dev/null
+-$sudo systemctl stop atop-daily.timer 2>/dev/null
 +$sudo systemctl stop pcp-atop 2>/dev/null
++$sudo systemctl stop pcp-atop-daily.timer 2>/dev/null
  sleep 1
  
  echo "=== Before start: atop metrics not visible ==="
@@ -179,15 +187,33 @@
  
  # wait for sidecar (atop writes it in rawwrite_open)
  for i in 1 2 3 4 5 6 7 8 9 10; do
-@@ -92,7 +92,7 @@
+@@ -98,7 +98,7 @@
+ echo "=== Timer started with service ==="
+ timer_active=inactive
+ for i in 1 2 3 4 5; do
+-    timer_active=`$sudo systemctl is-active atop-daily.timer 2>/dev/null`
++    timer_active=`$sudo systemctl is-active pcp-atop-daily.timer 2>/dev/null`
+     [ "$timer_active" = active ] && break
+     sleep 1
+ done
+@@ -113,14 +113,14 @@
  grep -q "^args=.*CPU" "$sidecar" && echo "args: passed"  || echo "args: FAILED"
  
  echo "=== Stopping atop service ==="
 -$sudo systemctl stop atop
 +$sudo systemctl stop pcp-atop
  
+ echo "=== Service result after stop ==="
+-service_result=`$sudo systemctl show -p Result --value atop 2>/dev/null`
++service_result=`$sudo systemctl show -p Result --value pcp-atop 2>/dev/null`
+ echo "result: $service_result"
+ 
+ echo "=== Timer remains active after service stop ==="
+-timer_active=`$sudo systemctl is-active atop-daily.timer 2>/dev/null`
++timer_active=`$sudo systemctl is-active pcp-atop-daily.timer 2>/dev/null`
+ echo "timer: $timer_active"
+ 
  echo "=== After stop: atop metrics not visible ==="
- _pmimport_check 5 "not visible"
 --- a/src/pcp/atop/pcp-atop.1
 +++ b/src/pcp/atop/pcp-atop.1
 @@ -16,7 +16,6 @@

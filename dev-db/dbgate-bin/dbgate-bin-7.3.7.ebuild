@@ -99,7 +99,7 @@ src_prepare() {
 	local modules=resources/app.asar.unpacked/node_modules
 	local node_arch=$(usex amd64 x64 arm64)
 	local oracle_release=${modules}/oracledb/build/Release
-	local oracle_version=26.0.0
+	local oracle_version=26.1.0
 	local addon
 
 	# This release supplies SQLite prebuilds for both Linux architectures.

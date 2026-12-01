@@ -28,7 +28,7 @@ SRC_URI="
 S="${WORKDIR}"
 
 # The release combines GPL-3+ community code with commercially licensed code.
-LICENSE="GPL-3+ Beekeeper-Studio-EULA-20260702 Apache-2.0 MIT"
+LICENSE="GPL-3+ Beekeeper-Studio-EULA-20261124 Apache-2.0 MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 REQUIRED_USE="elibc_glibc"

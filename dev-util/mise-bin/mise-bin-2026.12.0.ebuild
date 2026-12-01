@@ -23,8 +23,8 @@ S="${WORKDIR}/${MY_PN}"
 
 LICENSE="MIT"
 # Licenses of crates statically linked into the release binary (derived from
-# the exact Cargo.lock at v2026.11.15; see the dev-util/mise-bin metadata for how
-# this was verified).
+# the exact Cargo.lock at v2026.12.0 and the shipped crate metadata; see
+# https://github.com/jdx/mise/blob/v2026.12.0/Cargo.lock).
 LICENSE+="
 	0BSD Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD BSD-1 BSD-2 BZIP2
 	Boost-1.0 CC0-1.0 CDLA-Permissive-2.0 GPL-2 ISC LGPL-2.1 LGPL-3 MIT-0

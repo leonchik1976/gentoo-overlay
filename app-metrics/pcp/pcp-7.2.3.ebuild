@@ -66,7 +66,7 @@ PATCHES=(
 	"${FILESDIR}/pcp-7.2.2-devmapper-vdo-probe.patch"
 	"${FILESDIR}/pcp-7.2.1-honor-without-static-probes.patch"
 	"${FILESDIR}/pcp-7.2.2-python-and-completion-metadata.patch"
-	"${FILESDIR}/pcp-7.2.2-atop-namespace.patch"
+	"${FILESDIR}/pcp-7.2.3-atop-namespace.patch"
 	"${FILESDIR}/pcp-7.2.2-pmnsunload-header-dependencies.patch"
 )
 

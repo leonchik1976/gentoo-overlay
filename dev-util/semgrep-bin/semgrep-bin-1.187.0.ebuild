@@ -16,14 +16,14 @@ HOMEPAGE="
 	https://pypi.org/project/semgrep/
 "
 
-# Exact release wheels from https://pypi.org/pypi/semgrep/1.186.0/json.
+# Exact release wheels from https://pypi.org/pypi/semgrep/1.187.0/json.
 # Supplementary archives/RPMs provide documents only; RPM binaries are ignored.
 SRC_URI="
 	amd64? (
-		https://files.pythonhosted.org/packages/fd/8c/25b9b38199d0bb5ec2fb12dbea2a7172b6cd0672a1161e2e33dbf3029cd1/semgrep-${PV}-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl
+		https://files.pythonhosted.org/packages/ba/0f/f8a047fb8275dd924b490dddfff2905fcd42881a46a707efebe0e762f1ef/semgrep-${PV}-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl
 	)
 	arm64? (
-		https://files.pythonhosted.org/packages/ef/fa/3fe2cef7a821992b0b1ac00a0d9acf3944fe2cf8ce5840ae6331e702b70a/semgrep-${PV}-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_aarch64.whl
+		https://files.pythonhosted.org/packages/3b/47/30ee6b0a2c57f11b050d4fd5ee875c54fad221891b5a7352cb10b05c1315/semgrep-${PV}-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_aarch64.whl
 	)
 	https://raw.githubusercontent.com/semgrep/semgrep/v${PV}/LICENSE
 		-> ${P}-semgrep-LICENSE

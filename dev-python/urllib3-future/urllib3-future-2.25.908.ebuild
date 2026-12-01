@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
-PYTHON_COMPAT=( python3_{12..15} )
+PYTHON_COMPAT=( python3_{12..15} python3_{14..15}t )
 
 inherit distutils-r1 pypi
 
@@ -36,9 +36,24 @@ python_compile() {
 }
 
 # The complete upstream suite requires a large integration-test stack.
-distutils_enable_tests import-check
+# pytest-import-check has no free-threaded targets in ::gentoo.
+distutils_enable_tests unittest
+BDEPEND+="
+	test? (
+		$(python_gen_cond_dep '
+			>=dev-python/pytest-7.4.4[${PYTHON_USEDEP}]
+			dev-python/pytest-import-check[${PYTHON_USEDEP}]
+		' python3_{12..15})
+	)
+"
+EPYTEST_PLUGINS=( pytest-import-check )
 
 python_test() {
+	if [[ ${EPYTHON} == *t ]]; then
+		"${EPYTHON}" -c 'import urllib3_future; import sys; assert not sys._is_gil_enabled()' || die
+		return
+	fi
+
 	local site_dir="${BUILD_DIR}/install$(python_get_sitedir)/urllib3_future"
 	local EPYTEST_IGNORE=(
 		# This optional SOCKS adapter requires the upstream socks extra.

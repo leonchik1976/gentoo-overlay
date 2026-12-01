@@ -1,9 +1,7 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
-
-inherit edo
+EAPI=9
 
 MY_PV="v${PV}"
 
@@ -34,7 +32,9 @@ src_compile() {
 	# Both the binary and the .scd doc file are raw distfiles with no
 	# recognized archive suffix, so default src_unpack skips copying them
 	# into WORKDIR (see PMS unpack()); read them straight from DISTDIR.
-	use man && edo scdoc < "${DISTDIR}/${P}.1.scd" > shfmt.1
+	if use man; then
+		scdoc < "${DISTDIR}/${P}.1.scd" > shfmt.1 || die
+	fi
 }
 
 src_install() {

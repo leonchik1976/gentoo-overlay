@@ -1,7 +1,7 @@
 --- a/Makefile.in
 +++ b/Makefile.in
-@@ -5852,8 +5852,8 @@
- 	$(V_BUNDLE) cd $(srcdir) && NODE_ENV='$(NODE_ENV)' ./build.js
+@@ -5891,7 +5891,7 @@
+ 	$(V_BUNDLE) NODE_ENV='$(NODE_ENV)' '$(srcdir)/build.js' -o '$(srcdir)'
  install-bundles:
  	cd $(srcdir)/dist; find */* -type f ! -name '*.LEGAL.txt' -a ! -path 'playground/*' -exec install -D -m 644 '{}' '$(abspath $(DESTDIR)$(datadir))/cockpit/{}' \;
 -	find $(srcdir)/dist -name '*.LEGAL.txt' -exec install --target-directory '$(abspath $(DESTDIR)$(docdir))/legal' '{}' -D -m 644 '{}'  \;
@@ -9,4 +9,3 @@
  uninstall-bundles:
  	rm -rf $(DESTDIR)$(datadir)/cockpit
  
- # Extract translate attribute, Glade style, angular-gettext HTML translations

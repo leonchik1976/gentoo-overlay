@@ -6,10 +6,12 @@ and pcp-atoprc(5). PCP no longer installs plain atop/atopsar aliases.
 PCP recording units:
   pcp-atop.service          continuous PCP archive recording
   pcp-atop-daily.timer      daily rotation schedule
-  pcp-atop-daily.service    restarts pcp-atop.service for daily rotation
+  pcp-atop-daily.service    rotates archives while pcp-atop.service is running
 
 The timer implicitly selects pcp-atop-daily.service. The recording service
-binds to and enables the timer through BindsTo= and Also=.
+starts the timer through Wants= and enables it through Also=. The timer
+stays active after the recording service stops. Its daily job uses
+try-restart so a stopped recording service stays stopped.
 Configuration remains /etc/pcp/sysconfig/atop. Archives default to
 /var/log/pcp/pmimport/atop. The maintenance helper remains
 /usr/libexec/pcp/bin/atop-daily; see atop-daily(1).

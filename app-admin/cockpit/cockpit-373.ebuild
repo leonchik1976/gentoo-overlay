@@ -79,7 +79,7 @@ BDEPEND="
 	)
 "
 
-PATCHES=( "${FILESDIR}/cockpit-368-install-legal-files-once.patch" )
+PATCHES=( "${FILESDIR}/${P}-install-legal-files-once.patch" )
 
 pkg_setup() {
 	python-single-r1_pkg_setup
