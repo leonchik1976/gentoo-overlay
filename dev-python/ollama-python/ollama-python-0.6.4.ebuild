@@ -25,7 +25,7 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
-	dev-python/httpx[${PYTHON_USEDEP}]
+	>=dev-python/httpx-0.27[${PYTHON_USEDEP}]
 	>=dev-python/pydantic-2.9[${PYTHON_USEDEP}]
 "
 BDEPEND+="
