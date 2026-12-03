@@ -6,11 +6,6 @@
 # https://bugs.gentoo.org/962880
 net-misc/ntp
 
-# Leonid Kopylov <leonchik1976@gmail.com> (2026-10-25)
-# Maintain ca-bundle and its Gentoo autoloader integration locally.
-dev-php/ca-bundle
-dev-php/fedora-autoloader
-
 # Leonid Kopylov <leonchik1976@gmail.com> (2026-10-28)
 # Maintain Fluentd locally with newer Ruby targets.
 app-admin/fluentd
