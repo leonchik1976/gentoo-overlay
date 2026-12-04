@@ -1,0 +1,4 @@
+#!/bin/bash
+export GROK_AUTO_UPDATE=false GROK_DISABLE_AUTOUPDATER=1 GROK_INSTALLER=portage
+launcher=$(readlink -f -- "$0") || exit 1
+exec -a "${0##*/}" "${launcher%/*}/../libexec/grok-build-bin/agent-host" "$@"
