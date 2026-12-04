@@ -9,9 +9,9 @@ CHROMIUM_LANGS="af am ar bg bn ca cs da de el en-GB es es-419 et fa fi fil fr gu
 
 inherit chromium-2 desktop pax-utils unpacker xdg optfeature shell-completion
 
-BUILD_ID="3eb8c13390837371c7c2f2013dc57fdbc802c753"
-DESCRIPTION="Cursor App - AI-first coding environment"
-HOMEPAGE="https://www.cursor.com/"
+BUILD_ID="d3b7354f6e7809088c6623719f50cfbdf33a048f"
+DESCRIPTION="Grok Build desktop IDE and coding agent"
+HOMEPAGE="https://grok.com/product/build https://cursor.com/download"
 SRC_URI="
 	amd64? (
 		https://downloads.cursor.com/production/${BUILD_ID}/linux/x64/deb/amd64/deb/cursor_${PV}_amd64.deb
@@ -95,7 +95,7 @@ src_install() {
 
 	fperms 4711 /opt/cursor/chrome-sandbox
 	pax-mark m "${ED}/opt/cursor/cursor"
-	dosym ../cursor/bin/cursor /opt/bin/cursor
+	dosym ../cursor/bin/grok-build /opt/bin/grok-build
 
 	local EXEC_EXTRA_FLAGS=()
 	if use wayland; then
@@ -105,12 +105,12 @@ src_install() {
 		EXEC_EXTRA_FLAGS+=( "--use-gl=egl" )
 	fi
 
-	sed -e "s|^Exec=/.*/cursor|Exec=cursor ${EXEC_EXTRA_FLAGS[*]}|" \
+	sed -e "s|^Exec=/usr/share/cursor/cursor|Exec=/opt/cursor/cursor ${EXEC_EXTRA_FLAGS[*]}|" \
 		-e "s|^Icon=.*|Icon=cursor|" \
 		usr/share/applications/cursor.desktop >"${T}/cursor.desktop" || die
 	domenu "${T}/cursor.desktop"
 
-	sed -e "s|^Exec=/.*/cursor|Exec=cursor ${EXEC_EXTRA_FLAGS[*]}|" \
+	sed -e "s|^Exec=/usr/share/cursor/cursor|Exec=/opt/cursor/cursor ${EXEC_EXTRA_FLAGS[*]}|" \
 		-e "s|^Icon=.*|Icon=cursor|" \
 		usr/share/applications/cursor-url-handler.desktop >"${T}/cursor-url-handler.desktop" || die
 	domenu "${T}/cursor-url-handler.desktop"
@@ -123,8 +123,8 @@ src_install() {
 	insinto /usr/share/mime/packages
 	doins usr/share/mime/packages/cursor-workspace.xml
 
-	newbashcomp usr/share/bash-completion/completions/cursor cursor
-	newzshcomp usr/share/zsh/vendor-completions/_cursor _cursor
+	newbashcomp usr/share/bash-completion/completions/grok-build grok-build
+	newzshcomp usr/share/zsh/vendor-completions/_grok-build _grok-build
 }
 
 pkg_postinst() {

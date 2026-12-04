@@ -6,12 +6,12 @@
 		<name>Leonid Kopylov</name>
 	</maintainer>
 	<longdescription lang="en">
-		Cursor is an AI-powered code editor based on Visual Studio Code. It
+		Grok Build is an AI-powered code editor based on Visual Studio Code. It
 		provides code completion, natural-language editing, and agent-based
 		workflows with project-aware context.
 	</longdescription>
 	<upstream>
-		<doc>https://docs.cursor.com/</doc>
+		<doc>https://docs.grok.com/build/agents-window/get-started/quickstart</doc>
 		<remote-id type="github">cursor/cursor</remote-id>
 	</upstream>
 </pkgmetadata>
