@@ -30,12 +30,10 @@ RDEPEND="
 "
 BDEPEND+="
 	dev-python/hatch-vcs[${PYTHON_USEDEP}]
-	test? (
-		dev-python/pytest-httpserver[${PYTHON_USEDEP}]
-	)
 "
 
-EPYTEST_PLUGINS=( anyio )
+EPYTEST_PLUGINS=( anyio pytest-httpserver )
+EPYTEST_IGNORE=( examples )
 distutils_enable_tests pytest
 
 export SETUPTOOLS_SCM_PRETEND_VERSION=${PV}

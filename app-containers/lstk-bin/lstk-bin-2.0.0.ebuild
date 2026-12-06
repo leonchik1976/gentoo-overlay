@@ -23,7 +23,8 @@ LICENSE="Apache-2.0 BSD BSD-2 MIT MPL-2.0 Unicode-DFS-2016"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-RESTRICT="strip"
+# The upstream archives include proprietary LocalStack extensions.
+RESTRICT="mirror strip"
 QA_PREBUILT="usr/bin/lstk"
 
 src_install() {
@@ -34,6 +35,7 @@ src_install() {
 	newzshcomp completions/lstk.zsh _lstk
 
 	doman manpages/*.1
+	dodoc LICENSE THIRD_PARTY_NOTICES.txt
 }
 
 pkg_postinst() {
