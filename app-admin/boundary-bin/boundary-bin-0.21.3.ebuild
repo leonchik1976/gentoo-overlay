@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit systemd
+inherit systemd verify-sig
 
 MY_PN="boundary"
 
@@ -17,6 +17,10 @@ SRC_URI="
 	arm64? (
 		https://releases.hashicorp.com/boundary/${PV}/${MY_PN}_${PV}_linux_arm64.zip
 			-> ${P}-arm64.zip
+	)
+	verify-sig? (
+		https://releases.hashicorp.com/boundary/${PV}/${MY_PN}_${PV}_SHA256SUMS
+		https://releases.hashicorp.com/boundary/${PV}/${MY_PN}_${PV}_SHA256SUMS.sig
 	)
 "
 S="${WORKDIR}"
@@ -59,9 +63,29 @@ ACCT_DEPEND="
 	acct-user/boundary
 "
 RDEPEND="${ACCT_DEPEND}"
-BDEPEND="app-arch/unzip"
+BDEPEND+="
+	app-arch/unzip
+	verify-sig? ( sec-keys/openpgp-keys-hashicorp )
+"
+VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/hashicorp.asc
 
 QA_PREBUILT="usr/bin/boundary"
+
+src_unpack() {
+	if use verify-sig; then
+		local checksums="${DISTDIR}/${MY_PN}_${PV}_SHA256SUMS"
+		local upstream_zip="${MY_PN}_${PV}_linux_${ARCH}.zip"
+		verify-sig_verify_detached "${checksums}" "${checksums}.sig"
+
+		# The signed list uses the upstream filename.
+		cd "${T}" || die
+		ln -s "${DISTDIR}/${P}-${ARCH}.zip" "${upstream_zip}" || die
+		verify-sig_verify_unsigned_checksums "${checksums}" sha256 "${upstream_zip}"
+		cd "${WORKDIR}" || die
+	fi
+
+	default
+}
 
 src_install() {
 	dobin boundary

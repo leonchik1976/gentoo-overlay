@@ -20,11 +20,18 @@ EAPI=8
 # use better than python-single-r1's "exactly one" model.
 PYTHON_COMPAT=( python3_12 python3_13 )
 
-inherit python-r1 systemd
+inherit python-r1 systemd verify-sig
 
 DESCRIPTION="Highly scalable, eventually consistent, distributed NoSQL database"
 HOMEPAGE="https://cassandra.apache.org/"
-SRC_URI="https://downloads.apache.org/cassandra/${PV}/apache-${PN%-bin}-${PV}-bin.tar.gz -> ${P}.tar.gz"
+MY_DISTFILE="apache-${PN%-bin}-${PV}-bin.tar.gz"
+SRC_URI="
+	https://downloads.apache.org/cassandra/${PV}/${MY_DISTFILE} -> ${P}.tar.gz
+	verify-sig? (
+		https://archive.apache.org/dist/cassandra/${PV}/${MY_DISTFILE}.asc
+			-> ${P}.tar.gz.asc
+	)
+"
 
 S="${WORKDIR}/apache-cassandra-${PV}"
 
@@ -79,6 +86,9 @@ RDEPEND="
 	${PYTHON_DEPS}
 	|| ( virtual/jre:17 virtual/jre:11 )
 "
+BDEPEND+=" verify-sig? ( sec-keys/openpgp-keys-apache-cassandra )"
+VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/apache-cassandra.asc
+
 # pkgcheck's RequiredUseDefaults finding for this is expected and
 # accepted: the current profile tree's own PYTHON_TARGETS default
 # (base/make.defaults: "python3_14", confirmed directly) is exactly
