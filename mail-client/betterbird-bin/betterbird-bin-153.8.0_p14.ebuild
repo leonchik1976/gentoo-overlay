@@ -7,7 +7,7 @@ inherit desktop xdg
 
 DESCRIPTION="Betterbird is a fine-tuned version of Mozilla Thunderbird"
 HOMEPAGE="https://github.com/Betterbird/thunderbird-patches/ https://betterbird.eu/"
-SRC_URI="https://www.betterbird.eu/downloads/LinuxArchive/betterbird-153-linux-aarch64-built-with-glibc-2_36/betterbird-${PV%_p*}esr-bb${PV##*_p}.en-US.linux-aarch64.tar.xz"
+SRC_URI="https://www.betterbird.eu/downloads/LinuxArchive/betterbird-153-linux-aarch64-built-with-glibc-2_36/betterbird-${PV%_p*}esr-bb${PV##*_p}-p2.en-US.linux-aarch64.tar.xz"
 
 S="${WORKDIR}"
 # Bundled about:license identifies the MPL application and GPL/LGPL code.
