@@ -1,0 +1,137 @@
+--- a/google/genai/tests/client/test_retries.py
++++ b/google/genai/tests/client/test_retries.py
+@@ -17,7 +17,6 @@
+
+ import asyncio
+ from collections.abc import Sequence
+-import datetime
+ from unittest import mock
+ import pytest
+
+@@ -87,6 +86,18 @@
+   assert args['reraise']
+
+
++def _assert_wait_delays(wait, jitter, delays):
++  # Use the upper end of the jitter interval to check both jitter and capping.
++  with mock.patch(
++      'tenacity.wait.random.uniform', side_effect=lambda low, high: high
++  ) as uniform:
++    for attempt, delay in delays:
++      state = tenacity.RetryCallState(tenacity.Retrying(), None, (), {})
++      state.attempt_number = attempt
++      assert wait(state) == pytest.approx(delay)
++    assert uniform.call_args_list == [mock.call(0, jitter)] * len(delays)
++
++
+ def test_retry_args_enabled_with_defaults():
+   # Empty options means use the default values whereas None means no retries.
+   args = api_client.retry_args(types.HttpRetryOptions())
+@@ -101,11 +112,7 @@
+
+   assert args['stop'].max_attempt_number == 5
+
+-  wait = args['wait']
+-  assert wait.exp_base == 2
+-  assert getattr(wait, 'multiplier', getattr(wait, 'initial', None)) == 1
+-  assert wait.jitter == 1
+-  assert wait.max == 60
++  _assert_wait_delays(args['wait'], 1, [(1, 2), (2, 3), (3, 5), (7, 60)])
+
+   retry = args['retry']
+   for code in _RETRIED_CODES:
+@@ -127,28 +134,18 @@
+
+
+ def test_retry_wait():
+-  timestamps = []
+-
+   def fn():
+-    now = datetime.datetime.now()
+-    timestamps.append(now)
+-    raise errors.APIError.raise_for_response(_httpx_response(429))
+-
+-  retrying = tenacity.Retrying(
+-      **api_client.retry_args(types.HttpRetryOptions())
+-  )
+-
+-  try:
+-    retrying(fn)
+-    assert False, 'Expected APIError to be raised.'
+-  except errors.APIError:
+-    pass
+-
+-  assert len(timestamps) == 5
+-  assert timestamps[1] - timestamps[0] >= datetime.timedelta(seconds=1)
+-  assert timestamps[2] - timestamps[1] >= datetime.timedelta(seconds=2)
+-  assert timestamps[3] - timestamps[2] >= datetime.timedelta(seconds=4)
+-  assert timestamps[4] - timestamps[3] >= datetime.timedelta(seconds=8)
++    errors.APIError.raise_for_response(_httpx_response(429))
++
++  sleep = mock.Mock()
++  with mock.patch('tenacity.wait.random.uniform', return_value=0):
++    retrying = tenacity.Retrying(
++        sleep=sleep, **api_client.retry_args(types.HttpRetryOptions())
++    )
++    with pytest.raises(errors.APIError):
++      retrying(fn)
++
++  assert sleep.call_args_list == [mock.call(delay) for delay in (1, 2, 4, 8)]
+
+
+ def test_retry_args_enabled_with_custom_values_are_not_overridden():
+@@ -163,11 +160,7 @@
+   retry_args = api_client.retry_args(options)
+   assert retry_args['stop'].max_attempt_number == 10
+
+-  wait = retry_args['wait']
+-  assert getattr(wait, 'multiplier', getattr(wait, 'initial', None)) == 10
+-  assert wait.max == 100
+-  assert wait.exp_base == 1.5
+-  assert wait.jitter == 0.5
++  _assert_wait_delays(retry_args['wait'], 0.5, [(1, 10.5), (3, 23), (8, 100)])
+
+   retry = retry_args['retry']
+   for code in [408, 429]:
+@@ -189,16 +182,13 @@
+ def test_retry_args_explicit_zero_values_are_not_overridden():
+   # A field set to 0.0 is specified, so it must reach tenacity instead of
+   # falling back to the default.
+-  options = types.HttpRetryOptions(
+-      initial_delay=0.0, max_delay=0.0, exp_base=0.0, jitter=0.0
+-  )
+-
+-  wait = api_client.retry_args(options)['wait']
+-
+-  assert wait.jitter == 0.0
+-  assert getattr(wait, 'multiplier', getattr(wait, 'initial', None)) == 0.0
+-  assert wait.max == 0.0
+-  assert wait.exp_base == 0.0
++  # Check these separately so a zero cap cannot hide a nonzero initial delay.
++  initial = types.HttpRetryOptions(initial_delay=0.0, jitter=0.0)
++  _assert_wait_delays(api_client.retry_args(initial)['wait'], 0, [(1, 0), (2, 0)])
++  exponent = types.HttpRetryOptions(exp_base=0.0, jitter=0.0)
++  _assert_wait_delays(api_client.retry_args(exponent)['wait'], 0, [(1, 1), (2, 0)])
++  cap = types.HttpRetryOptions(max_delay=0.0)
++  _assert_wait_delays(api_client.retry_args(cap)['wait'], 1, [(1, 0), (2, 0)])
+
+
+ def test_retry_args_retries_httpx_transport_errors():
+@@ -1505,6 +1495,9 @@
+     # Force the mTLS path to be active for this test
+     with mock.patch(
+         'google.auth.transport.mtls.should_use_client_cert', return_value=True
++    ), mock.patch(
++        'google.auth.transport.mtls.has_default_client_cert_source',
++        return_value=True,
+     ):
+       with _patch_auth_default():
+         try:
+@@ -1514,6 +1507,6 @@
+           assert False, 'Expected APIError to be raised.'
+         except errors.APIError as e:
+           assert e.code == 504
+-        mock_request.assert_called()
++        assert mock_request.await_count == 2
+
+   asyncio.run(run())
