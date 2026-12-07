@@ -43,7 +43,7 @@ BDEPEND="${BDEPEND}
 		>=dev-python/flask-2.2[${PYTHON_USEDEP}]
 		>=dev-python/freezegun-1.5.1[${PYTHON_USEDEP}]
 		>=dev-python/httpx2-2.13.1[${PYTHON_USEDEP}]
-		>=dev-python/jsonschema-4.0[${PYTHON_USEDEP}]
+		>=dev-python/jsonschema-4.18.0[${PYTHON_USEDEP}]
 		>=dev-python/mcp-1.28.1[${PYTHON_USEDEP}]
 		<dev-python/mcp-2[${PYTHON_USEDEP}]
 		dev-python/mock[${PYTHON_USEDEP}]
@@ -88,8 +88,7 @@ EPYTEST_PLUGINS=( pytest-asyncio pytest-bdd )
 distutils_enable_tests pytest
 
 PATCHES=(
-	"${FILESDIR}/posthog-7.64.0-setup-license.patch"
-	"${FILESDIR}/posthog-8.0.1-httpx2.patch"
+	"${FILESDIR}/posthog-8.14.0-httpx2.patch"
 )
 
 python_test() {

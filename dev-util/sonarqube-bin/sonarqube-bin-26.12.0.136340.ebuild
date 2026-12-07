@@ -52,7 +52,6 @@ src_prepare() {
 
 	rm -r \
 		elasticsearch/lib/platform/darwin-aarch64 \
-		elasticsearch/lib/platform/darwin-x64 \
 		elasticsearch/lib/platform/windows-x64 || die
 	case ${ARCH} in
 		amd64)

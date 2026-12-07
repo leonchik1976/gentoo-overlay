@@ -129,8 +129,8 @@ SRC_URI="
 		-> snipe-it-dep-league-uri-46bebca3919cc2dd.zip
 	https://codeload.github.com/thephpleague/uri-interfaces/legacy.zip/ea66240cff4ae9a56ce85d577a04d038b771e51c
 		-> snipe-it-dep-league-uri-interfaces-d9e438cac6226631.zip
-	https://codeload.github.com/livewire/livewire/legacy.zip/8d7f8fc6138274a2f3384c9db354ca012215a259
-		-> snipe-it-dep-livewire-livewire-0e0a778b46c40886.zip
+	https://codeload.github.com/livewire/livewire/legacy.zip/53f6c77b796cd7eb310300875afa877cfdf86bf5
+		-> snipe-it-dep-livewire-livewire-37eb3af7a2174d12.zip
 	https://codeload.github.com/Masterminds/html5-php/legacy.zip/fcf91eb64359852f00d921887b219479b4f21251
 		-> snipe-it-dep-masterminds-html5-7ffa23d15e5f21c8.zip
 	https://codeload.github.com/Seldaek/monolog/legacy.zip/1f5f55bb4a9a230ff6d8a4ceccea31d10b0142ac

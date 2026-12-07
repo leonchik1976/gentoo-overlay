@@ -59,7 +59,6 @@ RDEPEND="
 	sys-apps/util-linux
 	sys-devel/gcc:*
 	>=sys-libs/glibc-2.28
-	sys-libs/libxcrypt:0/1[compat]
 	sys-libs/ncurses:0/6[tinfo]
 	virtual/libudev:0/1
 	virtual/zlib:0/1
