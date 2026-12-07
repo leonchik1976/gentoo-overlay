@@ -600,16 +600,16 @@ declare -A GIT_CRATES=(
 RUST_MIN_VER="1.97.1"
 YARN_VERSION="4.11.0"
 
-inherit anki-npm-deps-26.09.4 cargo desktop distutils-r1 edo greadme multiprocessing ninja-utils \
+inherit anki-npm-deps-26.09.5 cargo desktop distutils-r1 edo greadme multiprocessing ninja-utils \
 	optfeature toolchain-funcs xdg-utils
 
 DESCRIPTION="Smart spaced repetition flashcard program"
 HOMEPAGE="https://apps.ankiweb.net/"
 
 declare -A COMMITS=(
-	[anki]="29bb700b951e3f0c0cb69b77c0180fc1fe33e6ba"
-	[ftl-core]="49925703d0e1c2328cae2b7f7ade286ed147976d"
-	[ftl-desktop]="8a58eb9663b6f78528198a1be9a72a4896ec2c83"
+	[anki]="c2d0ab093763cc00321732deca7725adb645b832"
+	[ftl-core]="b59e72c0362d39e16d7dd73dc96f060a8794f33d"
+	[ftl-desktop]="1ad6444c42ca022fbf848c667c995b96a5148fa7"
 )
 SRC_URI="${CARGO_CRATE_URIS}
 	https://github.com/ankitects/anki/archive/refs/tags/${PV}.tar.gz -> ${P}.gh.tar.gz
@@ -669,7 +669,6 @@ GUI_RDEPEND="
 		dev-python/flask[${PYTHON_USEDEP}]
 		>=dev-python/truststore-0.10.4[${PYTHON_USEDEP}]
 		dev-python/packaging[${PYTHON_USEDEP}]
-		dev-python/orjson[${PYTHON_USEDEP}]
 		dev-python/pysocks[${PYTHON_USEDEP}]
 		dev-python/typing-extensions[${PYTHON_USEDEP}]
 		dev-python/jsonschema[${PYTHON_USEDEP}]
@@ -716,13 +715,14 @@ BDEPEND+="
 	)
 "
 
-EPYTEST_PLUGINS=()
+EPYTEST_PLUGINS=( pytest-mock )
 # These exercise upstream's standalone installer, bundled uv and pinned
 # Python 3.13 support archives; Gentoo installs wheels with system Python.
 EPYTEST_IGNORE=( qt/tests/test_installer.py )
 distutils_enable_tests pytest
 
 PATCHES=(
+	"${FILESDIR}"/${P}-no-auto-update.patch
 	"${FILESDIR}"/anki-25.09.2-no-yarn-install.patch
 	"${FILESDIR}"/24.04.1/remove-mypy-protobuf.patch
 	"${FILESDIR}"/anki-26.09.3-no-protobuf-stubs.patch
@@ -880,7 +880,7 @@ python_test() {
 }
 
 python_test_all() {
-	local -x NEXTEST_TEST_THREADS="$(makeopts_jobs)"
+	local -x NEXTEST_TEST_THREADS="$(get_makeopts_jobs)"
 	edo "${CARGO}" nextest run $(usev !debug '--release') \
 			--color always \
 			--all-features \
