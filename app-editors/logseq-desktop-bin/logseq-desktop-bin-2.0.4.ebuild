@@ -61,7 +61,7 @@ RDEPEND="
 	x11-libs/libxkbcommon
 	x11-libs/pango
 "
-BDEPEND="
+BDEPEND+="
 	${PYTHON_DEPS}
 	app-admin/chrpath
 	app-arch/unzip
