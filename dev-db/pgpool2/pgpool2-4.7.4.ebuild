@@ -43,7 +43,6 @@ BDEPEND="${BDEPEND}
 "
 
 src_prepare() {
-	eapply "${FILESDIR}/pgpool-4.7.3-postgresql19-lsyscache.patch"
 	eapply \
 		"${FILESDIR}/pgpool-4.2.0-configure-memcached.patch" \
 		"${FILESDIR}/pgpool-configure-pam.patch" \

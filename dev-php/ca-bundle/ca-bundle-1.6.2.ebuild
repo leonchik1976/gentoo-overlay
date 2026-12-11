@@ -9,7 +9,7 @@ DESCRIPTION="Find the system CA bundle or fall back to the Mozilla one"
 HOMEPAGE="https://github.com/composer/ca-bundle"
 SRC_URI="https://github.com/composer/ca-bundle/archive/${PV}.tar.gz -> ${P}.tar.gz"
 
-LICENSE="MIT"
+LICENSE="MIT MPL-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 

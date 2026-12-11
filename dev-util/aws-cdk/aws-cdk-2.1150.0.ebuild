@@ -8,12 +8,12 @@ HOMEPAGE="https://github.com/aws/aws-cdk-cli https://aws.amazon.com/cdk/"
 SRC_URI="https://registry.npmjs.org/${PN}/-/${P}.tgz"
 S="${WORKDIR}/package"
 
-LICENSE="0BSD Apache-2.0 BSD BSD-2 ISC MIT"
+LICENSE="0BSD Apache-2.0 BSD BSD-2 BlueOak-1.0.0 ISC MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-RDEPEND=">=net-libs/nodejs-18[ssl]"
-BDEPEND=">=net-libs/nodejs-18"
+RDEPEND=">=net-libs/nodejs-22[ssl]"
+BDEPEND=">=net-libs/nodejs-22"
 
 src_compile() {
 	:

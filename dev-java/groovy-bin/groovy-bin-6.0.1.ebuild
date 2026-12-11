@@ -30,9 +30,8 @@ S="${WORKDIR}/${MY_PN}-${PV}"
 # jackson-*, jline-*, jna, snakeyaml, ...) were not individually
 # verified against their own upstream projects.
 #
-# Architecture-independent JVM bytecode: the archive contains no
-# native (.so/.dll/.dylib) files, verified by inspecting the
-# extracted distribution.
+# The JVM distribution also contains platform-specific libraries inside
+# bundled JARs. The release retains the same native-library inventory.
 #
 # Groovy itself (LICENSE at the archive root) is Apache-2.0. The
 # archive's own licenses/ directory documents 8 bundled third-party

@@ -26,14 +26,14 @@ RESTRICT="test"
 # Upstream requests boto3[crt].  CRT support is intentionally omitted;
 # standard botocore HTTP and S3 transfer implementations remain available.
 #
-# Upstream (1.174.1) pins click-8.1.8, boto3-1.44.5, tomlkit-0.15.1,
-# watchdog-4.0.2 and tzlocal-5.4.4, and requires rich>=14.3.3.
+# Upstream (1.175.0) pins click-8.1.8, boto3-1.44.5, tomlkit-0.15.1,
+# watchdog-4.0.2 and tzlocal-5.4.5, and requires rich>=14.3.3.
 # Gentoo patch/minor updates within the bounds below are intentionally
 # allowed.  Rich follows upstream's range; sci-ml/ollmcp carries a local
 # compatibility patch permitting Rich versions below 15.1.  Keep cfn-lint
 # and docker within upstream's compatibility ranges.
 RDEPEND+="
-	~dev-python/aws-lambda-builders-1.71.0[${PYTHON_USEDEP}]
+	~dev-python/aws-lambda-builders-1.72.0[${PYTHON_USEDEP}]
 	~dev-python/aws-sam-translator-1.118.0[${PYTHON_USEDEP}]
 	>=dev-python/boto3-1.44.5[${PYTHON_USEDEP}]
 	<dev-python/boto3-1.45[${PYTHON_USEDEP}]
@@ -83,7 +83,7 @@ RDEPEND+="
 	<dev-python/tomlkit-0.16[${PYTHON_USEDEP}]
 	>=dev-python/typing-extensions-4.4.0[${PYTHON_USEDEP}]
 	<dev-python/typing-extensions-5[${PYTHON_USEDEP}]
-	>=dev-python/tzlocal-5.4.4[${PYTHON_USEDEP}]
+	>=dev-python/tzlocal-5.4.5[${PYTHON_USEDEP}]
 	<dev-python/tzlocal-6[${PYTHON_USEDEP}]
 	>=dev-python/watchdog-4.0.2[${PYTHON_USEDEP}]
 	<dev-python/watchdog-7[${PYTHON_USEDEP}]
