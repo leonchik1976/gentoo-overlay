@@ -1,0 +1,516 @@
+--- a/src/lmnr/opentelemetry_lib/opentelemetry/instrumentation/openai/shared/chat_wrappers.py
++++ b/src/lmnr/opentelemetry_lib/opentelemetry/instrumentation/openai/shared/chat_wrappers.py
+@@ -16,2 +16,3 @@
+ from ..shared.config import Config
++from .event_emitter import emit_messages, emit_choices
+ from ..utils import (
+@@ -20,2 +21,3 @@
+     is_openai_v1,
++    should_emit_events,
+     should_send_prompts,
+@@ -224,3 +226,5 @@
+     _set_client_attributes(span, instance)
+-    if should_send_prompts():
++    if should_emit_events():
++        emit_messages(span, kwargs.get("messages"))
++    elif should_send_prompts():
+         _set_prompts(span, kwargs.get("messages"))
+@@ -247,4 +251,3 @@
+ 
+-    if should_send_prompts():
+-        _set_completions(span, response_dict.get("choices"))
++    _set_completions(span, response_dict.get("choices"))
+ 
+@@ -297,2 +300,3 @@
+ 
++@dont_throw
+ def _set_completions(span, choices):
+@@ -301,3 +305,6 @@
+ 
+-    _set_span_attribute(span, "gen_ai.output.messages", json_dumps(choices))
++    if should_emit_events():
++        emit_choices(span, choices)
++    elif should_send_prompts():
++        _set_span_attribute(span, "gen_ai.output.messages", json_dumps(choices))
+ 
+@@ -417,4 +424,3 @@
+         _set_response_attributes(self._span, self._complete_response)
+-        if should_send_prompts():
+-            _set_completions(self._span, self._complete_response.get("choices"))
++        _set_completions(self._span, self._complete_response.get("choices"))
+ 
+@@ -491,4 +497,3 @@
+     _set_response_attributes(span, complete_response)
+-    if should_send_prompts():
+-        _set_completions(span, complete_response.get("choices"))
++    _set_completions(span, complete_response.get("choices"))
+ 
+@@ -515,4 +520,3 @@
+     _set_response_attributes(span, complete_response)
+-    if should_send_prompts():
+-        _set_completions(span, complete_response.get("choices"))
++    _set_completions(span, complete_response.get("choices"))
+ 
+@@ -576,20 +580,16 @@
+                 i = int(tool_call["index"])
+-                if len(complete_choice["message"]["tool_calls"]) <= i:
+-                    complete_choice["message"]["tool_calls"].append(
+-                        {
+-                            "id": "",
+-                            "type": "function",
+-                            "function": {"name": "", "arguments": ""},
+-                        }
+-                    )
+-
+-                span_tool_call = complete_choice["message"]["tool_calls"][i]
+-                span_function = span_tool_call["function"]
+-                tool_call_function = tool_call.get("function")
++                calls = complete_choice["message"]["tool_calls"]
++                if len(calls) <= i:
++                    kind = "custom" if tool_call.get("type") == "custom" else "function"
++                    calls.append({"id": "", "type": kind, kind: {"name": ""}})
+ 
++                call = calls[i]
+                 if tool_call.get("id"):
+-                    span_tool_call["id"] = tool_call.get("id")
+-                if tool_call_function and tool_call_function.get("name"):
+-                    span_function["name"] = tool_call_function.get("name")
+-                if tool_call_function and tool_call_function.get("arguments"):
+-                    span_function["arguments"] += tool_call_function.get("arguments")
++                    call["id"] = tool_call["id"]
++                # Continuation chunks can omit the tool type and ID.
++                kind = call["type"]
++                field = "input" if kind == "custom" else "arguments"
++                part = tool_call.get(kind) or {}
++                if part.get("name"):
++                    call[kind]["name"] = part["name"]
++                call[kind][field] = call[kind].get(field, "") + (part.get(field) or "")
+--- a/src/lmnr/opentelemetry_lib/opentelemetry/instrumentation/openai/shared/config.py
++++ b/src/lmnr/opentelemetry_lib/opentelemetry/instrumentation/openai/shared/config.py
+@@ -2,3 +2,5 @@
+ 
+-from opentelemetry._events import EventLogger
++from opentelemetry._logs import Logger, get_logger
++
++from ..version import __version__
+ 
+@@ -12,2 +14,10 @@
+     use_legacy_attributes = True
+-    event_logger: Optional[EventLogger] = None
++    event_logger: Optional[Logger] = None
++
++    @classmethod
++    def configure_logger(cls, name, logger_provider):
++        cls.event_logger = (
++            None
++            if cls.use_legacy_attributes
++            else get_logger(name, __version__, logger_provider=logger_provider)
++        )
+--- a/src/lmnr/opentelemetry_lib/opentelemetry/instrumentation/openai/shared/event_emitter.py
++++ b/src/lmnr/opentelemetry_lib/opentelemetry/instrumentation/openai/shared/event_emitter.py
+@@ -0,0 +1,87 @@
++"""OpenAI chat events for non-legacy instrumentation."""
++
++from time import time_ns
++
++from opentelemetry._logs import SeverityNumber
++from opentelemetry.trace import set_span_in_context
++
++from ..utils import should_send_prompts
++from . import model_as_dict
++from .config import Config
++
++
++def _emit(span, name, body):
++    # Streaming callbacks can run outside the original span's context.
++    Config.event_logger.emit(
++        timestamp=time_ns(),
++        context=set_span_in_context(span),
++        event_name=name,
++        severity_number=SeverityNumber.INFO,
++        body=body,
++        attributes={"gen_ai.system": "openai", "event.name": name},
++    )
++
++
++def _body(message, default_role, capture):
++    body = {}
++    if capture:
++        body["content"] = message.get("content")
++    role = message.get("role", default_role)
++    if role != default_role:
++        body["role"] = role
++    return body
++
++
++def _tool_metadata(tool):
++    # Never pass through unknown fields when content capture is disabled.
++    metadata = {
++        key: tool[key] for key in ("id", "type") if isinstance(tool.get(key), str)
++    }
++    for kind in ("function", "custom"):
++        if tool.get(kind):
++            name = model_as_dict(tool[kind]).get("name")
++            if isinstance(name, str):
++                metadata[kind] = {"name": name}
++    return metadata
++
++
++def _add_tools(body, message, capture):
++    calls = list(message.get("tool_calls") or [])
++    if message.get("function_call"):
++        calls.append(
++            {"id": "", "type": "function", "function": message["function_call"]}
++        )
++    if calls:
++        tools = []
++        for call in calls:
++            tool = model_as_dict(call)
++            tools.append(tool if capture else _tool_metadata(tool))
++        body["tool_calls"] = tools
++
++
++def emit_messages(span, messages):
++    capture = should_send_prompts()
++    for item in messages or ():
++        message = model_as_dict(item)
++        role = message.get("role")
++        if role not in ("user", "assistant", "system", "tool"):
++            role = "user"
++        body = _body(message, role, capture)
++        if role == "assistant":
++            _add_tools(body, message, capture)
++        elif role == "tool" and isinstance(message.get("tool_call_id"), str):
++            body["id"] = message["tool_call_id"]
++        _emit(span, f"gen_ai.{role}.message", body)
++
++
++def emit_choices(span, choices):
++    capture = should_send_prompts()
++    for choice in choices:
++        message = choice.get("message") or {}
++        body = {
++            "index": choice.get("index"),
++            "finish_reason": choice.get("finish_reason") or "unknown",
++            "message": _body(message, "assistant", capture),
++        }
++        _add_tools(body["message"], message, capture)
++        _emit(span, "gen_ai.choice", body)
+--- a/src/lmnr/opentelemetry_lib/opentelemetry/instrumentation/openai/utils.py
++++ b/src/lmnr/opentelemetry_lib/opentelemetry/instrumentation/openai/utils.py
+@@ -10,3 +10,2 @@
+ from opentelemetry import context as context_api
+-from opentelemetry._events import EventLogger
+ from .shared.config import Config
+@@ -146,8 +145,2 @@
+ def should_emit_events() -> bool:
+-    """
+-    Checks if the instrumentation isn't using the legacy attributes
+-    and if the event logger is not None.
+-    """
+-    return not Config.use_legacy_attributes and isinstance(
+-        Config.event_logger, EventLogger
+-    )
++    return not Config.use_legacy_attributes and Config.event_logger is not None
+--- a/src/lmnr/opentelemetry_lib/opentelemetry/instrumentation/openai/v0/__init__.py
++++ b/src/lmnr/opentelemetry_lib/opentelemetry/instrumentation/openai/v0/__init__.py
+@@ -2,3 +2,2 @@
+ 
+-from opentelemetry._events import get_event_logger
+ from opentelemetry.instrumentation.instrumentor import BaseInstrumentor
+@@ -30,2 +29,3 @@
+     def _instrument(self, **kwargs):
++        Config.configure_logger(__name__, kwargs.get("logger_provider"))
+         tracer_provider = kwargs.get("tracer_provider")
+@@ -33,8 +33,2 @@
+ 
+-        if not Config.use_legacy_attributes:
+-            event_logger_provider = kwargs.get("event_logger_provider")
+-            Config.event_logger = get_event_logger(
+-                __name__, __version__, event_logger_provider=event_logger_provider
+-            )
+-
+         wrap_function_wrapper(
+@@ -80,7 +74,8 @@
+     def _uninstrument(self, **kwargs):
+-        unwrap("openai", "Completion.create")
+-        unwrap("openai", "Completion.acreate")
+-        unwrap("openai", "ChatCompletion.create")
+-        unwrap("openai", "ChatCompletion.acreate")
+-        unwrap("openai", "Embedding.create")
+-        unwrap("openai", "Embedding.acreate")
++        Config.event_logger = None
++        unwrap("openai.Completion", "create")
++        unwrap("openai.Completion", "acreate")
++        unwrap("openai.ChatCompletion", "create")
++        unwrap("openai.ChatCompletion", "acreate")
++        unwrap("openai.Embedding", "create")
++        unwrap("openai.Embedding", "acreate")
+--- a/src/lmnr/opentelemetry_lib/opentelemetry/instrumentation/openai/v1/__init__.py
++++ b/src/lmnr/opentelemetry_lib/opentelemetry/instrumentation/openai/v1/__init__.py
+@@ -32,2 +32,3 @@
+ 
++from ..shared.config import Config
+ from ..version import __version__
+@@ -64,2 +65,3 @@
+     def _instrument(self, **kwargs):
++        Config.configure_logger(__name__, kwargs.get("logger_provider"))
+         tracer_provider = kwargs.get("tracer_provider")
+@@ -196,2 +198,3 @@
+     def _uninstrument(self, **kwargs):
++        Config.event_logger = None
+         self.try_unwrap("openai.resources.chat.completions.Completions", "create")
+--- a/tests/test_instrumentations/test_openai/conftest.py
++++ b/tests/test_instrumentations/test_openai/conftest.py
+@@ -6,3 +6,2 @@
+ from openai import AsyncAzureOpenAI, AsyncOpenAI, AzureOpenAI, OpenAI
+-from opentelemetry._events import get_event_logger
+ from lmnr.opentelemetry_lib.opentelemetry.instrumentation.openai import (
+@@ -10,23 +9,7 @@
+ )
+-from lmnr.opentelemetry_lib.opentelemetry.instrumentation.openai.shared.config import (
+-    Config,
+-)
+-from lmnr.opentelemetry_lib.opentelemetry.instrumentation.openai.utils import (
+-    LMNR_TRACE_CONTENT,
+-)
+-from lmnr.opentelemetry_lib.opentelemetry.instrumentation.openai.version import (
+-    __version__,
+-)
+-from opentelemetry.sdk._events import EventLoggerProvider
+ from opentelemetry.sdk._logs import LoggerProvider
+ from opentelemetry.sdk._logs.export import (
+-    InMemoryLogExporter,
++    InMemoryLogRecordExporter,
+     SimpleLogRecordProcessor,
+ )
+-from opentelemetry.sdk.metrics import Counter, Histogram, MeterProvider
+-from opentelemetry.sdk.metrics.export import (
+-    AggregationTemporality,
+-    InMemoryMetricReader,
+-)
+-from opentelemetry.sdk.resources import Resource
+ from opentelemetry.sdk.trace import TracerProvider
+@@ -108 +91,24 @@
+     return {"filter_headers": ["authorization", "api-key"]}
++
++
++@pytest.fixture
++def chat_logs(tracer_provider):
++    provider = LoggerProvider()
++    exporter = InMemoryLogRecordExporter()
++    provider.add_log_record_processor(SimpleLogRecordProcessor(exporter))
++    instrumentor = OpenAIInstrumentor()
++    active = instrumentor.is_instrumented_by_opentelemetry
++    if active:
++        instrumentor.uninstrument()
++    try:
++        instrumentor = OpenAIInstrumentor(use_legacy_attributes=False)
++        instrumentor.instrument(
++            tracer_provider=tracer_provider, logger_provider=provider
++        )
++        yield exporter
++    finally:
++        instrumentor.uninstrument()
++        provider.shutdown()
++        legacy = OpenAIInstrumentor()
++        if active:
++            legacy.instrument(tracer_provider=tracer_provider)
+--- a/tests/test_instrumentations/test_openai/test_logs.py
++++ b/tests/test_instrumentations/test_openai/test_logs.py
+@@ -0,0 +1,195 @@
++import json
++from copy import deepcopy
++
++import httpx
++import pytest
++from openai import OpenAI
++
++from lmnr.opentelemetry_lib.opentelemetry.instrumentation.openai.utils import (
++    LMNR_TRACE_CONTENT,
++)
++
++
++@pytest.mark.parametrize("capture", [True, False])
++def test_chat_logs(chat_logs, span_exporter, monkeypatch, capture):
++    monkeypatch.setenv(LMNR_TRACE_CONTENT, str(capture))
++    choice = {
++        "index": 0,
++        "finish_reason": "stop",
++        "message": {"role": "assistant", "content": "answer"},
++    }
++    response = {
++        "id": "chatcmpl-test",
++        "created": 1,
++        "object": "chat.completion",
++        "model": "gpt-4",
++        "choices": [choice],
++    }
++    transport = httpx.MockTransport(lambda request: httpx.Response(200, json=response))
++    with OpenAI(
++        api_key="offline", http_client=httpx.Client(transport=transport)
++    ) as client:
++        client.chat.completions.create(
++            model="gpt-4", messages=[{"role": "user", "content": "question"}]
++        )
++
++    prompt, result = [item.log_record for item in chat_logs.get_finished_logs()]
++    assert prompt.event_name == "gen_ai.user.message"
++    assert prompt.body == ({"content": "question"} if capture else {})
++    assert result.event_name == "gen_ai.choice"
++    assert result.body == {
++        "index": 0,
++        "finish_reason": "stop",
++        "message": {"content": "answer"} if capture else {},
++    }
++    span = next(
++        s for s in span_exporter.get_finished_spans() if s.name == "openai.chat"
++    )
++    for record in (prompt, result):
++        assert record.attributes["gen_ai.system"] == "openai"
++        assert record.attributes["event.name"] == record.event_name
++        assert record.trace_id == span.context.trace_id
++        assert record.span_id == span.context.span_id
++
++
++def test_streaming_chat_logs(chat_logs, span_exporter, monkeypatch):
++    monkeypatch.setenv(LMNR_TRACE_CONTENT, "false")
++    tool = {
++        "id": "call-1",
++        "type": "function",
++        "function": {"name": "lookup", "arguments": '{"private":true}'},
++    }
++    data = (
++        'data: {"id":"one","model":"gpt-4","created":1,"object":"chat.completion.chunk",'
++        '"choices":[{"index":0,"delta":{"role":"assistant","content":"secret"},'
++        '"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n'
++    )
++    transport = httpx.MockTransport(
++        lambda request: httpx.Response(
++            200, text=data, headers={"content-type": "text/event-stream"}
++        )
++    )
++    with OpenAI(
++        api_key="offline", http_client=httpx.Client(transport=transport)
++    ) as client:
++        stream = client.chat.completions.create(
++            model="gpt-4",
++            stream=True,
++            messages=[{"role": "assistant", "tool_calls": [tool]}],
++        )
++        list(stream)
++
++    prompt, result = [item.log_record for item in chat_logs.get_finished_logs()]
++    assert prompt.event_name == "gen_ai.assistant.message"
++    assert prompt.body["tool_calls"][0]["function"] == {"name": "lookup"}
++    assert tool["function"]["arguments"] == '{"private":true}'
++    assert result.event_name == "gen_ai.choice"
++    assert result.body["message"] == {}
++    span = next(
++        s for s in span_exporter.get_finished_spans() if s.name == "openai.chat"
++    )
++    assert prompt.span_id == result.span_id == span.context.span_id
++
++
++@pytest.mark.parametrize("capture", [False, True])
++@pytest.mark.parametrize("stream", [False, True])
++def test_tool_logs(chat_logs, span_exporter, monkeypatch, capture, stream):
++    monkeypatch.setenv(LMNR_TRACE_CONTENT, str(capture))
++    metadata = [
++        {"id": "fn", "type": "function", "function": {"name": "lookup"}},
++        {"id": "ct", "type": "custom", "custom": {"name": "search"}},
++    ]
++    tools = deepcopy(metadata)
++    tools[0]["function"]["arguments"] = '{"key":"private"}'
++    tools[1]["custom"]["input"] = "private query"
++    request_tools = deepcopy(tools)
++    request_tools[1]["extra"] = "private extension"
++    messages = [
++        {"role": "assistant", "content": "request", "tool_calls": request_tools},
++        {"role": "tool", "tool_call_id": "fn", "content": "private result"},
++        {"role": "tool", "tool_call_id": "ct", "content": "another result"},
++    ]
++    original = deepcopy(messages)
++    response = {"id": "chatcmpl-1", "created": 1, "model": "gpt-4"}
++    message = {"role": "assistant", "content": "reply", "tool_calls": deepcopy(tools)}
++    choice = {"index": 0, "finish_reason": "tool_calls", "message": message}
++
++    def respond(request):
++        if not stream:
++            return httpx.Response(
++                200, json={**response, "object": "chat.completion", "choices": [choice]}
++            )
++        first = deepcopy(metadata)
++        first[0]["function"]["arguments"] = '{"key":'
++        first[1]["custom"]["input"] = "private "
++        last = [
++            {"function": {"arguments": '"private"}'}},
++            {"custom": {"input": "query"}},
++        ]
++        data = ""
++        for parts, finish in ((first, None), (last, "tool_calls")):
++            delta = {
++                "tool_calls": [dict(call, index=i) for i, call in enumerate(parts)]
++            }
++            if not finish:
++                delta.update(role="assistant", content="reply")
++            chunk = {
++                **response,
++                "object": "chat.completion.chunk",
++                "choices": [{"index": 0, "delta": delta, "finish_reason": finish}],
++            }
++            data += "data: " + json.dumps(chunk) + "\n\n"
++        return httpx.Response(
++            200,
++            text=data + "data: [DONE]\n\n",
++            headers={"content-type": "text/event-stream"},
++        )
++
++    with OpenAI(
++        api_key="offline",
++        http_client=httpx.Client(transport=httpx.MockTransport(respond)),
++    ) as client:
++        result = client.chat.completions.create(
++            model="gpt-4", messages=messages, stream=stream
++        )
++        if stream:
++            chunks = list(result)
++            assert (
++                chunks[0].choices[0].delta.tool_calls[1].custom["input"] == "private "
++            )
++        else:
++            assert result.choices[0].message.model_dump(exclude_unset=True) == message
++    assert messages == original
++
++    records = [item.log_record for item in chat_logs.get_finished_logs()]
++    assert [r.event_name for r in records] == [
++        "gen_ai.assistant.message",
++        "gen_ai.tool.message",
++        "gen_ai.tool.message",
++        "gen_ai.choice",
++    ]
++    assert records[0].body == (
++        {"content": "request", "tool_calls": original[0]["tool_calls"]}
++        if capture
++        else {"tool_calls": metadata}
++    )
++    for record, source in zip(records[1:3], original[1:]):
++        expected = {"id": source["tool_call_id"]}
++        if capture:
++            expected["content"] = source["content"]
++        assert record.body == expected
++    assert records[3].body == {
++        "index": 0,
++        "finish_reason": "tool_calls",
++        "message": (
++            {"content": "reply", "tool_calls": tools}
++            if capture
++            else {"tool_calls": metadata}
++        ),
++    }
++    span = next(
++        s for s in span_exporter.get_finished_spans() if s.name == "openai.chat"
++    )
++    for record in records:
++        assert record.trace_id == span.context.trace_id
++        assert record.span_id == span.context.span_id

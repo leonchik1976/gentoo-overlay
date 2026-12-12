@@ -1,0 +1,435 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -22,7 +22,6 @@
+   # https://github.com/grpc/grpc/issues/41672
+   "grpcio>=1",
+   "httpx (>=0.24.0,<1.0.0)",
+-  "lmnr-claude-code-proxy>=0.1.17",
+   "opentelemetry-api (>=1.39.0, <2.0.0)",
+   "opentelemetry-sdk (>=1.39.0, <2.0.0)",
+   "opentelemetry-exporter-otlp-proto-http (>=1.39.0, <2.0.0)",
+@@ -31,7 +30,6 @@
+   "opentelemetry-instrumentation-threading (>=0.54b0, <1.0.0)",
+   "opentelemetry-semantic-conventions (==0.60b1)",
+   "opentelemetry-semantic-conventions-ai (==0.4.13)",
+-  "orjson (>=3.0.0,<4.0.0)",
+   "packaging (>=22.0,<27.0)",
+   "pydantic (>=2.0.3,<3.0.0)",
+   "python-dotenv (>=1.0,<2.0)",
+@@ -63,6 +61,7 @@
+ alephalpha=["opentelemetry-instrumentation-alephalpha==0.52.4"]
+ bedrock=["opentelemetry-instrumentation-bedrock==0.52.4"]
+ chromadb=["opentelemetry-instrumentation-chromadb==0.52.4"]
++claude-code=["lmnr-claude-code-proxy>=0.1.17"]
+ cohere=["opentelemetry-instrumentation-cohere==0.52.4"]
+ crewai=["opentelemetry-instrumentation-crewai==0.52.4"]
+ haystack=["opentelemetry-instrumentation-haystack==0.52.4"]
+--- a/src/lmnr/cli/datasets.py
++++ b/src/lmnr/cli/datasets.py
+@@ -5,7 +5,7 @@
+ import csv
+ import sys
+ 
+-import orjson
++from lmnr import _json
+ 
+ from lmnr.sdk.client.asynchronous.async_client import AsyncLaminarClient
+ from lmnr.sdk.datasets.file_utils import load_from_paths, parse_paths
+@@ -18,14 +18,7 @@
+ 
+ 
+ def _dump_json(data: Any, do_indent: bool = True) -> str:
+-    return orjson.dumps(
+-        data,
+-        option=(orjson.OPT_INDENT_2 if do_indent else 0)
+-        | orjson.OPT_SERIALIZE_DATACLASS
+-        | orjson.OPT_SERIALIZE_UUID
+-        | orjson.OPT_UTC_Z
+-        | orjson.OPT_NON_STR_KEYS,
+-    ).decode()
++    return _json.dumps(data, indent=2 if do_indent else None)
+ 
+ 
+ async def _pull_all_data(
+--- a/src/lmnr/_json.py
++++ b/src/lmnr/_json.py
+@@ -0,0 +1,94 @@
++"""JSON conventions shared by the SDK and dataset CLI."""
++
++import json
++import math
++from dataclasses import fields, is_dataclass
++from datetime import date, datetime, time
++from enum import Enum
++from uuid import UUID
++
++
++def _invalid_constant(token):
++    raise json.JSONDecodeError("Invalid constant", token, 0)
++
++
++def _validate_strings(value):
++    if isinstance(value, str):
++        value.encode("utf-8")
++    elif isinstance(value, list):
++        for item in value:
++            _validate_strings(item)
++
++
++def _validated_object(pairs):
++    # Nested objects have already passed through this hook. Check every
++    # value before duplicate keys can discard earlier entries.
++    for key, value in pairs:
++        key.encode("utf-8")
++        _validate_strings(value)
++    return dict(pairs)
++
++
++def loads(data):
++    if isinstance(data, (bytes, bytearray)):
++        try:
++            data = data.decode("utf-8")
++        except UnicodeDecodeError as exc:
++            raise json.JSONDecodeError("Invalid UTF-8", "", 0) from exc
++    # json.loads combines escaped surrogate pairs but accepts lone halves.
++    try:
++        result = json.loads(
++            data, parse_constant=_invalid_constant, object_pairs_hook=_validated_object
++        )
++        # The root can also be a string or an array.
++        _validate_strings(result)
++    except UnicodeEncodeError as exc:
++        raise json.JSONDecodeError("Unpaired surrogate", exc.object, exc.start) from exc
++    return result
++
++
++def _scalar(value):
++    if isinstance(value, Enum):
++        return _scalar(value.value)
++    if isinstance(value, UUID):
++        return str(value)
++    if isinstance(value, datetime):
++        text = value.isoformat()
++        return text[:-6] + "Z" if text.endswith("+00:00") else text
++    if isinstance(value, time) and value.tzinfo is not None:
++        raise TypeError("Timezone-aware time is unsupported")
++    if isinstance(value, (date, time)):
++        return value.isoformat()
++    if isinstance(value, float) and not math.isfinite(value):
++        return None
++    if isinstance(value, int) and not -(2**63) <= value < 2**64:
++        raise TypeError("Integer exceeds 64-bit range")
++    if isinstance(value, str):
++        # Reject lone surrogates before a trace reaches the UTF-8 transport.
++        value.encode("utf-8")
++    return value
++
++
++def dumps(data, *, indent=None, default=None):
++    # JSONEncoder.default never sees mapping keys or non-finite floats.
++    def normalize(value):
++        if is_dataclass(value) and not isinstance(value, type):
++            value = {
++                f.name: getattr(value, f.name)
++                for f in fields(value)
++                if not f.name.startswith("_")
++            }
++        if isinstance(value, dict):
++            return {_scalar(k): normalize(v) for k, v in value.items()}
++        if isinstance(value, (list, tuple)):
++            return [normalize(v) for v in value]
++        return _scalar(value)
++
++    return json.dumps(
++        normalize(data),
++        default=(lambda obj: normalize(default(obj))) if default else None,
++        ensure_ascii=False,
++        allow_nan=False,
++        indent=indent,
++        separators=(",", ":") if indent is None else None,
++    )
+--- a/src/lmnr/opentelemetry_lib/opentelemetry/instrumentation/cua_computer/utils.py
++++ b/src/lmnr/opentelemetry_lib/opentelemetry/instrumentation/cua_computer/utils.py
+@@ -1,11 +1,11 @@
+ import base64
+-import orjson
++from lmnr import _json
+ 
+ 
+ def payload_to_base64url(payload_bytes: bytes) -> bytes:
+     data = base64.b64encode(payload_bytes).decode("utf-8")
+     url = f"data:image/png;base64,{data}"
+-    return orjson.dumps({"base64url": url})
++    return _json.dumps({"base64url": url}).encode("utf-8")
+ 
+ 
+ def payload_to_placeholder(payload_bytes: bytes) -> str:
+--- a/src/lmnr/opentelemetry_lib/tracing/span.py
++++ b/src/lmnr/opentelemetry_lib/tracing/span.py
+@@ -2,7 +2,7 @@
+ from logging import Logger
+ from inspect import Traceback
+ from typing import Any, Literal
+-import orjson
++from lmnr import _json
+ import uuid
+ 
+ from opentelemetry.sdk.resources import Resource
+@@ -104,7 +104,7 @@
+             }
+             for k, v in metadata.items():
+                 try:
+-                    metadata[k] = orjson.loads(v)
++                    metadata[k] = _json.loads(v)
+                 except Exception:
+                     metadata[k] = v
+         else:
+@@ -233,7 +233,7 @@
+                             f"{ASSOCIATION_PROPERTIES}.metadata.", ""
+                         )
+                         try:
+-                            values[meta_key] = orjson.loads(value)
++                            values[meta_key] = _json.loads(value)
+                         except Exception:
+                             values[meta_key] = value
+                     else:
+--- a/src/lmnr/sdk/browser/cdp_utils.py
++++ b/src/lmnr/sdk/browser/cdp_utils.py
+@@ -1,5 +1,5 @@
+ import asyncio
+-import orjson
++from lmnr import _json
+ import os
+ import threading
+ import time
+@@ -298,7 +298,7 @@
+             await asyncio.wait_for(
+                 cdp_client.send.Runtime.evaluate(
+                     {
+-                        "expression": f"({INJECT_SCRIPT_CONTENT})({orjson.dumps(get_mask_input_setting()).decode('utf-8')}, true)",
++                        "expression": f"({INJECT_SCRIPT_CONTENT})({_json.dumps(get_mask_input_setting())}, true)",
+                         "contextId": isolated_context_id,
+                     },
+                     session_id=cdp_session.session_id,
+@@ -363,7 +363,7 @@
+                     full_data += chunk_buffers[batch_id]["chunks"][i]
+ 
+                 # Parse the JSON
+-                events = orjson.loads(full_data)
++                events = _json.loads(full_data)
+ 
+                 # Send to server in background loop (independent of CDP's loop)
+                 if events and len(events) > 0:
+@@ -398,7 +398,7 @@
+             return
+         if event["executionContextId"] not in valid_context_ids:
+             return
+-        asyncio.create_task(send_events_from_browser(orjson.loads(event["payload"])))
++        asyncio.create_task(send_events_from_browser(_json.loads(event["payload"])))
+ 
+     async def setup_context(context_id: int) -> bool:
+         """Register the binding for a specific context ID."""
+--- a/src/lmnr/sdk/browser/pw_utils.py
++++ b/src/lmnr/sdk/browser/pw_utils.py
+@@ -2,7 +2,7 @@
+ import os
+ import time
+ 
+-import orjson
++from lmnr import _json
+ 
+ from opentelemetry import trace
+ 
+@@ -96,7 +96,7 @@
+                     full_data += chunk_buffers[batch_id]["chunks"][i]
+ 
+                 # Parse the JSON
+-                events = orjson.loads(full_data)
++                events = _json.loads(full_data)
+ 
+                 # Send to server in background loop (independent of Playwright's loop)
+                 if events and len(events) > 0:
+@@ -192,7 +192,7 @@
+             try:
+                 if not page.is_closed():
+                     page.evaluate(
+-                        f"({INJECT_SCRIPT_CONTENT})({orjson.dumps(get_mask_input_setting()).decode('utf-8')}, false)"
++                        f"({INJECT_SCRIPT_CONTENT})({_json.dumps(get_mask_input_setting())}, false)"
+                     )
+             except Exception as e:
+                 logger.debug(f"Failed to inject session recorder: {e}")
+@@ -233,7 +233,7 @@
+             try:
+                 if not page.is_closed():
+                     await page.evaluate(
+-                        f"({INJECT_SCRIPT_CONTENT})({orjson.dumps(get_mask_input_setting()).decode('utf-8')}, false)"
++                        f"({INJECT_SCRIPT_CONTENT})({_json.dumps(get_mask_input_setting())}, false)"
+                     )
+             except Exception as e:
+                 logger.debug(f"Failed to inject session recorder placeholder: {e}")
+--- a/src/lmnr/sdk/datasets/file_utils.py
++++ b/src/lmnr/sdk/datasets/file_utils.py
+@@ -1,7 +1,7 @@
+ from pathlib import Path
+ from typing import Any
+ import csv
+-import orjson
++from lmnr import _json
+ 
+ from lmnr.sdk.log import get_default_logger
+ 
+@@ -44,7 +44,7 @@
+ def _read_file(file: Path) -> list[dict[str, Any]]:
+     """Read data from a single file and return as a list of dictionaries."""
+     if file.suffix == ".json":
+-        result = orjson.loads(file.read_bytes())
++        result = _json.loads(file.read_bytes())
+         if isinstance(result, list):
+             return result
+         else:
+@@ -53,7 +53,7 @@
+         return [dict(row) for row in csv.DictReader(file.read_text().splitlines())]
+     elif file.suffix == ".jsonl":
+         return [
+-            orjson.loads(line) for line in file.read_text().splitlines() if line.strip()
++            _json.loads(line) for line in file.read_text().splitlines() if line.strip()
+         ]
+     else:
+         raise ValueError(f"Unsupported file type: {file.suffix}")
+--- a/src/lmnr/sdk/utils.py
++++ b/src/lmnr/sdk/utils.py
+@@ -4,7 +4,7 @@
+ import enum
+ import inspect
+ import os
+-import orjson
++from lmnr import _json
+ import pydantic
+ import queue
+ import re
+@@ -277,14 +277,7 @@
+ 
+ def json_dumps(data: dict | list) -> str:
+     try:
+-        return orjson.dumps(
+-            data,
+-            default=default_json,
+-            option=orjson.OPT_SERIALIZE_DATACLASS
+-            | orjson.OPT_SERIALIZE_UUID
+-            | orjson.OPT_UTC_Z
+-            | orjson.OPT_NON_STR_KEYS,
+-        ).decode("utf-8")
++        return _json.dumps(data, default=default_json)
+     except Exception:
+         # Log the exception and return a placeholder if serialization completely fails
+         logger.info("Failed to serialize data to JSON, type: %s", type(data))
+--- a/tests/test_stdlib_json.py
++++ b/tests/test_stdlib_json.py
+@@ -0,0 +1,107 @@
++import json
++from dataclasses import dataclass
++from datetime import datetime, timezone
++from types import SimpleNamespace
++from unittest.mock import Mock
++from uuid import UUID
++
++import pytest
++
++from lmnr.cli.datasets import _dump_json
++from lmnr.opentelemetry_lib.opentelemetry.instrumentation.cua_computer.utils import (
++    payload_to_base64url,
++)
++from lmnr.opentelemetry_lib.tracing.span import LaminarSpanInterfaceMixin
++from lmnr.sdk.datasets.file_utils import load_from_paths
++from lmnr.sdk.utils import json_dumps
++
++
++def test_dataset_formats():
++    @dataclass
++    class Record:
++        id: UUID
++        when: datetime
++
++    uid = UUID(int=42)
++    now = datetime(2026, 1, 1, tzinfo=timezone.utc)
++    data = {uid: {2: Record(uid, now)}, None: {True: "é"}, now: float("nan")}
++    compact = _dump_json(data, False)
++    assert compact == json_dumps(data)
++    assert json.loads(compact) == {
++        str(uid): {"2": {"id": str(uid), "when": "2026-01-01T00:00:00Z"}},
++        "null": {"true": "é"},
++        "2026-01-01T00:00:00Z": None,
++    }
++    assert _dump_json({"x": "é"}) == '{\n  "x": "é"\n}'
++    assert _dump_json({"x": "é"}, False) == '{"x":"é"}'
++    assert payload_to_base64url(b"x") == b'{"base64url":"data:image/png;base64,eA=="}'
++
++
++def test_errors():
++    assert json_dumps(["\ud800"]) == "{}"
++    bad = {("tuple",): 1}
++    with pytest.raises(TypeError):
++        _dump_json(bad)
++    assert json_dumps(bad) == "{}"
++    with pytest.raises(TypeError):
++        _dump_json(object())
++
++
++@pytest.mark.parametrize("malformed", [r'{"nested":["\ud800"]}', r'{"x":"\ud800","x":"ok"}'])
++def test_trace_metadata(malformed):
++    trace = LaminarSpanInterfaceMixin()
++    trace.span = Mock(attributes={})
++    trace.span.set_attributes.side_effect = trace.span.attributes.update
++    trace.span.get_span_context.return_value = SimpleNamespace(
++        trace_id=1, span_id=2, is_remote=False
++    )
++    trace.set_trace_metadata({"data": {3: UUID(int=9)}, "raw": "NaN", "bad": malformed})
++    assert trace.get_laminar_span_context().metadata == {
++        "data": {"3": str(UUID(int=9))}, "raw": "NaN", "bad": malformed,
++    }
++
++
++def test_load_datasets(tmp_path):
++    single = tmp_path / "single.json"
++    lines = tmp_path / "rows.jsonl"
++    single.write_bytes('{"x":"é"}'.encode())
++    lines.write_text('{"x":1}\n\n{"x":2}\n')
++    assert load_from_paths([single, lines]) == [{"x": "é"}, {"x": 1}, {"x": 2}]
++    for invalid in (b"{", b"NaN", b'"\xff"'):
++        single.write_bytes(invalid)
++        with pytest.raises(json.JSONDecodeError):
++            load_from_paths([single])
++
++
++@pytest.mark.parametrize("suffix", [".json", ".jsonl"])
++def test_dataset_surrogates(tmp_path, suffix):
++    path = tmp_path / ("rows" + suffix)
++    path.write_text(r'{"\ud83d\ude00":["é","\ud83d\ude00"]}', encoding="utf-8")
++    assert load_from_paths([path]) == [{"😀": ["é", "😀"]}]
++    for invalid in (
++        r'{"x":"\ud800"}',
++        r'{"\udfff":1}',
++        r'{"x":[{"nested":"\udc00"}]}',
++        r'{"x":[{"\ud800":null}]}',
++    ):
++        path.write_text(invalid)
++        with pytest.raises(json.JSONDecodeError):
++            load_from_paths([path])
++
++
++@pytest.mark.parametrize("suffix", [".json", ".jsonl"])
++def test_dataset_duplicate_keys(tmp_path, suffix):
++    path = tmp_path / ("rows" + suffix)
++    for invalid in (
++        r'{"x":"\ud800","x":"ok"}',
++        r'{"x":[{"inner":["\udfff"],"inner":0}]}',
++        r'{"x":[{"inner":"\ud800"}],"x":"ok"}',
++        r'"\ud800"',
++        r'["\udfff"]',
++    ):
++        path.write_text(invalid)
++        with pytest.raises(json.JSONDecodeError):
++            load_from_paths([path])
++
++    path.write_text(r'{"x":"first","x":"é\ud83d\ude00"}', encoding="utf-8")
++    assert load_from_paths([path]) == [{"x": "é😀"}]
