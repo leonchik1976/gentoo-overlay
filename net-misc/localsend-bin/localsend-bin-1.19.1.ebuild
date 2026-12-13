@@ -88,4 +88,6 @@ src_install() {
 		unpack "${FILESDIR}/localsend-${PV}-rust-notices.tar.xz"
 	) || die "Failed to unpack Rust notices"
 	dodoc -r "${T}/rust-notices"
+	# INDEX.json references the notice files by their uncompressed relative paths.
+	docompress -x "/usr/share/doc/${PF}/rust-notices"
 }

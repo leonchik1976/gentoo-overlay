@@ -4,7 +4,7 @@
 # chromium-2 and xdg support EAPI 8.
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..15} )
+PYTHON_COMPAT=( python3_{12..15} python3_{14..15}t )
 CHROMIUM_LANGS="
 	af am ar bg bn ca cs da de el en-GB en-US es es-419 et fa fi fil fr gu he
 	hi hr hu id it ja kn ko lt lv ml mr ms nb nl pl pt-BR pt-PT ro ru sk sl sr
@@ -12,7 +12,7 @@ CHROMIUM_LANGS="
 "
 
 inherit chromium-2 desktop python-any-r1 xdg
-inherit talk-desktop-npm-deps-2.3.5
+inherit talk-desktop-npm-deps-2.3.6
 
 DESCRIPTION="Nextcloud Talk Desktop client built from source with bundled Electron"
 HOMEPAGE="https://github.com/nextcloud/talk-desktop"

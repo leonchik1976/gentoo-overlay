@@ -31,7 +31,8 @@ QA_PREBUILT="usr/bin/miabi"
 
 src_prepare() {
 	default
-	xz -dc "${FILESDIR}/${P}-THIRD-PARTY-LICENSES.xz" > THIRD-PARTY-LICENSES || die
+	mkdir THIRD-PARTY-LICENSES || die
+	tar -xJf "${FILESDIR}/${P}-THIRD-PARTY-LICENSES.xz" -C THIRD-PARTY-LICENSES || die
 }
 
 src_compile() {
@@ -49,7 +50,9 @@ src_test() {
 src_install() {
 	dobin miabi
 	dodoc LICENSE README.md
-	dodoc THIRD-PARTY-LICENSES
+	dodoc -r THIRD-PARTY-LICENSES
+	# INDEX.json references the notice files by their uncompressed relative paths.
+	docompress -x "/usr/share/doc/${PF}/THIRD-PARTY-LICENSES"
 
 	newbashcomp miabi.bash miabi
 	newzshcomp miabi.zsh _miabi

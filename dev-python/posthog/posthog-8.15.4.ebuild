@@ -88,7 +88,7 @@ EPYTEST_PLUGINS=( pytest-asyncio pytest-bdd )
 distutils_enable_tests pytest
 
 PATCHES=(
-	"${FILESDIR}/posthog-8.14.0-httpx2.patch"
+	"${FILESDIR}/posthog-8.15.4-httpx2.patch"
 )
 
 python_test() {

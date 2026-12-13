@@ -8,40 +8,39 @@ CRATES="
 	aho-corasick@1.1.5
 	aligned-vec@0.6.4
 	aligned@0.4.3
-	android_system_properties@0.1.6
-	anstyle@1.0.14
-	anyhow@1.0.104
+	android_system_properties@0.1.7
+	anstyle@1.0.15
+	anyhow@1.0.105
 	arbitrary@1.5.0
 	arg_enum_proc_macro@0.3.4
-	arrayvec@0.7.8
+	arrayvec@0.7.9
 	as-slice@0.2.1
 	async-trait@0.1.92
-	atomic@0.6.1
 	autocfg@1.5.1
 	av-scenechange@0.14.1
 	av1-grain@0.2.5
 	avif-serialize@0.8.9
-	base64@0.22.1
+	base64@0.23.1
 	bigdecimal@0.4.11
 	bindgen@0.72.1
-	bit_field@0.10.3
+	bit_field@0.10.4
 	bitflags@2.13.2
 	bitstream-io@4.10.0
 	bitvec@1.1.1
 	block-buffer@0.10.4
 	block-buffer@0.12.1
 	built@0.8.1
-	bumpalo@3.20.3
+	bumpalo@3.20.4
 	bytemuck@1.25.2
 	byteorder-lite@0.1.0
-	byteorder@1.5.0
-	bytes@1.12.1
+	byteorder@1.5.1
+	bytes@1.12.2
 	c_str_macro@1.0.3
 	camino@1.2.6
 	cargo-platform@0.3.3
 	cargo_metadata@0.23.1
 	cargo_toml@0.22.3
-	cc@1.10.0
+	cc@1.12.0
 	cee-scape@0.2.0
 	cexpr@0.6.0
 	cfg-if@1.0.5
@@ -49,26 +48,26 @@ CRATES="
 	chrono@0.4.45
 	clang-sys@1.9.1
 	clap-cargo@0.18.3
-	clap@4.6.7
-	clap_builder@4.6.7
-	clap_derive@4.6.7
-	clap_lex@1.1.1
+	clap@4.6.10
+	clap_builder@4.6.10
+	clap_derive@4.6.9
+	clap_lex@1.1.2
 	cmov@0.5.4
 	codepage@0.1.3
 	color_quant@1.1.0
-	const-oid@0.10.2
+	const-oid@0.10.3
 	convert_case@0.11.0
 	core-foundation-sys@0.8.7
 	core_detect@1.0.0
 	cpufeatures@0.3.1
-	crc32fast@1.5.3
+	crc32fast@1.5.6
 	crossbeam-deque@0.8.8
 	crossbeam-epoch@0.9.21
 	crossbeam-utils@0.8.23
 	crunchy@0.2.4
 	crypto-common@0.1.7
 	crypto-common@0.2.2
-	ctutils@0.4.6
+	ctutils@0.4.8
 	deranged@0.5.9
 	deunicode@1.6.2
 	digest@0.10.7
@@ -76,25 +75,25 @@ CRATES="
 	dispatch2@0.3.1
 	displaydoc@0.2.7
 	either@1.19.0
-	encoding_rs@0.8.42
+	encoding_rs@0.8.44
 	enum-map-derive@0.17.0
 	enum-map@2.7.3
 	equator-macro@0.4.2
 	equator@0.4.2
 	equivalent@1.0.3
-	errno@0.3.14
-	exr@1.74.2
+	errno@0.3.15
+	exr@1.74.3
 	eyre@0.6.14
 	fake@5.1.0
 	fallible-iterator@0.2.0
 	fastrand@2.5.0
 	fax@0.2.7
 	fdeflate@0.3.7
-	find-msvc-tools@0.1.15
-	fixedbitset@0.5.7
-	flate2@1.1.10
+	find-msvc-tools@0.1.16
+	fixedbitset@0.5.9
+	flate2@1.1.11
 	foldhash@0.1.5
-	form_urlencoded@1.2.2
+	form_urlencoded@1.2.3
 	funty@2.0.0
 	futures-channel@0.3.34
 	futures-core@0.3.34
@@ -102,7 +101,6 @@ CRATES="
 	futures-task@0.3.34
 	futures-util@0.3.34
 	generic-array@0.14.7
-	getrandom@0.2.17
 	getrandom@0.3.4
 	getrandom@0.4.3
 	gif@0.14.2
@@ -110,10 +108,10 @@ CRATES="
 	half@1.8.3
 	half@2.7.1
 	hashbrown@0.15.5
-	hashbrown@0.17.1
+	hashbrown@0.17.2
 	heck@0.5.0
 	hmac@0.13.0
-	http@1.5.0
+	http@1.6.0
 	hybrid-array@0.4.15
 	iana-time-zone-haiku@0.1.2
 	iana-time-zone@0.1.65
@@ -126,7 +124,7 @@ CRATES="
 	icu_provider@2.4.0
 	idna@1.1.0
 	idna_adapter@1.2.2
-	image-webp@0.2.4
+	image-webp@0.2.5
 	image@0.25.10
 	imgref@1.12.3
 	indenter@0.3.4
@@ -135,9 +133,9 @@ CRATES="
 	is_ci@1.2.0
 	itertools@0.13.0
 	itertools@0.14.0
-	itoa@1.0.18
+	itoa@1.0.19
 	jobserver@0.1.35
-	js-sys@0.3.106
+	js-sys@0.3.107
 	kinded@0.5.1
 	kinded_macros@0.5.1
 	lebe@0.5.3
@@ -149,7 +147,7 @@ CRATES="
 	linux-raw-sys@0.12.1
 	litemap@0.8.3
 	lock_api@0.4.14
-	log@0.4.34
+	log@0.4.35
 	loop9@0.1.5
 	maybe-rayon@0.1.1
 	md-5@0.10.6
@@ -158,8 +156,10 @@ CRATES="
 	minimal-lexical@0.2.1
 	miniz_oxide@0.8.9
 	miniz_oxide@0.9.1
-	mio@1.2.4
+	mio@1.2.5
 	moxcms@0.8.1
+	multiversion-macros@0.8.1
+	multiversion@0.8.1
 	multiversion_no_op@1.0.0
 	new_debug_unreachable@1.0.6
 	no_std_io2@0.9.4
@@ -168,7 +168,6 @@ CRATES="
 	noop_proc_macro@0.3.0
 	ntapi@0.4.3
 	num-bigint@0.4.8
-	num-complex@0.4.6
 	num-conv@0.2.2
 	num-derive@0.4.2
 	num-integer@0.1.47
@@ -184,7 +183,7 @@ CRATES="
 	objc2-system-configuration@0.3.2
 	objc2@0.6.5
 	once_cell@1.21.4
-	owo-colors@4.4.0
+	owo-colors@4.4.2
 	parking_lot@0.12.5
 	parking_lot_core@0.9.12
 	paste@1.0.15
@@ -192,28 +191,26 @@ CRATES="
 	pathsearch@0.2.0
 	percent-encoding@2.3.2
 	petgraph@0.8.3
-	pgrx-bindgen@0.19.3
-	pgrx-macros@0.19.3
-	pgrx-pg-config@0.19.3
-	pgrx-pg-sys@0.19.3
-	pgrx-sql-entity-graph@0.19.3
-	pgrx-tests@0.19.3
-	pgrx@0.19.3
+	pgrx-bindgen@0.19.5
+	pgrx-macros@0.19.5
+	pgrx-pg-config@0.19.5
+	pgrx-pg-sys@0.19.5
+	pgrx-sql-entity-graph@0.19.5
+	pgrx-tests@0.19.5
+	pgrx@0.19.5
 	phf@0.13.1
 	phf_shared@0.13.1
-	pin-project-lite@0.2.17
+	pin-project-lite@0.2.19
 	png@0.18.1
-	postgres-protocol@0.6.12
-	postgres-types@0.2.14
-	postgres@0.19.14
+	postgres-protocol@0.6.13
+	postgres-types@0.2.15
+	postgres@0.19.15
 	potential_utf@0.1.6
 	powerfmt@0.2.1
 	ppv-lite86@0.2.21
 	proc-macro2@1.0.107
 	profiling-procmacros@1.0.18
 	profiling@1.0.18
-	pulp-wasm-simd-flag@0.1.1
-	pulp@0.22.3
 	pxfm@0.1.30
 	qoi@0.4.1
 	quick-error@2.0.1
@@ -221,25 +218,21 @@ CRATES="
 	r-efi@5.3.0
 	r-efi@6.0.0
 	radium@0.7.0
-	rand@0.10.3
-	rand@0.8.8
+	rand@0.10.4
 	rand@0.9.5
-	rand_chacha@0.3.1
 	rand_chacha@0.9.0
 	rand_core@0.10.1
-	rand_core@0.6.4
 	rand_core@0.9.5
+	rand_distr@0.6.0
 	random_color@1.1.0
 	rav1e@0.8.1
 	ravif@0.13.0
-	raw-cpuid@11.6.0
 	rayon-core@1.13.0
 	rayon@1.12.0
-	reborrow@0.5.5
 	redox_syscall@0.5.18
-	regex-automata@0.4.18
-	regex-syntax@0.8.11
-	regex@1.13.1
+	regex-automata@0.4.19
+	regex-syntax@0.8.12
+	regex@1.13.2
 	rgb@0.8.53
 	rust_decimal@1.43.0
 	rustc-hash@2.1.3
@@ -255,26 +248,27 @@ CRATES="
 	serde_core@1.0.229
 	serde_derive@1.0.229
 	serde_json@1.0.154
-	serde_spanned@1.1.2
+	serde_spanned@1.1.3
 	sha1_smol@1.0.1
-	sha2@0.11.1
+	sha2@0.11.3
 	shlex@1.3.0
 	shlex@2.0.1
 	simd-adler32@0.3.10
-	simd_helpers@0.1.0
+	simd_helpers@0.1.1
 	simdutf8@0.1.5
 	siphasher@1.0.4
 	slab@0.4.12
-	smallvec@1.16.4
+	smallvec@1.16.6
 	socket2@0.6.5
 	stable_deref_trait@1.2.1
 	stringprep@0.1.5
 	supports-color@3.0.2
 	syn@2.0.119
-	syn@3.0.9
+	syn@3.0.10
 	synstructure@0.14.0
 	sysinfo@0.39.6
 	tap@1.0.1
+	target-features@0.1.6
 	tempfile@3.27.0
 	thiserror-impl@2.0.21
 	thiserror@2.0.21
@@ -284,39 +278,40 @@ CRATES="
 	time@0.3.55
 	tinystr@0.8.5
 	tinyvec@1.13.3
-	tokio-postgres@0.7.18
+	tokio-postgres@0.7.19
 	tokio-util@0.7.20
 	tokio@1.54.1
 	toml@0.9.12+spec-1.1.0
-	toml@1.1.8+spec-1.1.0
+	toml@1.2.3+spec-1.1.0
 	toml_datetime@0.7.5+spec-1.1.0
-	toml_datetime@1.1.2+spec-1.1.0
-	toml_parser@1.1.5+spec-1.1.0
-	toml_writer@1.1.3+spec-1.1.0
+	toml_datetime@1.1.3+spec-1.1.0
+	toml_parser@1.1.7+spec-1.1.0
+	toml_writer@1.2.0+spec-1.1.0
 	typenum@1.20.1
 	unescape@0.1.0
 	unicode-bidi@0.3.18
 	unicode-ident@1.0.27
 	unicode-normalization@0.1.26
-	unicode-properties@0.1.4
+	unicode-properties@0.1.5
 	unicode-segmentation@1.13.3
 	url-escape@0.1.2
-	url@2.5.8
+	url@2.5.9
 	urlencoding@2.1.3
-	utf8_iter@1.0.4
-	uuid@1.29.0
+	utf8_iter@1.1.0
+	utf_types@1.0.0
+	uuid@1.29.3
 	v_frame@0.3.9
 	version_check@0.9.5
-	walkdir@2.5.0
+	walkdir@2.5.1
 	wasi@0.11.1+wasi-snapshot-preview1
 	wasi@0.14.7+wasi-0.2.4
 	wasip2@1.0.4+wasi-0.2.12
 	wasite@1.0.2
-	wasm-bindgen-macro-support@0.2.129
-	wasm-bindgen-macro@0.2.129
-	wasm-bindgen-shared@0.2.129
-	wasm-bindgen@0.2.129
-	web-sys@0.3.106
+	wasm-bindgen-macro-support@0.2.130
+	wasm-bindgen-macro@0.2.130
+	wasm-bindgen-shared@0.2.130
+	wasm-bindgen@0.2.130
+	web-sys@0.3.107
 	weezl@0.1.12
 	whoami@2.1.3
 	winapi-i686-pc-windows-gnu@0.4.0
@@ -336,23 +331,23 @@ CRATES="
 	windows-threading@0.2.1
 	windows@0.62.2
 	winnow@0.7.15
-	winnow@1.0.4
+	winnow@1.0.5
 	wit-bindgen@0.57.1
 	writeable@0.6.4
 	wyz@0.5.1
 	y4m@0.8.0
 	yoke-derive@0.8.4
 	yoke@0.8.4
-	zerocopy-derive@0.8.63
-	zerocopy@0.8.63
+	zerocopy-derive@0.8.66
+	zerocopy@0.8.66
 	zerofrom-derive@0.1.8
 	zerofrom@0.1.8
 	zerotrie@0.2.5
 	zerovec-derive@0.11.7
 	zerovec@0.11.9
-	zlib-rs@0.6.8
+	zlib-rs@0.6.9
 	zmij@1.0.23
-	zune-core@0.5.3
+	zune-core@0.5.4
 	zune-inflate@0.2.54
 	zune-jpeg@0.5.15
 "
@@ -369,7 +364,7 @@ HOMEPAGE="https://gitlab.com/dalibo/postgresql_anonymizer"
 SRC_URI="https://gitlab.com/dalibo/${PN}/-/archive/${PV}/${P}.tar.bz2
 	${CARGO_CRATE_URIS}"
 
-# POSTGRESQL covers the extension. The remaining grants come from the 351
+# POSTGRESQL covers the extension. The remaining grants come from the 346
 # registry-crate manifests in this release's Cargo.lock; archive SHA256 values
 # were checked against the lock. MIT/Apache alternatives are selected where
 # available; BSD-2, NCSA, Unicode-3.0 and Zlib grants remain mandatory for

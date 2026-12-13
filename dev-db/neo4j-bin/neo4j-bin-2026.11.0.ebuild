@@ -30,8 +30,8 @@ S="${WORKDIR}/${MY_PN}-${PV}"
 # GPL-3 Community code. products/neo4j-genai-plugin-*.jar is pure
 # org.neo4j.* and is kept.
 # ThirdPartyLicenses.txt (shipped at this exact release's archive
-# root, 2492 lines) additionally documents these licenses across the
-# 235 bundled lib/*.jar dependencies -- confirmed by grepping its own
+# root, 2550 lines) additionally documents these licenses across the
+# 257 bundled lib/*.jar dependencies -- confirmed by grepping its own
 # section headers, not inferred from library names:
 # Apache Software License Version 2.0; BSD License; BSD License
 # 2-clause; BSD - Scala License; Common Development and Distribution

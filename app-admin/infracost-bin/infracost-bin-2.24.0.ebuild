@@ -14,20 +14,9 @@ SRC_URI="
 "
 S="${WORKDIR}"
 
-# lichen against both release binaries resolves every embedded Go module to
-# Apache-2.0, BSD-3-Clause (-> BSD), MIT, MPL-2.0, or Unlicense, with a
-# single exception: github.com/infracost/go-proto@v1.57.1 ships no LICENSE
-# file and pkg.go.dev's own scanner reports "None detected" for it too --
-# this is not a classifier false positive, it is genuinely missing from
-# upstream. go-proto is Infracost's own first-party module (sibling of the
-# Apache-2.0 infracost/proto and infracost/config also embedded here) and is
-# shipped by its own copyright holder as compiled code inside this
-# Apache-2.0-declared infracost/cli release, so it is treated as covered by
-# the project's own Apache-2.0 license here; upstream should still be asked
-# to add a LICENSE file. apparentlymart/go-textseg additionally carries
-# Unicode-DFS-2016 alongside its MIT/Apache-2.0 dual grant. Both amd64 and
-# arm64 embed an identical dependency/version set (verified via
-# `go version -m`); only the CGO_ENABLED build tag differs between them.
+# The v1.58.0 go-proto module archive lacks a separate license file.
+# Treat it as part of the Apache-2.0 Infracost distribution pending
+# upstream clarification. go-textseg also ships Unicode-DFS-2016.
 LICENSE="Apache-2.0 BSD MIT MPL-2.0 Unicode-DFS-2016 Unlicense"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"

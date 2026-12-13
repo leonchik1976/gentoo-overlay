@@ -21,15 +21,13 @@ SRC_URI="
 S="${WORKDIR}"
 
 LICENSE="Apache-2.0 BSD MIT"
-# k3s's own go.mod lists 464 direct and indirect modules. The license
-# set below was established for the previous release. The newly named
-# google/nftables, pb33f/ordered-map/v2, and go-openapi/swag/pools modules
-# are Apache-2.0 upstream. The cadvisor/lib module path and changed
-# module versions were not exhaustively re-audited.
+# The new option, otel/log and ini.v1 modules use Apache-2.0.
+# The remaining Go module licenses were carried forward. Changes to
+# individual transitive dependency versions were not exhaustively audited.
 LICENSE+="
 	BSD BSD-2 CC-BY-SA-4.0 ISC MIT MPL-2.0 POSTGRESQL
 "
-# Plus the embedded k3s-root userspace (v0.15.2, pinned in scripts/version.sh
+# Plus the embedded k3s-root userspace (v0.15.4, pinned in scripts/version.sh
 # and baked into the binary via go:embed): a Buildroot-produced static
 # busybox/coreutils/iproute2/iptables-nft/nftables/ipset/ebtables/ethtool/
 # conntrack-tools/slirp4netns/fuse-overlayfs image plus their library deps
