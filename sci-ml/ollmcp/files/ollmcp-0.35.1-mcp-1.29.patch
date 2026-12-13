@@ -1,0 +1,421 @@
+Use the v1 SDK shared with Semgrep and PostHog. Drop when the dependency
+graph permits upstream MCP 2 and the v2 transports can be used unchanged.
+
+--- a/mcp_client_for_ollama/client.py
++++ b/mcp_client_for_ollama/client.py
+@@ -503,14 +503,14 @@
+         for content_item in result.content:
+             if hasattr(content_item, 'type') and content_item.type == "image":
+                 base64_data = getattr(content_item, 'data', '')
+-                mime_type = getattr(content_item, 'mime_type', 'unknown')
++                mime_type = getattr(content_item, 'mimeType', 'unknown')
+                 tool_images.append(base64_data)
+                 if has_vision:
+                     text_parts.append(f"[Image: {mime_type}, {len(base64_data)} bytes]")
+                 else:
+                     text_parts.append(f"[Image returned but not processed: {mime_type} - current model does not support vision]")
+             elif hasattr(content_item, 'type') and content_item.type == "audio":
+-                mime_type = getattr(content_item, 'mime_type', 'unknown')
++                mime_type = getattr(content_item, 'mimeType', 'unknown')
+                 data = getattr(content_item, 'data', '')
+                 text_parts.append(f"[Audio returned but not processed: {mime_type}, {len(data)} bytes - Ollama does not support audio input]")
+             elif hasattr(content_item, 'type') and content_item.type == "resource" and hasattr(content_item, 'resource'):
+@@ -518,14 +518,14 @@
+                 #       content_item.resource and forward to LLM once resource support is implemented.
+                 resource = content_item.resource
+                 uri = getattr(resource, 'uri', 'unknown')
+-                mime_type = getattr(resource, 'mime_type', 'unknown')
++                mime_type = getattr(resource, 'mimeType', 'unknown')
+                 text_parts.append(f"[Resource returned but not processed: {uri} ({mime_type}) - resource support not yet implemented]")
+             elif hasattr(content_item, 'type') and content_item.type == "resource_link":
+                 # TODO: Handle MCP resource links (type="resource_link") — fetch content via
+                 #       resources/read using the URI once resource support is implemented.
+                 uri = getattr(content_item, 'uri', 'unknown')
+                 name = getattr(content_item, 'name', '')
+-                mime_type = getattr(content_item, 'mime_type', 'unknown')
++                mime_type = getattr(content_item, 'mimeType', 'unknown')
+                 label = f" ({name})" if name else ""
+                 text_parts.append(f"[Resource link returned but not fetched: {uri}{label} ({mime_type}) - resource support not yet implemented]")
+             elif hasattr(content_item, 'text'):
+@@ -550,8 +550,8 @@
+         # model nothing) and with ensure_ascii=False, since escaping non-ASCII
+         # to \uXXXX inflates the payload and small local models echo the escapes
+         # back verbatim.
+-        if not has_server_text and result.structured_content is not None:
+-            text_parts.append(json.dumps(result.structured_content, separators=(",", ":"), ensure_ascii=False, default=str))
++        if not has_server_text and result.structuredContent is not None:
++            text_parts.append(json.dumps(result.structuredContent, separators=(",", ":"), ensure_ascii=False, default=str))
+ 
+         tool_response = "\n\n".join(text_parts) if text_parts else "Tool executed successfully (no text content returned)"
+         return tool_response, tool_images
+--- a/mcp_client_for_ollama/resources/handler.py
++++ b/mcp_client_for_ollama/resources/handler.py
+@@ -65,16 +65,16 @@
+             for resource in resources:
+                 uri = str(resource.uri)
+                 name = resource.name
+-                mime_type = getattr(resource, 'mime_type', '') or ''
++                mime_type = getattr(resource, 'mimeType', '') or ''
+                 description = getattr(resource, 'description', '') or ''
+                 is_binary = self._is_binary_type(mime_type)
+                 type_display = f"{mime_type} [red][binary][/red]" if is_binary and mime_type else mime_type
+                 table.add_row(uri, name, type_display, description)
+ 
+             for template in templates:
+-                uri_template = template.uri_template
++                uri_template = template.uriTemplate
+                 name = template.name
+-                mime_type = getattr(template, 'mime_type', '') or ''
++                mime_type = getattr(template, 'mimeType', '') or ''
+                 description = getattr(template, 'description', '') or ''
+                 table.add_row(
+                     uri_template,
+@@ -174,7 +174,7 @@
+             images: List[str] = []
+ 
+             for content in read_result.contents:
+-                mime_type = getattr(content, 'mime_type', None) or ''
++                mime_type = getattr(content, 'mimeType', None) or ''
+ 
+                 if hasattr(content, 'blob') and content.blob:
+                     if mime_type.startswith(_IMAGE_MIME_PREFIXES):
+--- a/mcp_client_for_ollama/resources/manager.py
++++ b/mcp_client_for_ollama/resources/manager.py
+@@ -37,7 +37,7 @@
+                     'name': resource.name,
+                     'server': server_name,
+                     'description': getattr(resource, 'description', None),
+-                    'mimeType': getattr(resource, 'mime_type', None),
++                    'mimeType': getattr(resource, 'mimeType', None),
+                 })
+         return resources
+ 
+@@ -47,11 +47,11 @@
+         for server_name, server_templates in self.templates_by_server.items():
+             for template in server_templates:
+                 templates.append({
+-                    'uriTemplate': template.uri_template,
++                    'uriTemplate': template.uriTemplate,
+                     'name': template.name,
+                     'server': server_name,
+                     'description': getattr(template, 'description', None),
+-                    'mimeType': getattr(template, 'mime_type', None),
++                    'mimeType': getattr(template, 'mimeType', None),
+                 })
+         return templates
+ 
+@@ -68,5 +68,5 @@
+                 uris.add(str(resource.uri))
+         for templates in self.templates_by_server.values():
+             for template in templates:
+-                uris.add(template.uri_template)
++                uris.add(template.uriTemplate)
+         return uris
+--- a/mcp_client_for_ollama/server/connector.py
++++ b/mcp_client_for_ollama/server/connector.py
+@@ -7,13 +7,12 @@
+ import asyncio
+ import os
+ import shutil
+-import warnings
+ from contextlib import AsyncExitStack
+ from typing import Dict, List, Any, Optional, Tuple
+ from rich.console import Console
+ from rich.panel import Panel
+-import httpx2
+-from mcp import ClientSession, MCPDeprecationWarning, Tool
++import httpx
++from mcp import ClientSession, Tool
+ from mcp.client.stdio import stdio_client, StdioServerParameters
+ from mcp.client.sse import sse_client
+ from mcp.client.streamable_http import streamable_http_client
+@@ -246,19 +245,19 @@
+                     headers = self._get_headers_from_server(server)
+ 
+                     # streamable_http_client takes no transport-level options: headers,
+-                    # timeouts and redirects are configured on the httpx2 client instead.
++                    # timeouts and redirects are configured on the httpx client instead.
+                     # The values mirror the ones the SDK applies to a client of its own.
+                     http_client = await local_stack.enter_async_context(
+-                        httpx2.AsyncClient(
++                        httpx.AsyncClient(
+                             headers=headers,
+-                            timeout=httpx2.Timeout(30, read=300),
++                            timeout=httpx.Timeout(30, read=300),
+                             follow_redirects=True,
+                         )
+                     )
+                     transport = await local_stack.enter_async_context(
+                         streamable_http_client(url, http_client=http_client)
+                     )
+-                    read_stream, write_stream = transport
++                    read_stream, write_stream, _ = transport
+                     session = await local_stack.enter_async_context(
+                         ClientSession(read_stream, write_stream, logging_callback=logging_callback)
+                     )
+@@ -393,8 +392,8 @@
+                     tool_copy = Tool(
+                         name=qualified_name,
+                         description=f"[{server_name}] {tool.description}" if hasattr(tool, 'description') else f"Tool from {server_name}",
+-                        input_schema=tool.input_schema,
+-                        output_schema=tool.output_schema
++                        inputSchema=tool.inputSchema,
++                        outputSchema=tool.outputSchema
+                     )
+                     server_tools.append(tool_copy)
+                     self.enabled_tools[qualified_name] = True
+@@ -442,7 +441,7 @@
+             if "resource_templates" not in skipped:
+                 try:
+                     templates_response = await session.list_resource_templates()
+-                    server_templates = templates_response.resource_templates
++                    server_templates = templates_response.resourceTemplates
+                     if server_templates:
+                         self.templates_by_server[server_name] = server_templates
+                 except asyncio.CancelledError:
+@@ -483,13 +482,7 @@
+         if not self.log_level or not (capabilities and getattr(capabilities, 'logging', None)):
+             return
+         try:
+-            # SEP-2577 deprecated the logging capability, so the SDK warns on every call.
+-            # It stays the only way to set a level on a 2025-era server, which is the era
+-            # ClientSession negotiates, and MCPDeprecationWarning subclasses UserWarning:
+-            # left alone it prints to stderr over whatever is being rendered.
+-            with warnings.catch_warnings():
+-                warnings.simplefilter("ignore", MCPDeprecationWarning)
+-                await session.set_logging_level(self.log_level)
++            await session.set_logging_level(self.log_level)
+         except Exception as e:
+             self.console.print(f"[yellow]Warning: Failed to set log level on {server_name}: {str(e)}[/yellow]")
+ 
+@@ -745,3 +738,5 @@
+         self.available_tools.clear()
+         self.enabled_tools.clear()
+         self.prompts_by_server.clear()
++        self.resources_by_server.clear()
++        self.templates_by_server.clear()
+--- a/mcp_client_for_ollama/tools/manager.py
++++ b/mcp_client_for_ollama/tools/manager.py
+@@ -55,7 +55,7 @@
+             "function": {
+                 "name": name,
+                 "description": tool.description,
+-                "parameters": tool.input_schema
++                "parameters": tool.inputSchema
+             }
+         })
+     return payload, wire_to_qualified
+@@ -582,7 +582,7 @@
+ 
+             # Schema content with JSON syntax highlighting
+             try:
+-                schema_json = json.dumps(tool.input_schema, indent=2)
++                schema_json = json.dumps(tool.inputSchema, indent=2)
+                 syntax = Syntax(schema_json, "json", theme="monokai", line_numbers=False)
+                 schema_panel = Panel(
+                     syntax,
+@@ -592,7 +592,7 @@
+                 self.console.print(schema_panel)
+             except Exception as e:
+                 error_panel = Panel(
+-                    f"[red]Error: {str(e)}[/red]\n[yellow]Raw: {tool.input_schema}[/yellow]",
++                    f"[red]Error: {str(e)}[/red]\n[yellow]Raw: {tool.inputSchema}[/yellow]",
+                     title="Schema Error",
+                     border_style="red"
+                 )
+--- a/mcp_client_for_ollama/utils/constants.py
++++ b/mcp_client_for_ollama/utils/constants.py
+@@ -1,7 +1,7 @@
+ """Constants used throughout the MCP Client for Ollama application."""
+ 
+ import os
+-from mcp.types.version import LATEST_HANDSHAKE_VERSION
++from mcp.types import LATEST_PROTOCOL_VERSION
+ 
+ # Default Claude config file location
+ DEFAULT_CLAUDE_CONFIG = os.path.expanduser("~/Library/Application Support/Claude/claude_desktop_config.json")
+@@ -63,10 +63,8 @@
+ # MCP Protocol Version - the revision the initialize handshake offers (currently "2025-11-25").
+ # The SDK handles backward compatibility with servers on older protocol versions:
+ # Supported versions: ["2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"]
+-# Deliberately not LATEST_PROTOCOL_VERSION: since SDK v2 that name means the newest revision
+-# the SDK speaks in any era ("2026-07-28"), which initialize cannot negotiate. Advertising it
+-# in the header would claim a revision the connection never agreed on.
+-MCP_PROTOCOL_VERSION = LATEST_HANDSHAKE_VERSION
++# The v1 SDK uses LATEST_PROTOCOL_VERSION for the initialize handshake.
++MCP_PROTOCOL_VERSION = LATEST_PROTOCOL_VERSION
+ 
+ # Startup ASCII banner shown when launching ollmcp
+ OLLMCP_ASCII_ART = r"""
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -11,7 +11,7 @@
+ dependencies = [
+     "any-llm-sdk[ollama,openai,atlascloud] ~=1.29.0",
+     "httpx>=0.27,<1",
+-    "mcp~=2.1.1",
++    "mcp==1.29.0",
+     "prompt-toolkit~=3.0.53",
+     "rich>=14.2.0,<14.3",
+     "typer~=0.27.0",
+--- a/tests/test_connector.py
++++ b/tests/test_connector.py
+@@ -359,7 +359,7 @@
+             mock_tool = MagicMock()
+             mock_tool.name = "test_tool"
+             mock_tool.description = "A test tool"
+-            mock_tool.input_schema = {}
++            mock_tool.inputSchema = {}
+             mock_tools_response = MagicMock()
+             mock_tools_response.tools = [mock_tool]
+             mock_session.list_tools.return_value = mock_tools_response
+@@ -476,8 +476,8 @@
+         mock_tool = MagicMock()
+         mock_tool.name = "spawn_actor"
+         mock_tool.description = "Spawn an actor"
+-        mock_tool.input_schema = {}
+-        mock_tool.output_schema = None
++        mock_tool.inputSchema = {}
++        mock_tool.outputSchema = None
+         mock_tools_response = MagicMock()
+         mock_tools_response.tools = [mock_tool]
+         mock_session.list_tools.return_value = mock_tools_response
+--- a/tests/test_resources.py
++++ b/tests/test_resources.py
+@@ -30,5 +30,5 @@
+         mock_resource.name = "test.txt"
+         mock_resource.description = "Test file"
+-        mock_resource.mime_type = "text/plain"
++        mock_resource.mimeType = "text/plain"
+ 
+         self.manager.set_resources({"test-server": [mock_resource]})
+@@ -39,8 +39,8 @@
+     def test_set_templates(self):
+         mock_template = MagicMock()
+-        mock_template.uri_template = "file:///{path}"
++        mock_template.uriTemplate = "file:///{path}"
+         mock_template.name = "Project Files"
+         mock_template.description = "Access project files"
+-        mock_template.mime_type = None
++        mock_template.mimeType = None
+ 
+         self.manager.set_templates({"test-server": [mock_template]})
+@@ -74,5 +74,5 @@
+             r.name = f"test{i}.txt"
+             r.description = f"Test file {i}"
+-            r.mime_type = "text/plain"
++            r.mimeType = "text/plain"
+             self.manager.set_resources({srv: [r]} if i == 1 else {**self.manager.resources_by_server, srv: [r]})
+ 
+@@ -85,5 +85,5 @@
+         mock_resource.name = "test.txt"
+         mock_resource.description = "Test file"
+-        mock_resource.mime_type = "text/plain"
++        mock_resource.mimeType = "text/plain"
+ 
+         self.manager.set_resources({"test-server": [mock_resource]})
+@@ -100,5 +100,5 @@
+ 
+         mock_template = MagicMock()
+-        mock_template.uri_template = "file:///{path}"
++        mock_template.uriTemplate = "file:///{path}"
+         mock_template.name = "Project Files"
+ 
+@@ -131,10 +131,10 @@
+ 
+         # Build a read_result with two text content blocks
+-        block1 = MagicMock(spec=['text', 'mime_type'])
++        block1 = MagicMock(spec=['text', 'mimeType'])
+         block1.text = "Hello"
+-        block1.mime_type = 'text/plain'
+-        block2 = MagicMock(spec=['text', 'mime_type'])
++        block1.mimeType = 'text/plain'
++        block2 = MagicMock(spec=['text', 'mimeType'])
+         block2.text = "World"
+-        block2.mime_type = 'text/plain'
++        block2.mimeType = 'text/plain'
+ 
+         mock_read_result = MagicMock()
+@@ -165,7 +165,7 @@
+         handler = ResourceHandler(console, manager, MagicMock())
+ 
+-        blob_block = MagicMock(spec=['blob', 'mime_type'])
++        blob_block = MagicMock(spec=['blob', 'mimeType'])
+         blob_block.blob = b"%PDF-binary-data"
+-        blob_block.mime_type = 'application/pdf'  # non-image binary
++        blob_block.mimeType = 'application/pdf'  # non-image binary
+ 
+         mock_read_result = MagicMock()
+@@ -195,7 +195,7 @@
+ 
+         raw_bytes = b"\x89PNG\r\nfakedata"
+-        blob_block = MagicMock(spec=['blob', 'mime_type'])
++        blob_block = MagicMock(spec=['blob', 'mimeType'])
+         blob_block.blob = raw_bytes
+-        blob_block.mime_type = 'image/png'
++        blob_block.mimeType = 'image/png'
+ 
+         mock_read_result = MagicMock()
+@@ -229,7 +229,7 @@
+ 
+         b64_string = base64.b64encode(b"fakepng").decode('ascii')
+-        blob_block = MagicMock(spec=['blob', 'mime_type'])
++        blob_block = MagicMock(spec=['blob', 'mimeType'])
+         blob_block.blob = b64_string  # already a string
+-        blob_block.mime_type = 'image/png'
++        blob_block.mimeType = 'image/png'
+ 
+         mock_read_result = MagicMock()
+@@ -271,5 +271,5 @@
+ 
+             mock_template = MagicMock()
+-            mock_template.uri_template = "file:///{path}"
++            mock_template.uriTemplate = "file:///{path}"
+             mock_template.name = "Project Files"
+ 
+@@ -278,5 +278,5 @@
+ 
+             mock_templates_response = MagicMock()
+-            mock_templates_response.resource_templates = [mock_template]
++            mock_templates_response.resourceTemplates = [mock_template]
+ 
+             mock_session.initialize.return_value = mock_init_result
+@@ -297,5 +297,5 @@
+                 assert connector.resources_by_server["test-server"][0].uri == "file:///test.txt"
+                 assert "test-server" in connector.templates_by_server
+-                assert connector.templates_by_server["test-server"][0].uri_template == "file:///{path}"
++                assert connector.templates_by_server["test-server"][0].uriTemplate == "file:///{path}"
+                 mock_session.list_resources.assert_called_once()
+                 mock_session.list_resource_templates.assert_called_once()
+--- /dev/null
++++ b/tests/test_mcp_v1.py
+@@ -0,0 +1,29 @@
++import asyncio
++from contextlib import AsyncExitStack
++
++from mcp_client_for_ollama.server.connector import ServerConnector
++from mcp.types import CallToolResult, TextContent, LATEST_PROTOCOL_VERSION
++
++from mcp_client_for_ollama.client import MCPClient
++from mcp_client_for_ollama.utils.constants import MCP_PROTOCOL_VERSION
++
++
++def test_handshake_version():
++    assert MCP_PROTOCOL_VERSION == LATEST_PROTOCOL_VERSION
++
++
++def test_structured_only_and_text_precedence():
++    result = CallToolResult(content=[], structuredContent={"value": "café"})
++    extract = MCPClient._extract_tool_response
++    assert extract(None, result)[0] == '{"value":"café"}'
++    result.content.append(TextContent(type="text", text="summary"))
++    assert extract(None, result)[0] == "summary"
++
++
++def test_disconnect_discards_resources_and_templates():
++    connector = ServerConnector(AsyncExitStack())
++    connector.resources_by_server["old"] = [object()]
++    connector.templates_by_server["old"] = [object()]
++    asyncio.run(connector.disconnect_all_servers())
++    assert not connector.resources_by_server
++    assert not connector.templates_by_server

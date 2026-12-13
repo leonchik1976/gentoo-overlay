@@ -1,0 +1,62 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+# Based on anthropic-0.116.0::guru by Florian Albrechtskirchinger.
+DISTUTILS_USE_PEP517=hatchling
+PYTHON_COMPAT=( python3_{13..14} )
+
+inherit distutils-r1 optfeature pypi
+
+DESCRIPTION="The official Python library for the Anthropic API"
+HOMEPAGE="
+	https://github.com/anthropics/anthropic-sdk-python
+	https://pypi.org/project/anthropic
+"
+
+LICENSE="MIT"
+SLOT="0"
+KEYWORDS="~amd64 ~arm64"
+
+RDEPEND="
+	>=dev-python/anyio-3.5.0[${PYTHON_USEDEP}]
+	<dev-python/anyio-5[${PYTHON_USEDEP}]
+	>=dev-python/distro-1.7.0[${PYTHON_USEDEP}]
+	<dev-python/distro-2[${PYTHON_USEDEP}]
+	>=dev-python/docstring-parser-0.15[${PYTHON_USEDEP}]
+	<dev-python/docstring-parser-1[${PYTHON_USEDEP}]
+	>=dev-python/httpx-0.25.0[${PYTHON_USEDEP}]
+	<dev-python/httpx-1[${PYTHON_USEDEP}]
+	>=dev-python/jiter-0.4.0[${PYTHON_USEDEP}]
+	<dev-python/jiter-1[${PYTHON_USEDEP}]
+	>=dev-python/pydantic-1.9.0[${PYTHON_USEDEP}]
+	<dev-python/pydantic-3[${PYTHON_USEDEP}]
+	>=dev-python/sniffio-1[${PYTHON_USEDEP}]
+	<dev-python/sniffio-2[${PYTHON_USEDEP}]
+	>=dev-python/typing-extensions-4.14[${PYTHON_USEDEP}]
+	<dev-python/typing-extensions-5[${PYTHON_USEDEP}]
+"
+BDEPEND+="
+	>=dev-python/hatch-fancy-pypi-readme-22.4[${PYTHON_USEDEP}]
+	<dev-python/hatch-fancy-pypi-readme-26[${PYTHON_USEDEP}]
+"
+
+EPYTEST_PLUGINS=()
+distutils_enable_tests pytest
+
+python_test() {
+	# Pure unit tests need neither the Stainless server nor snapshot fixtures.
+	epytest -c /dev/null --noconftest tests/test_{qs,required_args}.py
+}
+
+pkg_postinst() {
+	optfeature "alternative async HTTP client support" \
+		"dev-python/aiohttp >=dev-python/httpx-aiohttp-0.1.9"
+	optfeature "Google Cloud Vertex AI integration" \
+		">=dev-python/google-auth-2 dev-python/requests"
+	optfeature "Amazon Web Services (AWS) Bedrock integration" \
+		">=dev-python/boto3-1.28.57 >=dev-python/botocore-1.31.57"
+	optfeature "Model Context Protocol (MCP) support" \
+		">=dev-python/mcp-1.0"
+}
