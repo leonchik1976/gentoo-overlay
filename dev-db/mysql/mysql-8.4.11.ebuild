@@ -265,7 +265,7 @@ src_configure() {
 		-DWITH_ICU=$(usex server system none)
 		-DWITH_JEMALLOC=$(usex jemalloc)
 		-DWITH_KERBEROS=none
-		-DWITH_LDAP=none
+		-DWITH_LDAP=system
 		-DWITH_LZ4=system
 		-DWITH_NUMA=$(usex numa)
 		-DWITH_PROTOBUF=$(usex server bundled none) # Cannot handle protobuf >23 bug #912797
