@@ -1,0 +1,14 @@
+Copy the const KMS configuration. Cython 3.3.2 generates a move helper
+that takes a non-const reference and cannot bind to config.
+
+--- a/pyarrow/_parquet_encryption.pyx
++++ b/pyarrow/_parquet_encryption.pyx
+@@ -297,7 +297,7 @@
+     @staticmethod
+     cdef wrap(const CKmsConnectionConfig& config):
+         result = KmsConnectionConfig()
+-        result.configuration = make_shared[CKmsConnectionConfig](move(config))
++        result.configuration = make_shared[CKmsConnectionConfig](config)
+         return result
+ 
+ 

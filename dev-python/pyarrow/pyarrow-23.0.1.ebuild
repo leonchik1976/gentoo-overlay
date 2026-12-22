@@ -54,6 +54,8 @@ EPYTEST_PLUGINS=( hypothesis )
 EPYTEST_XDIST=1
 distutils_enable_tests pytest
 
+PATCHES=( "${FILESDIR}/${P}-kms-const.patch" )
+
 src_prepare() {
 	distutils-r1_src_prepare
 
