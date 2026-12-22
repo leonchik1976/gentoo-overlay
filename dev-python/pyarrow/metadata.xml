@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>leonchik1976@gmail.com</email>
+		<name>Leonid Kopylov</name>
+	</maintainer>
+	<use>
+		<flag name="parquet">Enables read/write parquet data format</flag>
+	</use>
+	<upstream>
+		<remote-id type="pypi">pyarrow</remote-id>
+		<remote-id type="github">apache/arrow</remote-id>
+	</upstream>
+</pkgmetadata>
