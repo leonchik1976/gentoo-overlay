@@ -1,0 +1,51 @@
+# Copyright 2023~2025 Sarah Mia Leibbrand
+# Distributed under the terms of the GNU General Public License v3
+
+# This file contains descriptions of BUDGIE_APPLETS USE_EXPAND flags
+
+recommended - Install most applets available that can be used without specific issues
+app-launcher - Applet to provide an alternative means to launch applications
+applications-menu - Stylish Applications Menu
+brightness-controller - Applet to control the brightness of the screen
+clockworks - Applet to display clock across multiple time zones
+countdown - Applet providing a countdown capability
+dropby - Applet to popup when a USB device is connected
+extras-daemon - Extras daemon for budgie-extras capabilities
+fuzzyclock - Show the time in a fuzzy way
+hotcorners - Applet providing hotcorners capabilities
+kangaroo - Applet to allow quick file-browsing
+keyboard-autoswitch - Applet adding the ability to set a different keyboard layout per application
+network-manager - Network Manager Applet
+window-previews - Provides window previews capabilities
+quickchar - GUI to find and choose locale characters
+quicknote - Applet providing simple notes capability
+recently-used - Applet displays files recently accessed
+rotation-lock - Applet to lock or unlock the screen rotation
+showtime - Applet displaying date and time
+take-a-break - Applet to prompt when to take-a-break for a set period of time
+trash - Applet allows access to trash capabilities
+visualspace - Show and manage windows in workspaces
+wallstreet - Change wallpaper from a folder on a schedule
+show-weather - Applet to display the weather and forecast
+window-shuffler - Keyboard and GUI friendly window-tiling capability
+workspace-stopwatch - Workspace usage tracker
+workspace-switcher - Applet providing per workspace wallpaper
+screencast - Applet wrapper around wf-recorder. Allows recording of whole screen displays or areas.
+analogue-clock - Add an analogue clock to the Budgie Panel
+brightness-control - A small more simple brightness control applet
+calendar - A budgie-desktop applet to show hours with custom formats and a calendar in a popover
+clipboard - A clipboard manager applet that can help you to store and manage clipboard content
+haste - Post any text, be it code or prose, to various services directly from your desktop
+pixel-saver - This applet hides the title bar from maximized windows and creates a new one inside the panel
+screenshot - Take a screenshot of your desktop, a window or region, save to disk and upload
+systemmonitor - System Monitor that can help you track your cpu, ram, swap, network and uptime
+cputemp - Applet showing system cpu temperature.
+performance-gauge - Applet showing a CPU, Memory or Storage gauge on your Budgie panel
+user-indicator-redux - Applet to manage your user session from the Budgie panel
+media-player - Highly customizable applet for controlling all of your playing media
+hostname - Applet showing your hostname (or any string of your choice) on your Budgie panel
+cpufreq - Applet to control the frequency of the processor (Sandy Bridge and newer)
+lightpad - Lightweight and stylish fullscreen application launcher
+indicator - AppIndicator applet
+indicator-sysmonitor - Application Indicator showing cpu temperature, memory, network speed, cpu usage, public IP address and internet connection status
+browser-profile-launcher - Applet listing and launches Chromium Browser and Google Chrome user profiles
