@@ -1,0 +1,81 @@
+Use the locked standalone Node for the private Host on both Linux targets.
+This permits the upstream Node builds of sharp and the other native modules.
+Leave CLI registration, protocol defaults and updates to the user and Portage.
+Require local assets and use unzip for wheels (extract-zip stalled on Linux).
+--- a/apps/desktop/src/main.ts
++++ b/apps/desktop/src/main.ts
+@@ -209,7 +209,7 @@
+
+ function runtimeResources(): RuntimeResources {
+   const development = !app.isPackaged
+-  const node = process.execPath
++  const node = join(process.resourcesPath, 'runtime', 'primary-runtime', 'dependencies', 'node', 'bin', 'node')
+   const nodeBin = development ? join(app.getAppPath(), 'scripts', 'node-bin') : join(process.resourcesPath, 'runtime', 'bin')
+   const pnpm = (development ? process.env.DSH_DESKTOP_PNPM_ENTRY : undefined)
+     ?? (development ? join(app.getAppPath(), 'node_modules', 'pnpm', 'bin', 'pnpm.mjs')
+@@ -485,7 +485,7 @@
+   }
+   const commandManager = new DesktopCommandManager({
+     resources: process.resourcesPath,
+-    isPackaged: app.isPackaged,
++    isPackaged: false,
+     isInstalledLocation: () => process.platform !== 'darwin' || app.isInApplicationsFolder(),
+     isInstalling: () => updateState.phase === 'installing',
+     isQuitting,
+@@ -1586,7 +1586,6 @@
+     window.focus()
+   }
+
+-  if (app.isPackaged || process.env.DSH_DESKTOP_DEV_APP === '1') app.setAsDefaultProtocolClient('dsh')
+   app.on('open-url', (event, url) => {
+     event.preventDefault()
+     if (url === 'dsh://open' || url === 'dsh://open/') focusPrimaryWindow()
+--- a/apps/desktop/src/update-coordinator.ts
++++ b/apps/desktop/src/update-coordinator.ts
+@@ -64,7 +64,7 @@
+     private readonly publish: (state: DesktopUpdateState) => DesktopUpdateState,
+     private readonly beforeRestart: () => Promise<boolean>,
+     private readonly updater: AppUpdater = autoUpdater,
+-    private readonly enabled: () => boolean = () => app.isPackaged && existsSync(join(process.resourcesPath, 'app-update.yml')),
++    private readonly enabled: () => boolean = () => false,
+     private readonly currentVersion: () => string = () => app.getVersion(),
+     private readonly downloadResult?: (success: boolean, reason?: string) => void,
+     private channel: DesktopUpdateChannel = 'nightly',
+--- a/scripts/primary-runtime/prepare.ts
++++ b/scripts/primary-runtime/prepare.ts
+@@ -31,11 +31,7 @@
+   try { bytes = readFileSync(destination) } catch (error) {
+     if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
+     cached = false
+-    const timeout = Number(process.env.DSH_RESOURCE_DOWNLOAD_TIMEOUT_MS ?? '300000')
+-    if (!Number.isSafeInteger(timeout) || timeout < 1 || timeout > 2_147_483_647) throw new Error('DSH_RESOURCE_DOWNLOAD_TIMEOUT_MS must be an integer from 1 to 2147483647')
+-    const response = await fetch(url, { signal: AbortSignal.timeout(timeout) })
+-    if (!response.ok) throw new Error(`primary runtime download: ${String(response.status)} ${url}`)
+-    bytes = Buffer.from(await response.arrayBuffer())
++    throw new Error("Missing offline asset: " + url)
+   }
+   if (createHash(algorithm).update(bytes).digest('hex') !== sha256) {
+     rmSync(destination, { force: true })
+@@ -138,15 +134,13 @@
+  * @returns Resolves after extraction without command wrappers; rejects other wheel installation schemes.
+  */
+ export async function unpackPrimaryRuntimeWheel(archive: string, destination: string): Promise<void> {
+-  await extractZip(archive, {
+-    dir: destination,
+-    onEntry: (entry) => {
+-      const [directory, scheme] = entry.fileName.split('/')
+-      if (directory?.endsWith('.data') && scheme !== '' && scheme !== 'scripts') {
+-        throw new Error(`primary runtime: wheel requires unsupported installation paths: ${entry.fileName}`)
+-      }
+-    },
+-  })
++  for (const name of execFileSync("unzip", ["-Z1", archive], { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 }).trimEnd().split("\n")) {
++    const [directory, scheme] = name.split("/")
++    if (directory?.endsWith(".data") && scheme !== "" && scheme !== "scripts") {
++      throw new Error("Unsupported wheel installation path: " + name)
++    }
++  }
++  execFileSync("unzip", ["-qo", archive, "-d", destination])
+ }
+
+ /**

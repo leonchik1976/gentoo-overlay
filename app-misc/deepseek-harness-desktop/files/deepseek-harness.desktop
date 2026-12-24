@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=DeepSeek Harness
+Type=Application
+Exec=deepseek-harness-desktop %U
+Icon=deepseek-harness
+StartupWMClass=deepseek-harness
+Categories=Development;
+MimeType=x-scheme-handler/dsh;
