@@ -1,0 +1,110 @@
+Adapt GURU MEGAsync patches for system libraries and offline builds.
+Use GNUInstallDirs, omit vcpkg deployment and keep internal SDK targets static.
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -65,5 +65,3 @@
+ # Load the MEGA targets
+ add_subdirectory(src)
+ 
+-include(get_clang_format)
+-get_clang_format()
+--- a/cmake/modules/desktopapp_configuration.cmake
++++ b/cmake/modules/desktopapp_configuration.cmake
+@@ -29,8 +29,6 @@
+     # Note: using cmake --install --prefix /some/prefix will keep the RPATH as configured above.
+     #       Used for building packages: in which install dir is a path construction folder that will not be there in packages
+ 
+-    set(CMAKE_INSTALL_LIBDIR "opt/megasync/lib") # override default "lib" from GNUInstallDirs
+-    set(CMAKE_INSTALL_BINDIR "usr/bin") # override default "bin" from GNUInstallDirs
+ 
+     # Override CMAKE_INSTALL_PREFIX
+     if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT) # In consecutive runs it will always be undef/false
+@@ -38,7 +36,6 @@
+         set(CMAKE_INSTALL_PREFIX "" CACHE PATH "" FORCE) # Set value in cache for consecutive runs
+     endif()
+ 
+-    list(APPEND CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR}")
+ 
+     message(STATUS "Current installation path for ${PROJECT_NAME} project: \"${CMAKE_INSTALL_PREFIX}\"")
+ 
+--- a/cmake/modules/desktopapp_options.cmake
++++ b/cmake/modules/desktopapp_options.cmake
+@@ -41,8 +41,6 @@
+     set(USE_LIBUV ON) # Used by the Qt Desktop App: Includes the library and turns on internal web and ftp server functionality in the SDK.
+     set(ENABLE_LOG_PERFORMANCE ON)
+     set(ENABLE_QT_BINDINGS ON)
+-    set(ENABLE_ISOLATED_GFX ON)
+-    set(ENABLE_MEDIA_FILE_METADATA ON)
+ endif()
+ 
+ include(sdklib_options)
+--- a/src/MEGASync/CMakeLists.txt
++++ b/src/MEGASync/CMakeLists.txt
+@@ -221,13 +221,6 @@
+ 
+     set(vcpkg_lib_folder "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/$<$<CONFIG:Debug>:debug/>lib/")
+ 
+-    install(DIRECTORY "${vcpkg_lib_folder}"
+-        TYPE LIB # In CMAKE_INSTALL_LIBDIR directory
+-        FILES_MATCHING
+-        PATTERN "*.so*"
+-        PATTERN "manual-link" EXCLUDE
+-        PATTERN "pkgconfig" EXCLUDE
+-    )
+ 
+     if(DEPLOY_QT_LIBRARIES)
+         include(desktopapp_deploy_qt)
+--- a/src/MEGASync/control/control.cmake
++++ b/src/MEGASync/control/control.cmake
+@@ -115,6 +115,9 @@
+     ${CMAKE_CURRENT_LIST_DIR}/state_machines/DiscountStateMachine.cpp
+ )
+ 
++find_package(ZLIB REQUIRED)
++target_link_libraries(${ExecutableTarget} PRIVATE ZLIB::ZLIB)
++
+ target_sources(${ExecutableTarget}
+     PRIVATE
+     ${DESKTOP_APP_CONTROL_HEADERS}
+--- a/src/MEGASync/mega/bindings/qt/CMakeLists.txt
++++ b/src/MEGASync/mega/bindings/qt/CMakeLists.txt
+@@ -1,4 +1,4 @@
+-add_library(SDKQtBindings)
++add_library(SDKQtBindings STATIC)
+ add_library(MEGA::SDKQtBindings ALIAS SDKQtBindings)
+ 
+ target_sources(SDKQtBindings
+--- a/src/MEGASync/mega/cmake/modules/sdklib_libraries.cmake
++++ b/src/MEGASync/mega/cmake/modules/sdklib_libraries.cmake
+@@ -109,7 +109,7 @@
+ 
+         find_package(PkgConfig REQUIRED) # For libraries loaded using pkg-config
+ 
+-        pkg_check_modules(cryptopp REQUIRED IMPORTED_TARGET libcrypto++)
++        pkg_check_modules(cryptopp REQUIRED IMPORTED_TARGET libcryptopp)
+         target_link_libraries(SDKlib PUBLIC PkgConfig::cryptopp) # TODO: Private for SDK core
+ 
+         pkg_check_modules(sodium REQUIRED IMPORTED_TARGET libsodium)
+--- a/src/MEGASync/mega/cmake/modules/sdklib_target.cmake
++++ b/src/MEGASync/mega/cmake/modules/sdklib_target.cmake
+@@ -1,5 +1,5 @@
+ ## SDKlib target ##
+-add_library(SDKlib)
++add_library(SDKlib STATIC)
+ add_library(MEGA::SDKlib ALIAS SDKlib)
+ 
+ set(SDKLIB_PUB_HEADERS
+--- a/src/MEGASync/mega/tools/gfxworker/CMakeLists.txt
++++ b/src/MEGASync/mega/tools/gfxworker/CMakeLists.txt
+@@ -67,9 +67,11 @@
+     src/main.cpp
+ )
+ 
++find_package(ZLIB REQUIRED)
+ target_link_libraries(gfxworker
+     PRIVATE
+     libgfxworker
++    ZLIB::ZLIB
+ )
+ 
+ # Adjust compilation flags for warnings and errors for gfxworker

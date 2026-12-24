@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>leonchik1976@gmail.com</email>
+		<name>Leonid Kopylov</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">meganz/MEGAsync</remote-id>
+	</upstream>
+	<use>
+		<flag name="dolphin">Build a plugin for Dolphin</flag>
+		<flag name="mediainfo">Use <pkg>media-libs/libmediainfo</pkg> to determine media properties</flag>
+		<flag name="nautilus">Build a plugin for Nautilus</flag>
+		<flag name="nemo">Build a plugin for Nemo</flag>
+		<flag name="thumbnail">Build the thumbnail worker for images and videos</flag>
+		<flag name="thunar">Build a plugin for Thunar</flag>
+	</use>
+</pkgmetadata>
