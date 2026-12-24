@@ -17,17 +17,19 @@ KEYWORDS="~amd64 ~arm64"
 
 BDEPEND+="
 	>=dev-python/uv-0.13.8
-	<dev-python/uv-0.14
+	<dev-python/uv-0.15
 	>=dev-python/gpep517-16[${PYTHON_USEDEP}]
 	test? ( dev-python/pytest-asyncio[${PYTHON_USEDEP}] )
 "
+
+# uv 0.14 uses its bundled backend only when build-system.requires allows it.
+PATCHES=( "${FILESDIR}/${P}-uv-0.14.patch" )
 
 EPYTEST_PLUGINS=( pytest-asyncio )
 EPYTEST_IGNORE=( tests/test_benchmarks.py )
 distutils_enable_tests pytest
 
 python_compile() {
-	# Keep the backend version bound in sync with upstream pyproject.toml.
 	uv build --offline --no-cache --no-python-downloads --no-build-isolation \
 		--python "${PYTHON}" --wheel --out-dir "${BUILD_DIR}/wheel" \
 		|| die "Wheel build failed"
