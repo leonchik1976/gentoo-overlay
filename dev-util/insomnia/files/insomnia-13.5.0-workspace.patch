@@ -1,0 +1,39 @@
+Use the locked root @types/node and graphql versions satisfying
+packages/insomnia-test/package.json during offline npm ci.
+
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -27649,16 +27649,6 @@
+         "@types/send": "*"
+       }
+     },
+-    "packages/insomnia-test/node_modules/@types/node": {
+-      "version": "26.6.2",
+-      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.2.tgz",
+-      "integrity": "sha512-X1P21scMv4zGKLYqjdGjaKa7COa0RKVYYZZN/NfvLQ1JegxFhdhpZG/Lyn8AXx6CDUavKAd11v6BvfpkDByK8g==",
+-      "dev": true,
+-      "license": "MIT",
+-      "dependencies": {
+-        "undici-types": "~8.9.0"
+-      }
+-    },
+     "packages/insomnia-test/node_modules/@types/send": {
+       "version": "0.17.6",
+       "resolved": "https://registry.npmjs.org/@types/send/-/send-0.17.6.tgz",
+@@ -27843,16 +27833,6 @@
+         "node": ">= 0.6"
+       }
+     },
+-    "packages/insomnia-test/node_modules/graphql": {
+-      "version": "17.0.2",
+-      "resolved": "https://registry.npmjs.org/graphql/-/graphql-17.0.2.tgz",
+-      "integrity": "sha512-FRWbddMxfkjiB7z+aQDWIR+E34xo9I8c9mtK2RPv8PmMzKRvrdsreHL/Ui/TmwHJfhHChEtsFPyMHKI+xuarQQ==",
+-      "dev": true,
+-      "license": "MIT",
+-      "engines": {
+-        "node": "^22.0.0 || ^24.0.0 || ^25.0.0 || >=26.0.0"
+-      }
+-    },
+     "packages/insomnia-test/node_modules/iconv-lite": {
+       "version": "0.4.24",
+       "resolved": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.4.24.tgz",

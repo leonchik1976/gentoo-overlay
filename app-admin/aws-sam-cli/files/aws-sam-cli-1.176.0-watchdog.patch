@@ -1,0 +1,42 @@
+Support watchdog 4.0.2 through 7.x in sync and local reload.
+Use keyword-only recursive (watchdog #1057) and a recursive glob
+for absolute paths (watchdog #1101). Match the distribution metadata.
+
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -47,7 +47,7 @@
+     "requests>=2.32.5,<2.35.0",
+     "aws_lambda_builders==1.73.0",
+     "tomlkit==0.15.1",
+-    "watchdog==4.0.2",
++    "watchdog>=4.0.2,<8",
+     "rich>=14.3.3,<15.1.0",
+     "pyopenssl>=25.3,<26.5",
+     # Pin to <4.27 until SAM-T no longer uses RefResolver
+--- a/samcli/lib/utils/path_observer.py
++++ b/samcli/lib/utils/path_observer.py
+@@ -167,7 +167,7 @@
+             ObservedWatch corresponding to the PathHandler.
+             If static_folder is True, the parent folder watch will be returned instead.
+         """
+-        watch: ObservedWatch = self.schedule(path_handler.event_handler, str(path_handler.path), path_handler.recursive)
++        watch: ObservedWatch = self.schedule(path_handler.event_handler, str(path_handler.path), recursive=path_handler.recursive)
+         if path_handler.static_folder:
+             static_wrapper = StaticFolderWrapper(self, watch, path_handler)
+             parent_path_handler = static_wrapper.get_dir_parent_path_handler()
+--- a/samcli/lib/utils/file_observer.py
++++ b/samcli/lib/utils/file_observer.py
+@@ -445,11 +445,11 @@
+         self._watch_dog_observed_paths: Dict[str, List[str]] = {}
+         self._observer: BaseObserver = Observer()
+         self._code_modification_handler: PatternMatchingEventHandler = PatternMatchingEventHandler(
+-            patterns=["*"], ignore_patterns=[], ignore_directories=False
++            patterns=["**"], ignore_patterns=[], ignore_directories=False
+         )
+ 
+         self._code_deletion_handler: PatternMatchingEventHandler = PatternMatchingEventHandler(
+-            patterns=["*"], ignore_patterns=[], ignore_directories=False
++            patterns=["**"], ignore_patterns=[], ignore_directories=False
+         )
+ 
+         self._code_modification_handler.on_modified = self.on_change  # type: ignore

@@ -1,0 +1,12 @@
+Allow pyOpenSSL 26.5.x for cryptography 51, matching the dependency
+change proposed in https://github.com/aws/aws-sam-cli/pull/9483
+(bd118e04445d5ffd3d2e135e61e2620796a3513c). No lockfile changes
+are needed for the Gentoo build.
+
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -51,3 +51,3 @@
+     "rich>=14.3.3,<15.1.0",
+-    "pyopenssl>=25.3,<26.5",
++    "pyopenssl>=25.3,<26.6",
+     # Pin to <4.27 until SAM-T no longer uses RefResolver

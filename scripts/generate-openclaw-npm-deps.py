@@ -98,6 +98,7 @@ _KNOWN_SKIP_PREFIXES = (
     'node_modules/@koromix/koffi-win32-arm64',
     'node_modules/@koromix/koffi-win32-ia32',
     'node_modules/@koromix/koffi-win32-x64',
+    'node_modules/@openclaw/fs-safe-android-arm64',
     'node_modules/@openclaw/fs-safe-darwin-arm64',
     'node_modules/@openclaw/fs-safe-darwin-x64',
     'node_modules/@openclaw/fs-safe-freebsd-arm64',
