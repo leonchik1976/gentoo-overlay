@@ -63,6 +63,8 @@ DEPEND="
 	app-misc/jq:=
 	dev-cpp/gflags:=
 	dev-db/lmdb:=
+	dev-libs/gf-complete:=
+	dev-libs/jerasure:=
 	dev-libs/icu:=
 	dev-lang/jsonnet:=
 	dev-libs/libaio:=
@@ -103,7 +105,10 @@ DEPEND="
 	kerberos? ( virtual/krb5 )
 	ldap? ( net-nds/openldap:= )
 	lttng? ( dev-util/lttng-ust:= )
-	nvmeof? ( net-libs/grpc:= )
+	nvmeof? (
+		dev-libs/protobuf:=
+		net-libs/grpc:=
+	)
 	pmdk? (
 		>=dev-libs/pmdk-1.10.0:=
 		sys-block/ndctl:=
@@ -118,7 +123,7 @@ DEPEND="
 	rdma? ( sys-cluster/rdma-core:= )
 	spdk? ( dev-util/cunit )
 	sqlite? ( dev-db/sqlite:= )
-	system-boost? ( dev-libs/boost:=[context,python,${PYTHON_USEDEP},zlib] )
+	system-boost? ( >=dev-libs/boost-1.87:=[context,python,${PYTHON_USEDEP},zlib] )
 	tcmalloc? ( >=dev-util/google-perftools-2.6.1:= )
 	uring? ( sys-libs/liburing:= )
 	xfs? ( sys-fs/xfsprogs:= )
@@ -146,6 +151,7 @@ BDEPEND+="
 		app-alternatives/lex
 	)
 	test? (
+		>=dev-cpp/catch-3.8.1
 		dev-util/cunit
 		dev-python/coverage[${PYTHON_USEDEP}]
 		dev-python/virtualenv[${PYTHON_USEDEP}]
@@ -192,48 +198,28 @@ RDEPEND="
 "
 
 PATCHES=(
+	"${FILESDIR}/ceph-21.2.2-kubernetes.patch"
+	"${FILESDIR}/ceph-21.2.2-osd-create-retry.patch"
+	"${FILESDIR}/ceph-21.2.2-nvmeof.patch"
+	"${FILESDIR}/ceph-21.2.2-system-rocksdb.patch"
+	"${FILESDIR}/ceph-21.2.2-breakpad.patch"
 	"${FILESDIR}/ceph-12.2.0-use-provided-cpu-flag-values.patch"
-	"${FILESDIR}/ceph-17.2.1-no-virtualenvs.patch"
-	"${FILESDIR}/ceph-14.2.0-dpdk-cflags.patch"
-	"${FILESDIR}/ceph-16.2.0-rocksdb-cmake.patch"
+	"${FILESDIR}/ceph-21.2.2-dpdk-cflags.patch"
+	"${FILESDIR}/ceph-21.2.2-isa-l-crypto.patch"
 	"${FILESDIR}/ceph-16.2.0-spdk-tinfo.patch"
-	"${FILESDIR}/ceph-16.2.0-jaeger-system-boost.patch"
 	"${FILESDIR}/ceph-17.2.0-pybind-boost-1.74.patch"
 	"${FILESDIR}/ceph-17.2.0-findre2.patch"
 	"${FILESDIR}/ceph-17.2.0-osd_class_dir.patch"
-	# https://bugs.gentoo.org/866165
-	"${FILESDIR}/ceph-17.2.5-suppress-cmake-warning.patch"
-	# https://bugs.gentoo.org/868891
-	"${FILESDIR}/ceph-18.2.0-cyclic-deps.patch"
-	# https://bugs.gentoo.org/907739
-	"${FILESDIR}/ceph-18.2.0-cython3.patch"
-	# https://bugs.gentoo.org/936889
-	"${FILESDIR}/ceph-18.2.4-liburing.patch"
 	"${FILESDIR}/ceph-18.2.4-spdk.patch"
-	"${FILESDIR}/ceph-19.2.1-isa-l.patch"
 	"${FILESDIR}/ceph-19.2.2-QATAPP-Fix-clang-16-compiling-issue.patch"
 	"${FILESDIR}/ceph-19.2.2-add-option-to-build-agains-system-opentelemetry.patch"
-	"${FILESDIR}/ceph-19.2.2-rbd-make-enums-statically-castable.patch"
 	"${FILESDIR}/ceph-19.2.2-rgw-remove-FMT_STRING-to-fix-clang-20-build-failure.patch"
-	# https://bugs.gentoo.org/960812
 	"${FILESDIR}/ceph-19.2.2-silent-unused-variable-warning.patch"
-	"${FILESDIR}/ceph-19.2.2-src-mgr-make-enum-statically-castable.patch"
-	"${FILESDIR}/ceph-20.1.0-nvmeof.patch"
-	"${FILESDIR}/ceph-20.1.1-always-lua.patch" # bug 934599
-	"${FILESDIR}/ceph-20.1.1-boost-url-linking.patch"
-	"${FILESDIR}"/ceph-20.2.5-boost-1.91-1.patch
-	# https://bugs.gentoo.org/969039
-	"${FILESDIR}"/ceph-20.2.4-boost-1.89-1.patch
-	"${FILESDIR}"/ceph-20.1.1-boost-1.89-{2,3}.patch
-	# https://bugs.gentoo.org/973293
+	"${FILESDIR}/ceph-20.1.1-always-lua.patch"
 	"${FILESDIR}/ceph-20.2.6-libarrow-25.patch"
 	"${FILESDIR}/ceph-20.2.6-spdk-env.patch"
-	"${FILESDIR}/ceph-20.2.1-boost-1.90-intrusive_ptr_fixes.patch"
 	"${FILESDIR}/ceph-20.2.5-bluestore-onode-intrusive-ptr.patch"
-	"${FILESDIR}/ceph-20.2.1-rgw_error_handler.patch"
 	"${FILESDIR}/ceph-20.1.1-libcxx-exp-features.patch"
-	"${FILESDIR}/ceph-20.2.6-clang++-libcxx.patch"
-	"${FILESDIR}/ceph-20.2.4-clang++-libcxx.patch"
 	"${FILESDIR}/ceph-20.2.1-qatzip-werror.patch"
 	"${FILESDIR}/ceph-20.1.1-fix-legacy-options-order.patch"
 	"${FILESDIR}/ceph-20.1.1-build-add-Mold-linker-compatibility.patch"
@@ -282,7 +268,7 @@ src_prepare() {
 	if use dpdk; then
 		PATCHES+=(
 			"${FILESDIR}/${P}-dpdk-v3.patch"
-			"${FILESDIR}/${P}-dpdk-v3-messenger.patch"
+			"${FILESDIR}/ceph-20.2.6-dpdk-v3-messenger.patch"
 		)
 	fi
 
@@ -344,6 +330,8 @@ ceph_src_configure() {
 		-DWITH_RBD_SSD_CACHE:BOOL=$(usex rbd-ssd)
 		-DWITH_SYSTEMD:BOOL=$(usex systemd)
 		-DWITH_TESTS:BOOL=$(usex test)
+		-DWITH_CATCH2:BOOL=$(usex test)
+		-DWITH_SYSTEM_CATCH2:BOOL=ON
 		-DWITH_LIBURING:BOOL=$(usex uring)
 		-DWITH_SYSTEM_LIBURING:BOOL=$(usex uring)
 		-DWITH_LIBCEPHSQLITE:BOOL=$(usex sqlite)
@@ -353,6 +341,7 @@ ceph_src_configure() {
 		-DALLOCATOR:STRING=$(usex tcmalloc tcmalloc libc)
 		-DWITH_SYSTEM_PMDK:BOOL=$(usex pmdk 'YES' "$(usex rbd-rwl '')")
 		-DWITH_SYSTEM_BOOST:BOOL=$(usex system-boost)
+		-DWITH_SYSTEM_JERASURE:BOOL=ON
 		-DWITH_SYSTEM_ROCKSDB:BOOL=ON
 		-DWITH_SYSTEM_ZSTD:BOOL=ON
 		-DWITH_RDMA:BOOL=$(usex rdma)
@@ -442,13 +431,15 @@ src_compile() {
 	export CMAKE_BUILD_PARALLEL_LEVEL=$(makeopts_jobs)
 	cmake_build all
 
-	# we have to do this here to prevent from building everything multiple times
-	python_copy_sources
-	python_foreach_impl python_compile
+	# The main CMake build already builds and installs the primary interpreter.
+	python_foreach_impl python_compile "${EPYTHON}" "${BUILD_DIR}"
 }
 
 python_compile() {
+	[[ ${EPYTHON} == "$1" ]] && return 0
+
 	local CMAKE_USE_DIR="${S}"
+	cp -a "$2"/. "${BUILD_DIR}" || die
 	# Ceph shares lib.3 across minor versions. Drop the copied extensions
 	# before setuptools installs them into another interpreter's site-packages.
 	rm -rf "${BUILD_DIR}"/lib/cython_modules || die
@@ -459,7 +450,7 @@ python_compile() {
 }
 
 src_install() {
-	python_foreach_impl python_install
+	python_foreach_impl python_install "${EPYTHON}"
 
 	python_setup
 	cmake_src_install
@@ -524,6 +515,8 @@ src_install() {
 }
 
 python_install() {
+	[[ ${EPYTHON} == "$1" ]] && return 0
+
 	local CMAKE_USE_DIR="${S}"
 	DESTDIR="${ED}" cmake_build src/pybind/install
 	DESTDIR="${ED}" cmake_build src/cephadm/install

@@ -1,0 +1,13 @@
+Load ExternalProject explicitly for Breakpad. On arm64 with UADK and
+Catch2 disabled no earlier dependency necessarily imports the module.
+
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -335,6 +335,7 @@
+ 
+ ## breakpad
+ if(WITH_BREAKPAD)
++  include(ExternalProject)
+   include(FindMake)
+   find_make("MAKE_EXECUTABLE" "make_cmd")
+ 

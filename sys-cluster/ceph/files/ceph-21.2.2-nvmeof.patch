@@ -1,0 +1,13 @@
+Use the same Protobuf CMake export set as gRPC to avoid partially defined targets.
+
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -1026,7 +1026,7 @@
+   # Find Protobuf installation
+   # Looks for protobuf-config.cmake file installed by Protobuf's cmake installation.
+   option(protobuf_MODULE_COMPATIBLE TRUE)
+-  find_package(Protobuf REQUIRED)
++  find_package(Protobuf CONFIG REQUIRED)
+ 
+   set(_REFLECTION grpc++_reflection)
+   if(CMAKE_CROSSCOMPILING)

@@ -1,0 +1,13 @@
+Keep the CRUSH command valid across the ENOENT retry after osd create.
+
+--- a/src/osd/OSD.cc
++++ b/src/osd/OSD.cc
+@@ -4861,7 +4861,7 @@
+     dout(10) << __func__ << " cmd: " << cmd << dendl;
+     C_SaferCond w;
+     string outs;
+-    monc->start_mon_command({std::move(cmd)}, {}, NULL, &outs, &w);
++    monc->start_mon_command({cmd}, {}, NULL, &outs, &w);
+     int r = w.wait();
+     if (r < 0) {
+       if (r == -ENOENT && !created) {

@@ -1,0 +1,21 @@
+Use Ceph's existing logger for backup restoration with system RocksDB. The private util/stderr_logger.h is not installed.
+
+--- a/src/kv/RocksDBStore.cc
++++ b/src/kv/RocksDBStore.cc
+@@ -25,7 +25,6 @@
+ #include "rocksdb/merge_operator.h"
+ 
+ #include "common/version.h"
+-#include "rocksdb/util/stderr_logger.h"
+ 
+ #include "common/Clock.h" // for ceph_clock_now()
+ #include "common/perf_counters.h"
+@@ -2157,7 +2156,7 @@
+                                   const std::optional<uint32_t> &version)
+ {
+   rocksdb::BackupEngineReadOnly* engine_ptr = nullptr;
+-  rocksdb::StderrLogger logger = rocksdb::StderrLogger();
++  CephRocksdbLogger logger(cct);
+   rocksdb::BackupEngineOptions engine_options = rocksdb::BackupEngineOptions(backup_location);
+   engine_options.info_log = &logger;
+ 

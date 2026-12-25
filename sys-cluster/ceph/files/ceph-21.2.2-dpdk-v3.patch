@@ -1,4 +1,4 @@
-Experimental Ceph 20.2.6 async+dpdk support (v3), Gentoo bug 693018.
+Experimental Ceph 21.2.2 async+dpdk support (v3), Gentoo bug 693018.
 
 Restore the bundled Ethernet PMDs and use a single EAL for networking
 and SPDK. Keep the versioned runtime beside libceph-common and retain
@@ -81,15 +81,15 @@ diff -urN a/cmake/modules/patch-dpdk-conf.sh b/cmake/modules/patch-dpdk-conf.sh
 +    setconf CONFIG_RTE_LIBRTE_PMD_RING y
 +    setconf CONFIG_RTE_LIBRTE_VIRTIO_PMD y
 +fi
-diff -urN a/src/blk/spdk/NVMEDevice.cc b/src/blk/spdk/NVMEDevice.cc
 --- a/src/blk/spdk/NVMEDevice.cc
 +++ b/src/blk/spdk/NVMEDevice.cc
-@@ -30,7 +30,14 @@
+@@ -30,8 +30,15 @@
  #include <thread>
  #include <boost/intrusive/slist.hpp>
  
 +#include "acconfig.h"
  #include <spdk/nvme.h>
+ #include <spdk/version.h>
 +#ifdef HAVE_DPDK
 +#include "msg/async/dpdk/runtime.h"
 +#include <spdk/env_dpdk.h>
@@ -99,7 +99,7 @@ diff -urN a/src/blk/spdk/NVMEDevice.cc b/src/blk/spdk/NVMEDevice.cc
  
  #include "include/intarith.h"
  #include "include/stringify.h"
-@@ -451,6 +458,7 @@
+@@ -452,6 +459,7 @@
  
   private:
    ceph::mutex lock = ceph::make_mutex("NVMEManager::lock");
@@ -107,7 +107,7 @@ diff -urN a/src/blk/spdk/NVMEDevice.cc b/src/blk/spdk/NVMEDevice.cc
    bool stopping = false;
    std::vector<SharedDriverData*> shared_driver_datas;
    std::thread dpdk_thread;
-@@ -592,6 +600,7 @@
+@@ -593,6 +601,7 @@
          struct spdk_pci_addr addr;
          int r;
  
@@ -115,14 +115,17 @@ diff -urN a/src/blk/spdk/NVMEDevice.cc b/src/blk/spdk/NVMEDevice.cc
          bool local_pci_device = false;
          int rc = spdk_pci_addr_parse(&addr, trid.traddr);
          if (!rc) {
-@@ -600,13 +609,48 @@
+@@ -605,7 +614,6 @@
            opts.num_pci_addr = 1;
          }
  
 -	spdk_env_opts_init(&opts);
          opts.name = "nvme-device-manager";
          opts.core_mask = coremask_arg.c_str();
+ #if SPDK_VERSION >= SPDK_VERSION_NUM(21, 1, 0)
+@@ -614,8 +622,44 @@
          opts.master_core = m_core_arg;
+ #endif
          opts.mem_size = mem_size_arg;
 -        spdk_env_init(&opts);
 -        spdk_unaffinitize_thread();
@@ -167,7 +170,7 @@ diff -urN a/src/blk/spdk/NVMEDevice.cc b/src/blk/spdk/NVMEDevice.cc
  
          std::unique_lock l(probe_queue_lock);
          while (!stopping) {
-@@ -634,9 +678,14 @@
+@@ -643,9 +687,14 @@
    ProbeContext ctx{trid, this, nullptr, false};
    {
      std::unique_lock l(probe_queue_lock);
@@ -486,3 +489,23 @@ diff -urN a/src/msg/async/dpdk/DPDKStack.h b/src/msg/async/dpdk/DPDKStack.h
  
    virtual Worker* create_worker(CephContext *c, unsigned worker_id) override {
      return new DPDKWorker(c, worker_id);
+--- a/src/msg/async/dpdk/IP.h
++++ b/src/msg/async/dpdk/IP.h
+@@ -33,6 +33,7 @@
+ #include <chrono>
+ 
+ #include "msg/async/Event.h"
++#include "common/Clock.h"
+ #include "common/Throttle.h"
+ 
+ #include "array_map.h"
+--- a/src/msg/async/dpdk/DPDK.h
++++ b/src/msg/async/dpdk/DPDK.h
+@@ -35,6 +35,7 @@
+ 
+ #include "include/page.h"
+ #include "common/perf_counters.h"
++#include "common/perf_counters_collection.h"
+ #include "common/admin_socket.h"
+ #include "msg/async/Event.h"
+ #include "const.h"
