@@ -279,6 +279,13 @@ src_prepare() {
 	# Avoid forkserver socket path limits under long PORTAGE_TMPDIR paths.
 	sed -i 's/workers=0,/workers=1,/' src/cephadm/build.py || die
 
+	if use dpdk; then
+		PATCHES+=(
+			"${FILESDIR}/${P}-dpdk-v3.patch"
+			"${FILESDIR}/${P}-dpdk-v3-messenger.patch"
+		)
+	fi
+
 	cmake_src_prepare
 
 	if ! use systemd; then

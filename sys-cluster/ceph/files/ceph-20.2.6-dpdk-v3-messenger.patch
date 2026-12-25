@@ -1,0 +1,493 @@
+Ceph 20.2.6 async+dpdk v3 companion to the shared runtime patch.
+
+Restore C++ compatibility, virtual socket addressing, worker selection,
+checksum fallback and packet ownership for the experimental messenger.
+Tested with virtual PMDs only. Keep dpdk masked.
+
+diff -urN a/src/msg/async/dpdk/circular_buffer.h b/src/msg/async/dpdk/circular_buffer.h
+--- a/src/msg/async/dpdk/circular_buffer.h
++++ b/src/msg/async/dpdk/circular_buffer.h
+@@ -226,7 +226,7 @@
+ template <typename T, typename Alloc>
+ inline circular_buffer<T, Alloc>::~circular_buffer() {
+   for_each([this] (T& obj) {
+-    _impl.destroy(&obj);
++    std::allocator_traits<Alloc>::destroy(_impl, &obj);
+   });
+   _impl.deallocate(_impl.storage, _impl.capacity);
+ }
+@@ -243,7 +243,7 @@
+     });
+   } catch (...) {
+     while (p != new_storage) {
+-      _impl.destroy(--p);
++      std::allocator_traits<Alloc>::destroy(_impl, --p);
+     }
+     _impl.deallocate(new_storage, new_cap);
+     throw;
+@@ -270,7 +270,7 @@
+ inline void circular_buffer<T, Alloc>::push_front(const T& data) {
+   maybe_expand();
+   auto p = &_impl.storage[mask(_impl.begin - 1)];
+-  _impl.construct(p, data);
++  std::allocator_traits<Alloc>::construct(_impl, p, data);
+   --_impl.begin;
+ }
+ 
+@@ -278,7 +278,7 @@
+ inline void circular_buffer<T, Alloc>::push_front(T&& data) {
+   maybe_expand();
+   auto p = &_impl.storage[mask(_impl.begin - 1)];
+-  _impl.construct(p, std::move(data));
++  std::allocator_traits<Alloc>::construct(_impl, p, std::move(data));
+   --_impl.begin;
+ }
+ 
+@@ -287,7 +287,7 @@
+ inline void circular_buffer<T, Alloc>::emplace_front(Args&&... args) {
+   maybe_expand();
+   auto p = &_impl.storage[mask(_impl.begin - 1)];
+-  _impl.construct(p, std::forward<Args>(args)...);
++  std::allocator_traits<Alloc>::construct(_impl, p, std::forward<Args>(args)...);
+   --_impl.begin;
+ }
+ 
+@@ -295,7 +295,7 @@
+ inline void circular_buffer<T, Alloc>::push_back(const T& data) {
+   maybe_expand();
+   auto p = &_impl.storage[mask(_impl.end)];
+-  _impl.construct(p, data);
++  std::allocator_traits<Alloc>::construct(_impl, p, data);
+   ++_impl.end;
+ }
+ 
+@@ -303,7 +303,7 @@
+ inline void circular_buffer<T, Alloc>::push_back(T&& data) {
+   maybe_expand();
+   auto p = &_impl.storage[mask(_impl.end)];
+-  _impl.construct(p, std::move(data));
++  std::allocator_traits<Alloc>::construct(_impl, p, std::move(data));
+   ++_impl.end;
+ }
+ 
+@@ -312,7 +312,7 @@
+ inline void circular_buffer<T, Alloc>::emplace_back(Args&&... args) {
+   maybe_expand();
+   auto p = &_impl.storage[mask(_impl.end)];
+-  _impl.construct(p, std::forward<Args>(args)...);
++  std::allocator_traits<Alloc>::construct(_impl, p, std::forward<Args>(args)...);
+   ++_impl.end;
+ }
+ 
+@@ -328,13 +328,13 @@
+ 
+ template <typename T, typename Alloc>
+ inline void circular_buffer<T, Alloc>::pop_front() {
+-  _impl.destroy(&front());
++  std::allocator_traits<Alloc>::destroy(_impl, &front());
+   ++_impl.begin;
+ }
+ 
+ template <typename T, typename Alloc>
+ inline void circular_buffer<T, Alloc>::pop_back() {
+-  _impl.destroy(&back());
++  std::allocator_traits<Alloc>::destroy(_impl, &back());
+   --_impl.end;
+ }
+ 
+diff -urN a/src/msg/async/dpdk/DPDK.cc b/src/msg/async/dpdk/DPDK.cc
+--- a/src/msg/async/dpdk/DPDK.cc
++++ b/src/msg/async/dpdk/DPDK.cc
+@@ -148,7 +148,7 @@
+ 
+ int DPDKDevice::init_port_start()
+ {
+-  ceph_assert(_port_idx < rte_eth_dev_count_avail());
++  ceph_assert(rte_eth_dev_is_valid_port(_port_idx));
+ 
+   rte_eth_dev_info_get(_port_idx, &_dev_info);
+ 
+@@ -218,7 +218,12 @@
+                 << _dev_info.max_rx_queues << "  max_tx_queues "
+                 << _dev_info.max_tx_queues << dendl;
+ 
+-  _num_queues = std::min({_num_queues, _dev_info.max_rx_queues, _dev_info.max_tx_queues});
++  // Each worker needs its own queue. The proxy queue path is disabled.
++  if (_num_queues > std::min(_dev_info.max_rx_queues, _dev_info.max_tx_queues) ||
++      (_num_queues > 1 && !_dev_info.flow_type_rss_offloads)) {
++    lderr(cct) << "Insufficient queues or no RSS, try ms_async_op_threads=1" << dendl;
++    return -EINVAL;
++  }
+ 
+   ldout(cct, 5) << __func__ << " Port " << int(_port_idx) << ": using "
+                 << _num_queues << " queues" << dendl;
+@@ -287,18 +292,10 @@
+ #endif
+     ldout(cct, 1) << __func__ << " LRO is off" << dendl;
+ 
+-  // Check that all CSUM features are either all set all together or not set
+-  // all together. If this assumption breaks we need to rework the below logic
+-  // by splitting the csum offload feature bit into separate bits for IPv4,
+-  // TCP.
+-  ceph_assert(((_dev_info.rx_offload_capa & DEV_RX_OFFLOAD_IPV4_CKSUM) &&
+-          (_dev_info.rx_offload_capa & DEV_RX_OFFLOAD_TCP_CKSUM)) ||
+-         (!(_dev_info.rx_offload_capa & DEV_RX_OFFLOAD_IPV4_CKSUM) &&
+-          !(_dev_info.rx_offload_capa & DEV_RX_OFFLOAD_TCP_CKSUM)));
+-
+-  // Set Rx checksum checking
+-  if ((_dev_info.rx_offload_capa & DEV_RX_OFFLOAD_IPV4_CKSUM) &&
+-      (_dev_info.rx_offload_capa & DEV_RX_OFFLOAD_TCP_CKSUM)) {
++  // Virtio can provide TCP checksums without IPv4 checksums.
++  // Use software verification unless the full set is available.
++  if ((_dev_info.rx_offload_capa & DEV_RX_OFFLOAD_CHECKSUM) ==
++      DEV_RX_OFFLOAD_CHECKSUM) {
+     ldout(cct, 1) << __func__ << " RX checksum offload supported" << dendl;
+     port_conf.rxmode.offloads |= DEV_RX_OFFLOAD_CHECKSUM;
+     _hw_features.rx_csum_offload = 1;
+@@ -400,6 +397,7 @@
+  public:
+   explicit XstatSocketHook(DPDKDevice *dev) : dev(dev) {}
+   int call(std::string_view prefix, const cmdmap_t& cmdmap,
++           const bufferlist&,
+            Formatter *f,
+            std::ostream& ss,
+            bufferlist& out) override {
+@@ -668,8 +666,10 @@
+   perf_logger = plb.create_perf_counters();
+   cct->get_perfcounters_collection()->add(perf_logger);
+ 
+-  if (!_qid)
+-    device_stat_time_fd = center->create_time_event(1000*1000, new C_handle_dev_stats(this));
++  if (!_qid) {
++    stats_callback = std::make_unique<C_handle_dev_stats>(this);
++    device_stat_time_fd = center->create_time_event(1000*1000, stats_callback.get());
++  }
+ }
+ 
+ void DPDKDevice::nic_stats_dump(Formatter *f)
+@@ -778,7 +778,7 @@
+ 
+   _dev->perf_logger->set(l_dpdk_dev_rx_total_errors, rte_stats.ierrors);
+   _dev->perf_logger->set(l_dpdk_dev_tx_total_errors, rte_stats.oerrors);
+-  device_stat_time_fd = center->create_time_event(1000*1000, new C_handle_dev_stats(this));
++  device_stat_time_fd = center->create_time_event(1000*1000, stats_callback.get());
+ }
+ 
+ bool DPDKQueuePair::poll_tx() {
+@@ -851,10 +851,19 @@
+ 
+ inline std::optional<Packet> DPDKQueuePair::from_mbuf(rte_mbuf* m)
+ {
++  // A virtual PMD can receive buffers from the sender's pool. Copy
++  // them before handing data to TCP so backpressure cannot pin that pool.
++  if (m->pool != _pktmbuf_pool_rx) {
++    Packet packet(rte_pktmbuf_mtod(m, const char*), m->data_len);
++    for (auto* seg = m->next; seg; seg = seg->next)
++      packet.append(Packet(rte_pktmbuf_mtod(seg, const char*), seg->data_len));
++    return packet;
++  }
++
+   _rx_free_pkts.push_back(m);
+   _num_rx_free_segs += m->nb_segs;
+ 
+-  if (!_dev->hw_features_ref().rx_lro || rte_pktmbuf_is_contiguous(m)) {
++  if (rte_pktmbuf_is_contiguous(m)) {
+     char* data = rte_pktmbuf_mtod(m, char*);
+ 
+     return Packet(fragment{data, rte_pktmbuf_data_len(m)},
+@@ -937,6 +946,8 @@
+     struct rte_mbuf *m = bufs[i];
+     offload_info oi;
+ 
++    std::unique_ptr<rte_mbuf, decltype(&rte_pktmbuf_free)> foreign(
++        m->pool == _pktmbuf_pool_rx ? nullptr : m, rte_pktmbuf_free);
+     std::optional<Packet> p = from_mbuf(m);
+ 
+     // Drop the packet if translation above has failed
+diff -urN a/src/msg/async/dpdk/DPDK.h b/src/msg/async/dpdk/DPDK.h
+--- a/src/msg/async/dpdk/DPDK.h
++++ b/src/msg/async/dpdk/DPDK.h
+@@ -536,6 +536,21 @@
+     if (device_stat_time_fd) {
+       center->delete_time_event(device_stat_time_fd);
+     }
++    // The unsent tail still belongs to this queue.
++    for (size_t i = _tx_burst_idx; i < _tx_burst.size(); ++i)
++      rte_pktmbuf_free(_tx_burst[i]);
++    // The ring PMD loops transmitted mbufs back into the RX queue.
++    // Reclaim outstanding completions before the TX factory goes away.
++    rte_eth_dev_info info{};
++    if (rte_eth_dev_info_get(_dev_port_idx, &info) == 0 && info.driver_name &&
++        std::string_view(info.driver_name) == "net_ring") {
++      rte_mbuf* pending;
++      for (unsigned i = 0; i < 1024; ++i) {
++        if (!rte_eth_rx_burst(_dev_port_idx, _qid, &pending, 1))
++          break;
++        rte_pktmbuf_free(pending);
++      }
++    }
+     rx_gc(true);
+   }
+ 
+@@ -568,10 +583,14 @@
+           break;
+         }
+ 
+-        _tx_burst.push_back(buf->rte_mbuf_p());
++        auto* mbuf = buf->rte_mbuf_p();
++        _tx_sizes.emplace_back(mbuf->pkt_len, mbuf->nb_segs);
++        _tx_burst.push_back(mbuf);
+       }
+     }
+ 
++    if (_tx_burst.empty())
++      return 0;
+     uint16_t sent = rte_eth_tx_burst(_dev_port_idx, _qid,
+                                      _tx_burst.data() + _tx_burst_idx,
+                                      _tx_burst.size() - _tx_burst_idx);
+@@ -579,9 +598,10 @@
+     uint64_t nr_frags = 0, bytes = 0;
+ 
+     for (int i = 0; i < sent; i++) {
+-      rte_mbuf* m = _tx_burst[_tx_burst_idx + i];
+-      bytes    += m->pkt_len;
+-      nr_frags += m->nb_segs;
++      // The driver owns sent mbufs as soon as rte_eth_tx_burst returns.
++      auto [len, segments] = _tx_sizes[_tx_burst_idx + i];
++      bytes += len;
++      nr_frags += segments;
+       pb.pop_front();
+     }
+ 
+@@ -593,6 +613,7 @@
+     if (_tx_burst_idx == _tx_burst.size()) {
+       _tx_burst_idx = 0;
+       _tx_burst.clear();
++      _tx_sizes.clear();
+     }
+ 
+     return sent;
+@@ -683,6 +704,7 @@
+   std::vector<fragment> _frags;
+   std::vector<char*> _bufs;
+   size_t _num_rx_free_segs = 0;
++  std::unique_ptr<EventCallback> stats_callback;
+   uint64_t device_stat_time_fd = 0;
+ 
+ #ifdef CEPH_PERF_DEV
+@@ -740,6 +762,7 @@
+     }
+   } _tx_gc_poller;
+   std::vector<rte_mbuf*> _tx_burst;
++  std::vector<std::pair<uint32_t, uint16_t>> _tx_sizes;
+   uint16_t _tx_burst_idx = 0;
+ };
+ 
+diff -urN a/src/msg/async/dpdk/IPChecksum.cc b/src/msg/async/dpdk/IPChecksum.cc
+--- a/src/msg/async/dpdk/IPChecksum.cc
++++ b/src/msg/async/dpdk/IPChecksum.cc
+@@ -21,30 +21,34 @@
+  */
+ 
+ #include <arpa/inet.h>
++#include <cstring>
+ #include "net.h"
+ #include "IPChecksum.h"
+ 
+ void checksummer::sum(const char* data, size_t len) {
++  if (!len)
++    return;
+   auto orig_len = len;
+   if (odd) {
+     csum += uint8_t(*data++);
+     --len;
+   }
+-  auto p64 = reinterpret_cast<const uint64_t*>(data);
+   while (len >= 8) {
+-    csum += ntohq(*p64++);
+-    len -= 8;
++    uint64_t word;
++    std::memcpy(&word, data, sizeof(word));
++    csum += ntohq(word);
++    data += sizeof(word);
++    len -= sizeof(word);
+   }
+-  auto p16 = reinterpret_cast<const uint16_t*>(p64);
+   while (len >= 2) {
+-    csum += ntohs(*p16++);
+-    len -= 2;
+-  }
+-  auto p8 = reinterpret_cast<const uint8_t*>(p16);
+-  if (len) {
+-    csum += *p8++ << 8;
+-    len -= 1;
++    uint16_t word;
++    std::memcpy(&word, data, sizeof(word));
++    csum += ntohs(word);
++    data += sizeof(word);
++    len -= sizeof(word);
+   }
++  if (len)
++    csum += uint8_t(*data) << 8;
+   odd ^= orig_len & 1;
+ }
+ 
+diff -urN a/src/msg/async/dpdk/ip_types.h b/src/msg/async/dpdk/ip_types.h
+--- a/src/msg/async/dpdk/ip_types.h
++++ b/src/msg/async/dpdk/ip_types.h
+@@ -66,7 +66,7 @@
+   ipv4_address() : ip(0) {}
+   explicit ipv4_address(uint32_t ip) : ip(ip) {}
+   explicit ipv4_address(const std::string& addr) {
+-    ip = static_cast<uint32_t>(boost::asio::ip::address_v4::from_string(addr).to_ulong());
++    ip = static_cast<uint32_t>(boost::asio::ip::make_address_v4(addr).to_uint());
+   }
+   ipv4_address(ipv4_addr addr) {
+     ip = addr.ip;
+diff -urN a/src/msg/async/dpdk/Packet.h b/src/msg/async/dpdk/Packet.h
+--- a/src/msg/async/dpdk/Packet.h
++++ b/src/msg/async/dpdk/Packet.h
+@@ -95,7 +95,7 @@
+     unsigned _len = 0;
+     uint16_t _nr_frags = 0;
+     uint16_t _allocated_frags;
+-    offload_info _offload_info;
++    struct offload_info _offload_info;
+     std::optional<uint32_t> rss_hash;
+     char data[internal_data_size]; // only frags[0] may use
+     unsigned headroom = internal_data_size; // in data
+diff -urN a/src/msg/async/dpdk/TCP.h b/src/msg/async/dpdk/TCP.h
+--- a/src/msg/async/dpdk/TCP.h
++++ b/src/msg/async/dpdk/TCP.h
+@@ -667,6 +667,14 @@
+     }
+     void close_read();
+     void close_write();
++    sockaddr_storage local_address() const {
++      entity_addr_t addr;
++      addr.set_family(AF_INET);
++      auto ip = _tcb->_local_ip.hton();
++      memcpy(&addr.in4_addr().sin_addr.s_addr, &ip, sizeof(ip));
++      addr.set_port(_tcb->_local_port);
++      return addr.get_sockaddr_storage();
++    }
+     entity_addr_t remote_addr() const {
+       entity_addr_t addr;
+       auto net_ip = _tcb->_foreign_ip.hton();
+diff -urN a/src/msg/async/dpdk/transfer.h b/src/msg/async/dpdk/transfer.h
+--- a/src/msg/async/dpdk/transfer.h
++++ b/src/msg/async/dpdk/transfer.h
+@@ -34,14 +34,15 @@
+ // transfer_pass1() simply moves the objects and destroys the source, and
+ // transfer_pass2() does nothing.
+ 
++#include <memory>
+ #include <type_traits>
+ #include <utility>
+ 
+ template <typename T, typename Alloc>
+ inline void transfer_pass1(Alloc& a, T* from, T* to,
+                            typename std::enable_if<std::is_nothrow_move_constructible<T>::value>::type* = nullptr) {
+-    a.construct(to, std::move(*from));
+-    a.destroy(from);
++    std::allocator_traits<Alloc>::construct(a, to, std::move(*from));
++    std::allocator_traits<Alloc>::destroy(a, from);
+ }
+ 
+ template <typename T, typename Alloc>
+@@ -52,13 +53,13 @@
+ template <typename T, typename Alloc>
+ inline void transfer_pass1(Alloc& a, T* from, T* to,
+                typename std::enable_if<!std::is_nothrow_move_constructible<T>::value>::type* = nullptr) {
+-    a.construct(to, *from);
++    std::allocator_traits<Alloc>::construct(a, to, *from);
+ }
+ 
+ template <typename T, typename Alloc>
+ inline void transfer_pass2(Alloc& a, T* from, T* to,
+                typename std::enable_if<!std::is_nothrow_move_constructible<T>::value>::type* = nullptr) {
+-    a.destroy(from);
++    std::allocator_traits<Alloc>::destroy(a, from);
+ }
+ 
+ #endif /* CEPH_TRANSFER_H_ */
+diff -urN a/src/msg/async/ProtocolV1.cc b/src/msg/async/ProtocolV1.cc
+--- a/src/msg/async/ProtocolV1.cc
++++ b/src/msg/async/ProtocolV1.cc
+@@ -1441,9 +1441,7 @@
+                  << peer_addr_for_me << dendl;
+   if (messenger->get_myaddrs().empty() ||
+       messenger->get_myaddrs().front().is_blank_ip()) {
+-    sockaddr_storage ss;
+-    socklen_t len = sizeof(ss);
+-    getsockname(connection->cs.fd(), (sockaddr *)&ss, &len);
++    auto ss = connection->cs.local_address();
+     entity_addr_t a;
+     if (cct->_conf->ms_learn_addr_from_peer) {
+       ldout(cct, 1) << __func__ << " peer " << connection->target_addr
+diff -urN a/src/msg/async/ProtocolV2.cc b/src/msg/async/ProtocolV2.cc
+--- a/src/msg/async/ProtocolV2.cc
++++ b/src/msg/async/ProtocolV2.cc
+@@ -1042,9 +1042,7 @@
+                 << " peer_type=" << (int)hello.entity_type()
+                 << " peer_addr_for_me=" << hello.peer_addr() << dendl;
+ 
+-  sockaddr_storage ss;
+-  socklen_t len = sizeof(ss);
+-  getsockname(connection->cs.fd(), (sockaddr *)&ss, &len);
++  auto ss = connection->cs.local_address();
+   ldout(cct, 5) << __func__ << " getsockname says I am " << (sockaddr *)&ss
+ 		<< " when talking to " << connection->target_addr << dendl;
+ 
+diff -urN a/src/msg/async/Stack.cc b/src/msg/async/Stack.cc
+--- a/src/msg/async/Stack.cc
++++ b/src/msg/async/Stack.cc
+@@ -73,8 +73,12 @@
+     stack.reset(new RDMAStack(c));
+ #endif
+ #ifdef HAVE_DPDK
+-  else if (t == "dpdk")
++  else if (t == "dpdk") {
++    if (!c->_conf->ms_async_op_threads ||
++        c->_conf->ms_async_op_threads > EventCenter::MAX_EVENTCENTER)
++      throw std::invalid_argument("invalid DPDK worker count");
+     stack.reset(new DPDKStack(c));
++  }
+ #endif
+ 
+   if (stack == nullptr) {
+diff -urN a/src/msg/async/Stack.h b/src/msg/async/Stack.h
+--- a/src/msg/async/Stack.h
++++ b/src/msg/async/Stack.h
+@@ -46,6 +46,14 @@
+   virtual void close() = 0;
+   virtual int fd() const = 0;
+   virtual void set_priority(int sd, int prio, int domain) = 0;
++#ifdef HAVE_DPDK
++  virtual sockaddr_storage local_address() const {
++    sockaddr_storage ss{};
++    socklen_t len = sizeof(ss);
++    getsockname(fd(), reinterpret_cast<sockaddr*>(&ss), &len);
++    return ss;
++  }
++#endif
+ };
+ 
+ class ConnectedSocket;
+@@ -133,6 +141,16 @@
+   }
+ 
+   /// Get file descriptor
++  sockaddr_storage local_address() const {
++#ifdef HAVE_DPDK
++    return _csi->local_address();
++#else
++    sockaddr_storage ss{};
++    socklen_t len = sizeof(ss);
++    getsockname(fd(), reinterpret_cast<sockaddr*>(&ss), &len);
++    return ss;
++#endif
++  }
+   int fd() const {
+     return _csi->fd();
+   }
