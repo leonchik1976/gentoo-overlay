@@ -15,6 +15,8 @@ KEYWORDS="~amd64 ~arm64"
 
 CONFIG_CHECK="LIBCRC32C"
 
+PATCHES=( "${FILESDIR}/${P}-linux-7.4.patch" )
+
 pkg_setup() {
 	# LIBCRC32C was removed in Linux 6.15 (Gentoo bug #967410).
 	if kernel_is -ge 6 15; then

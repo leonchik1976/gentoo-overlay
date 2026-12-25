@@ -1,0 +1,217 @@
+From 5d37f7293ed40692284be37cbbc51431df20f969 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ernesto=20A=2E=20Fern=C3=A1ndez?= <ernesto@corellium.com>
+Date: Wed, 18 Nov 2026 17:00:12 -0300
+Subject: [PATCH] Fix the build for the 7.4 kernel
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+According to the kernel docs, "all struct mnt_idmap pointers handed to
+filesystems are const now". Of course that breaks the build for us. To
+avoid having to declare so many functions one more time, define a macro
+for const that is conditional on the kernel version.
+
+Also page_buffers() is gone now, so start providing it in our headers to
+avoid littering the callers with version checks. And buffer heads no
+longer have a pointer to their page, but to the folio instead.
+
+Signed-off-by: Ernesto A. Fernández <ernesto@corellium.com>
+---
+ apfs.h        | 24 +++++++++++++++++-------
+ dir.c         |  8 ++++----
+ inode.c       |  6 +++---
+ namei.c       |  2 +-
+ transaction.c |  5 ++++-
+ xattr.c       |  2 +-
+ 6 files changed, 30 insertions(+), 17 deletions(-)
+
+diff --git a/apfs.h b/apfs.h
+index f1cf5f9..14e4839 100644
+--- a/apfs.h
++++ b/apfs.h
+@@ -73,6 +73,10 @@ do {									\
+ } while (0)
+ #endif
+ 
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
++#define page_buffers(page)	folio_buffers(page_folio(page))
++#endif
++
+ /*
+  * Parameter for the snapshot creation ioctl
+  */
+@@ -930,6 +934,12 @@ do {									\
+ 	ASSERT(le64_to_cpu((obj)->o_xid) == APFS_NXI(sb)->nx_xid);	\
+ } while (0)
+ 
++#if LINUX_VERSION_CODE < KERNEL_VERSION(7, 4, 0)
++#define CONST_7_4
++#else
++#define CONST_7_4 const
++#endif
++
+ /* btree.c */
+ extern struct apfs_node *apfs_query_root(const struct apfs_query *query);
+ extern struct apfs_query *apfs_alloc_query(struct apfs_node *node,
+@@ -989,17 +999,17 @@ extern int apfs_rename(struct mnt_idmap *idmap, struct inode *old_dir,
+ extern int apfs_create(struct mnt_idmap *idmap, struct inode *dir,
+ 		       struct dentry *dentry, umode_t mode, bool excl);
+ #else
+-extern int apfs_mknod(struct mnt_idmap *idmap, struct inode *dir,
++extern int apfs_mknod(CONST_7_4 struct mnt_idmap *idmap, struct inode *dir,
+ 		      struct dentry *dentry, umode_t mode, dev_t rdev);
+-extern struct dentry *apfs_mkdir(struct mnt_idmap *idmap, struct inode *dir, struct dentry *dentry, umode_t mode);
+-extern int apfs_rename(struct mnt_idmap *idmap, struct inode *old_dir,
++extern struct dentry *apfs_mkdir(CONST_7_4 struct mnt_idmap *idmap, struct inode *dir, struct dentry *dentry, umode_t mode);
++extern int apfs_rename(CONST_7_4 struct mnt_idmap *idmap, struct inode *old_dir,
+ 		       struct dentry *old_dentry, struct inode *new_dir,
+ 		       struct dentry *new_dentry, unsigned int flags);
+ # if LINUX_VERSION_CODE < KERNEL_VERSION(7, 3, 0)
+ extern int apfs_create(struct mnt_idmap *idmap, struct inode *dir,
+ 		       struct dentry *dentry, umode_t mode, bool excl);
+ # else
+-extern int apfs_create(struct mnt_idmap *idmap, struct inode *dir,
++extern int apfs_create(CONST_7_4 struct mnt_idmap *idmap, struct inode *dir,
+ 		       struct dentry *dentry, umode_t mode);
+ # endif
+ #endif
+@@ -1064,7 +1074,7 @@ extern int apfs_setattr(struct dentry *dentry, struct iattr *iattr);
+ extern int apfs_setattr(struct user_namespace *mnt_userns,
+ 			struct dentry *dentry, struct iattr *iattr);
+ #else
+-extern int apfs_setattr(struct mnt_idmap *idmap,
++extern int apfs_setattr(CONST_7_4 struct mnt_idmap *idmap,
+ 			struct dentry *dentry, struct iattr *iattr);
+ #endif
+ 
+@@ -1089,7 +1099,7 @@ extern int apfs_getattr(struct user_namespace *mnt_userns,
+ 		const struct path *path, struct kstat *stat, u32 request_mask,
+ 		unsigned int query_flags);
+ #else
+-extern int apfs_getattr(struct mnt_idmap *idmap,
++extern int apfs_getattr(CONST_7_4 struct mnt_idmap *idmap,
+ 		const struct path *path, struct kstat *stat, u32 request_mask,
+ 		unsigned int query_flags);
+ #endif
+@@ -1102,7 +1112,7 @@ extern int apfs_crypto_adj_refcnt(struct super_block *sb, u64 crypto_id, int del
+ 
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 3, 0) || RHEL_VERSION_GE(9, 6)
+ extern int apfs_fileattr_get(struct dentry *dentry, struct fileattr *fa);
+-extern int apfs_fileattr_set(struct mnt_idmap *idmap, struct dentry *dentry, struct fileattr *fa);
++extern int apfs_fileattr_set(CONST_7_4 struct mnt_idmap *idmap, struct dentry *dentry, struct fileattr *fa);
+ #elif LINUX_VERSION_CODE >= KERNEL_VERSION(5, 13, 0)
+ extern int apfs_fileattr_get(struct dentry *dentry, struct fileattr *fa);
+ extern int apfs_fileattr_set(struct user_namespace *mnt_userns, struct dentry *dentry, struct fileattr *fa);
+diff --git a/dir.c b/dir.c
+index 9caba9f..223c5d0 100644
+--- a/dir.c
++++ b/dir.c
+@@ -702,7 +702,7 @@ int apfs_mknod(struct inode *dir, struct dentry *dentry, umode_t mode,
+ int apfs_mknod(struct user_namespace *mnt_userns, struct inode *dir,
+ 	       struct dentry *dentry, umode_t mode, dev_t rdev)
+ #else
+-int apfs_mknod(struct mnt_idmap *idmap, struct inode *dir,
++int apfs_mknod(CONST_7_4 struct mnt_idmap *idmap, struct inode *dir,
+ 	       struct dentry *dentry, umode_t mode, dev_t rdev)
+ #endif
+ {
+@@ -734,7 +734,7 @@ int apfs_mkdir(struct mnt_idmap *idmap, struct inode *dir,
+ 
+ #else
+ 
+-struct dentry *apfs_mkdir(struct mnt_idmap *idmap, struct inode *dir, struct dentry *dentry, umode_t mode)
++struct dentry *apfs_mkdir(CONST_7_4 struct mnt_idmap *idmap, struct inode *dir, struct dentry *dentry, umode_t mode)
+ {
+ 	return ERR_PTR(apfs_mknod(idmap, dir, dentry, mode | S_IFDIR, 0 /* rdev */));
+ }
+@@ -768,7 +768,7 @@ int apfs_create(struct mnt_idmap *idmap, struct inode *dir,
+ 
+ #else
+ 
+-int apfs_create(struct mnt_idmap *idmap, struct inode *dir,
++int apfs_create(CONST_7_4 struct mnt_idmap *idmap, struct inode *dir,
+ 		struct dentry *dentry, umode_t mode)
+ {
+ 	return apfs_mknod(idmap, dir, dentry, mode, 0 /* rdev */);
+@@ -1394,7 +1394,7 @@ int apfs_rename(struct user_namespace *mnt_userns, struct inode *old_dir,
+ 		struct dentry *old_dentry, struct inode *new_dir,
+ 		struct dentry *new_dentry, unsigned int flags)
+ #else
+-int apfs_rename(struct mnt_idmap *idmap, struct inode *old_dir,
++int apfs_rename(CONST_7_4 struct mnt_idmap *idmap, struct inode *old_dir,
+ 		struct dentry *old_dentry, struct inode *new_dir,
+ 		struct dentry *new_dentry, unsigned int flags)
+ #endif
+diff --git a/inode.c b/inode.c
+index 9099578..6637f5a 100644
+--- a/inode.c
++++ b/inode.c
+@@ -1213,7 +1213,7 @@ int apfs_getattr(struct user_namespace *mnt_userns,
+ 		 const struct path *path, struct kstat *stat, u32 request_mask,
+ 		 unsigned int query_flags)
+ #else
+-int apfs_getattr(struct mnt_idmap *idmap,
++int apfs_getattr(CONST_7_4 struct mnt_idmap *idmap,
+ 		 const struct path *path, struct kstat *stat, u32 request_mask,
+ 		 unsigned int query_flags)
+ #endif
+@@ -2170,7 +2170,7 @@ int apfs_setattr(struct dentry *dentry, struct iattr *iattr)
+ int apfs_setattr(struct user_namespace *mnt_userns,
+ 		 struct dentry *dentry, struct iattr *iattr)
+ #else
+-int apfs_setattr(struct mnt_idmap *idmap,
++int apfs_setattr(CONST_7_4 struct mnt_idmap *idmap,
+ 		 struct dentry *dentry, struct iattr *iattr)
+ #endif
+ {
+@@ -2633,7 +2633,7 @@ int apfs_fileattr_get(struct dentry *dentry, struct fileattr *fa)
+ 	return 0;
+ }
+ 
+-int apfs_fileattr_set(struct mnt_idmap *idmap, struct dentry *dentry, struct fileattr *fa)
++int apfs_fileattr_set(CONST_7_4 struct mnt_idmap *idmap, struct dentry *dentry, struct fileattr *fa)
+ {
+ 	struct inode *inode = d_inode(dentry);
+ 	struct super_block *sb = inode->i_sb;
+diff --git a/namei.c b/namei.c
+index 626de9f..4204fad 100644
+--- a/namei.c
++++ b/namei.c
+@@ -41,7 +41,7 @@ static int apfs_symlink(struct inode *dir, struct dentry *dentry,
+ static int apfs_symlink(struct user_namespace *mnt_userns, struct inode *dir,
+ 			struct dentry *dentry, const char *symname)
+ #else
+-static int apfs_symlink(struct mnt_idmap *idmap, struct inode *dir,
++static int apfs_symlink(CONST_7_4 struct mnt_idmap *idmap, struct inode *dir,
+ 			struct dentry *dentry, const char *symname)
+ #endif
+ {
+diff --git a/transaction.c b/transaction.c
+index 878a48b..e1a8903 100644
+--- a/transaction.c
++++ b/transaction.c
+@@ -761,7 +761,10 @@ static int apfs_transaction_commit_nx(struct super_block *sb)
+ 		kfree(bhi);
+ 		bhi = NULL;
+ 
+-#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 11, 0)
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
++		folio = bh->b_folio;
++		folio_get(folio);
++#elif LINUX_VERSION_CODE >= KERNEL_VERSION(6, 11, 0)
+ 		folio = page_folio(bh->b_page);
+ 		folio_get(folio);
+ #else
+diff --git a/xattr.c b/xattr.c
+index 5076786..9425025 100644
+--- a/xattr.c
++++ b/xattr.c
+@@ -816,7 +816,7 @@ static int apfs_xattr_osx_set(const struct xattr_handler *handler,
+ 		  size_t size, int flags)
+ #else
+ static int apfs_xattr_osx_set(const struct xattr_handler *handler,
+-		  struct mnt_idmap *idmap, struct dentry *unused,
++		  CONST_7_4 struct mnt_idmap *idmap, struct dentry *unused,
+ 		  struct inode *inode, const char *name, const void *value,
+ 		  size_t size, int flags)
+ #endif
