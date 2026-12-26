@@ -1,8 +1,0 @@
-# Copyright 2026 Gentoo Authors
-# Distributed under the terms of the GNU General Public License v2
-
-# Leonid Kopylov <leonchik1976@gmail.com> (2026-11-11)
-# Requires the GNOME 51 stack, unavailable in the configured repositories:
-# GLib >= 2.90.0, GTK >= 4.24.0, and libadwaita >= 1.10.0.
-# Native amd64 and arm64 configure tests stop at the GLib requirement.
-=x11-misc/gpaste-51.3
