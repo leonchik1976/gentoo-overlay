@@ -3,7 +3,7 @@
 #
 # Upstream ships this as an AppImage whose AppRun script builds
 # LD_LIBRARY_PATH from the app's own bin/ directory plus a small set of
-# ABI-compat shim libraries (e.g. libtiff.so.5, libpcre2-16.so.0) bundled
+# ABI-compat shim libraries (e.g. libjpeg.so.8, libpcre2-16.so.0) bundled
 # alongside it for distros that no longer ship those exact SONAMEs. This
 # wrapper reproduces that behaviour for the extracted (non-AppImage) install.
 PTDIR=/opt/pt

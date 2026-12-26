@@ -9,17 +9,13 @@ inherit desktop unpacker xdg
 
 DESCRIPTION="Cisco's packet tracer"
 HOMEPAGE="https://www.netacad.com/resources/lab-downloads"
-SRC_URI="CiscoPacketTracer_901_Ubuntu_64bit.deb"
+SRC_URI="CiscoPacketTracer_920_Ubuntu_64bit.deb"
 
 S="${WORKDIR}"
 
 LICENSE="Cisco"
 SLOT="0"
-# Local overlay keyword policy defaults new ebuilds to ~amd64 ~arm64; this is
-# a documented exception, not an oversight. The .deb's payload is an
-# x86_64-only AppImage (confirmed via ELF inspection of every bundled binary
-# during packaging) and Cisco publishes no arm64 Linux build of Packet
-# Tracer.
+# Cisco ships an x86-64 AppImage in this amd64-only .deb.
 KEYWORDS="~amd64"
 REQUIRED_USE="elibc_glibc"
 RESTRICT="fetch mirror strip"
@@ -27,7 +23,7 @@ RESTRICT="fetch mirror strip"
 # Upstream now ships a single .AppImage inside the .deb (opt/pt/packettracer.AppImage)
 # instead of a plain unpacked tree as in 8.2.x. It bundles its own Qt6 (incl.
 # QtWebEngine/Chromium) and OpenSSL, plus a handful of ABI-compat shim libraries
-# under the AppImage's usr/lib (e.g. libtiff.so.5, libpcre2-16.so.0) for SONAMEs
+# under the AppImage's usr/lib (e.g. libjpeg.so.8, libpcre2-16.so.0) for SONAMEs
 # modern distros no longer ship. RDEPEND below lists only what is verified NOT
 # bundled anywhere in the AppImage, derived from `readelf -d` NEEDED entries
 # across every ELF object in the extracted image (see bug investigation notes).
@@ -38,9 +34,9 @@ RESTRICT="fetch mirror strip"
 # metadata for a "normal .deb" install; kept here defensively since Qt/WebEngine
 # can dlopen platform integration backends that would otherwise fail silently.
 RDEPEND="
-	app-arch/brotli
 	dev-libs/expat
 	dev-libs/glib:2
+	dev-libs/libinput
 	dev-libs/libxslt
 	dev-libs/nspr
 	dev-libs/nss
@@ -54,6 +50,7 @@ RDEPEND="
 	media-libs/libpulse
 	sys-apps/dbus
 	elibc_glibc? ( sys-libs/glibc )
+	sys-libs/mtdev
 	virtual/udev
 	virtual/zlib
 	x11-libs/libICE
@@ -70,6 +67,7 @@ RDEPEND="
 	x11-libs/libxcb
 	x11-libs/libxkbcommon[X]
 	x11-libs/libxkbfile
+	x11-libs/tslib
 "
 
 QA_PREBUILT="opt/pt/*"
@@ -114,10 +112,15 @@ src_install() {
 	cp -r opt "${ED}"/ || die
 
 	# ABI-compat shim libraries bundled by upstream for SONAMEs current
-	# distros no longer ship (e.g. libtiff.so.5); kept isolated under
+	# distros no longer ship (e.g. libjpeg.so.8); kept isolated under
 	# /opt/pt so only this package's own launcher picks them up.
 	insinto /opt/pt/compat-lib
-	doins usr/lib/*.so*
+	local lib
+	for lib in usr/lib/*.so*; do
+		# Nothing links to this shim, which itself requires libjbig.so.0.
+		[[ ${lib##*/} == libtiff.so.5 ]] && continue
+		doins "${lib}"
+	done
 
 	insinto /usr/share/mime/packages
 	doins usr/share/mime/packages/*.xml

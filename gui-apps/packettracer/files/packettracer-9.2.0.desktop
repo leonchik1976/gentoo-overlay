@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Cisco Packet Tracer 9.0.1
+Name=Cisco Packet Tracer 9.2.0
 Comment=Cisco's packet tracer
 Exec=/opt/pt/packettracer %f
 Icon=packettracer

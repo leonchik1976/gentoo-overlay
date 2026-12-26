@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Cisco Packet Tracer 9.0.1 (PTSA)
+Name=Cisco Packet Tracer 9.2.0 (PTSA)
 Comment=Cisco Packet Tracer Skills Assessment URI handler
 Exec=/opt/pt/packettracer -uri=%u
 Icon=packettracer
