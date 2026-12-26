@@ -98,8 +98,7 @@ DEPEND="
 	babeltrace? ( dev-util/babeltrace:0/1 )
 	fuse? ( sys-fs/fuse:3= )
 	jaeger? (
-		dev-cpp/nlohmann_json:=
-		<dev-cpp/opentelemetry-cpp-1.10:=[jaeger,prometheus]
+		>=dev-cpp/opentelemetry-cpp-1.21.0:=[grpc,otlp]
 	)
 	kafka? ( dev-libs/librdkafka:= )
 	kerberos? ( virtual/krb5 )
@@ -146,10 +145,6 @@ BDEPEND+="
 	app-alternatives/bc
 	sys-devel/patch
 	virtual/pkgconfig
-	jaeger? (
-		app-alternatives/yacc
-		app-alternatives/lex
-	)
 	test? (
 		>=dev-cpp/catch-3.8.1
 		dev-util/cunit
@@ -212,7 +207,6 @@ PATCHES=(
 	"${FILESDIR}/ceph-17.2.0-osd_class_dir.patch"
 	"${FILESDIR}/ceph-18.2.4-spdk.patch"
 	"${FILESDIR}/ceph-19.2.2-QATAPP-Fix-clang-16-compiling-issue.patch"
-	"${FILESDIR}/ceph-19.2.2-add-option-to-build-agains-system-opentelemetry.patch"
 	"${FILESDIR}/ceph-19.2.2-rgw-remove-FMT_STRING-to-fix-clang-20-build-failure.patch"
 	"${FILESDIR}/ceph-19.2.2-silent-unused-variable-warning.patch"
 	"${FILESDIR}/ceph-20.1.1-always-lua.patch"
@@ -264,6 +258,8 @@ src_prepare() {
 
 	# Avoid forkserver socket path limits under long PORTAGE_TMPDIR paths.
 	sed -i 's/workers=0,/workers=1,/' src/cephadm/build.py || die
+
+	use jaeger && PATCHES+=( "${FILESDIR}/${P}-jaeger-otlp.patch" )
 
 	if use dpdk; then
 		PATCHES+=(
@@ -361,9 +357,6 @@ ceph_src_configure() {
 			-DWITH_JAEGER:BOOL=$(usex jaeger)
 			-DWITH_RADOSGW_SELECT_PARQUET:BOOL=$(usex parquet)
 		)
-		if use jaeger; then
-			mycmakeargs+=( -DWITH_SYSTEM_OPENTELEMETRY:BOOL=ON )
-		fi
 	else
 		mycmakeargs+=(
 			-DWITH_RADOSGW_SELECT_PARQUET:BOOL=OFF
@@ -523,6 +516,10 @@ python_install() {
 }
 
 pkg_postinst() {
+	if use jaeger; then
+		elog "Jaeger tracing now uses OTLP over gRPC. Replace jaeger_agent_port"
+		elog "with jaeger_agent = host:port (default localhost:4317)."
+	fi
 	readme.gentoo_print_elog
 	tmpfiles_process ${PN}.conf
 	udev_reload

@@ -1,0 +1,72 @@
+Backport Ceph's Jaeger to OTLP/gRPC migration for system OpenTelemetry C++.
+Use the installed trace exporter component instead of building bundled
+dependencies. Set jaeger_agent to the collector's host:port (default
+localhost:4317). The old jaeger_agent_port option used a different protocol.
+
+https://github.com/ceph/ceph/commit/9c866d2b799ff296265ced2dc106b5a91e9c11ec
+
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -393,12 +393,11 @@
+ endif(WITH_BREAKPAD)
+ 
+ if(WITH_JAEGER)
+-  find_package(thrift 0.13.0 REQUIRED)
+-  include(BuildOpentelemetry)
+-  build_opentelemetry()
++  find_package(Protobuf CONFIG REQUIRED)
++  find_package(opentelemetry-cpp CONFIG REQUIRED COMPONENTS exporters_otlp_grpc)
+   add_library(jaeger_base INTERFACE)
+-  target_link_libraries(jaeger_base INTERFACE opentelemetry::libopentelemetry
+-    thrift::libthrift)
++  target_link_libraries(jaeger_base INTERFACE
++    opentelemetry-cpp::trace opentelemetry-cpp::otlp_grpc_exporter)
+ endif()
+ 
+ set(mds_files)
+--- a/src/common/options/global.yaml.in
++++ b/src/common/options/global.yaml.in
+@@ -7104,11 +7104,11 @@
+   - rgw
+   - osd
+   with_legacy: true
+-- name: jaeger_agent_port
+-  type: int
+-  level: advanced
+-  desc: TCP port number of the Jaeger agent
+-  default: 6799
++- name: jaeger_agent
++  type: str
++  level: advanced
++  desc: OTLP gRPC collector endpoint (host:port)
++  default: localhost:4317
+   services:
+   - rgw
+   - osd
+--- a/src/common/tracer.cc
++++ b/src/common/tracer.cc
+@@ -8,7 +8,8 @@
+ #ifdef HAVE_JAEGER
+ #include "opentelemetry/sdk/trace/batch_span_processor.h"
+ #include "opentelemetry/sdk/trace/tracer_provider.h"
+-#include "opentelemetry/exporters/jaeger/jaeger_exporter.h"
++#include "opentelemetry/sdk/version/version.h"
++#include "opentelemetry/exporters/otlp/otlp_grpc_exporter_factory.h"
+ 
+ #define dout_subsys ceph_subsys_trace
+ #undef dout_prefix
+@@ -26,11 +27,11 @@
+   cct = _cct;
+   if (!tracer) {
+     ldout(cct, 3) << "tracer was not loaded, initializing tracing" << dendl;
+-    opentelemetry::exporter::jaeger::JaegerExporterOptions exporter_options;
+-    exporter_options.server_port = cct->_conf.get_val<int64_t>("jaeger_agent_port");
++    opentelemetry::exporter::otlp::OtlpGrpcExporterOptions exporter_options;
++    exporter_options.endpoint = cct->_conf.get_val<std::string>("jaeger_agent");
+     const opentelemetry::sdk::trace::BatchSpanProcessorOptions processor_options;
+     const auto jaeger_resource = opentelemetry::sdk::resource::Resource::Create(std::move(opentelemetry::sdk::resource::ResourceAttributes{{"service.name", service_name}}));
+-    auto jaeger_exporter = std::unique_ptr<opentelemetry::sdk::trace::SpanExporter>(new opentelemetry::exporter::jaeger::JaegerExporter(exporter_options));
++    auto jaeger_exporter = opentelemetry::exporter::otlp::OtlpGrpcExporterFactory::Create(exporter_options);
+     auto processor = std::unique_ptr<opentelemetry::sdk::trace::SpanProcessor>(new opentelemetry::sdk::trace::BatchSpanProcessor(std::move(jaeger_exporter), processor_options));
+     const auto provider = opentelemetry::nostd::shared_ptr<opentelemetry::trace::TracerProvider>(new opentelemetry::sdk::trace::TracerProvider(std::move(processor), jaeger_resource));
+     opentelemetry::trace::Provider::SetTracerProvider(provider);
