@@ -37,7 +37,7 @@ RDEPEND="
 	>=dev-python/prompt-toolkit-3.0.53[${PYTHON_USEDEP}]
 	<dev-python/rich-15.1[${PYTHON_USEDEP}]
 	>=dev-python/rich-14.2.0[${PYTHON_USEDEP}]
-	<dev-python/typer-0.28[${PYTHON_USEDEP}]
+	<dev-python/typer-0.31[${PYTHON_USEDEP}]
 	>=dev-python/typer-0.27.0[${PYTHON_USEDEP}]
 "
 BDEPEND+="
@@ -50,6 +50,7 @@ BDEPEND+="
 PATCHES=(
 	"${FILESDIR}/${P}-mcp-1.29.patch"
 	"${FILESDIR}/${P}-rich-rules.patch"
+	"${FILESDIR}/${P}-typer.patch"
 )
 
 EPYTEST_PLUGINS=()
