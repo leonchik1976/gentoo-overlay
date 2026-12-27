@@ -36,6 +36,7 @@ RDEPEND="
 	dev-libs/json-glib
 	dev-libs/libgee:0.8
 	elibc_glibc? ( >=sys-libs/glibc-2.35 )
+	media-libs/libepoxy
 	virtual/zlib
 	virtual/krb5
 	x11-libs/cairo[glib]
