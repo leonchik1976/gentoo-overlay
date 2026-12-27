@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{13..14} )
 
 inherit distutils-r1 optfeature
 
@@ -32,7 +32,8 @@ RDEPEND="
 	>=dev-python/any-llm-sdk-1.29.0[ollama,${PYTHON_USEDEP}]
 	>=dev-python/httpx-0.27[${PYTHON_USEDEP}]
 	<dev-python/httpx-1[${PYTHON_USEDEP}]
-	~dev-python/mcp-1.29.0[${PYTHON_USEDEP}]
+	<dev-python/mcp-2.5[${PYTHON_USEDEP}]
+	>=dev-python/mcp-2.3.0[${PYTHON_USEDEP}]
 	<dev-python/prompt-toolkit-3.1[${PYTHON_USEDEP}]
 	>=dev-python/prompt-toolkit-3.0.53[${PYTHON_USEDEP}]
 	<dev-python/rich-15.1[${PYTHON_USEDEP}]
@@ -48,9 +49,10 @@ BDEPEND+="
 "
 
 PATCHES=(
-	"${FILESDIR}/${P}-mcp-1.29.patch"
+	"${FILESDIR}/${P}-mcp.patch"
 	"${FILESDIR}/${P}-rich-rules.patch"
 	"${FILESDIR}/${P}-typer.patch"
+	"${FILESDIR}/${P}-disconnect-cleanup.patch"
 )
 
 EPYTEST_PLUGINS=()

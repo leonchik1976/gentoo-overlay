@@ -1,0 +1,26 @@
+Discard cached resources and templates when disconnecting all servers.
+
+--- a/mcp_client_for_ollama/server/connector.py
++++ b/mcp_client_for_ollama/server/connector.py
+@@ -745,3 +745,5 @@
+         self.available_tools.clear()
+         self.enabled_tools.clear()
+         self.prompts_by_server.clear()
++        self.resources_by_server.clear()
++        self.templates_by_server.clear()
+--- a/tests/test_connector.py
++++ b/tests/test_connector.py
+@@ -569,4 +569,13 @@
+         assert connector.sessions == {}
+         assert connector.available_tools == []
+         assert connector.enabled_tools == {}
+         assert connector.resources_by_server == {}
++
++
++def test_disconnect_discards_resources_and_templates():
++    connector = ServerConnector(AsyncExitStack())
++    connector.resources_by_server["old"] = [object()]
++    connector.templates_by_server["old"] = [object()]
++    asyncio.run(connector.disconnect_all_servers())
++    assert not connector.resources_by_server
++    assert not connector.templates_by_server
