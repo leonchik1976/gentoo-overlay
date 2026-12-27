@@ -127,7 +127,7 @@ RESTRICT="mirror strip"
 # Keep weak blockers against overlapping source/core packages, even though
 # those atoms are absent from the current gentoo/guru/local scan context.
 # Preserve the exact release's dependency windows, except for the tested
-# downstream baseline: Click 8.5.0, OTel 1.45.2/0.66b2,
+# downstream baseline: Click 8.5.0 and 8.5.1, OTel 1.45.2/0.66b2,
 # and jsonschema <4.27. OTel patch-release source/API comparison and local
 # trace/log export tests justify these exact version pins; internal OTel pins
 # still select a coherent release set.
@@ -146,7 +146,8 @@ RDEPEND="
 		<dev-python/boltons-22[${PYTHON_USEDEP}]
 		>=dev-python/click-option-group-0.5[${PYTHON_USEDEP}]
 		<dev-python/click-option-group-1[${PYTHON_USEDEP}]
-		~dev-python/click-8.5.0[${PYTHON_USEDEP}]
+		>=dev-python/click-8.5.0[${PYTHON_USEDEP}]
+		<dev-python/click-8.5.2[${PYTHON_USEDEP}]
 		>=dev-python/colorama-0.4.0[${PYTHON_USEDEP}]
 		<dev-python/colorama-0.5[${PYTHON_USEDEP}]
 		>=dev-python/exceptiongroup-1.2.0[${PYTHON_USEDEP}]
@@ -234,7 +235,7 @@ src_prepare() {
 	# Retain the existing downstream baseline; upstream bounds remain narrower.
 	sed -i \
 		-e 's/^Requires-Dist: jsonschema~=4\.25\.1$/Requires-Dist: jsonschema>=4.25.1,<4.27/' \
-		-e 's/^Requires-Dist: click~=8\.4\.2$/Requires-Dist: click==8.5.0/' \
+		-e 's/^Requires-Dist: click~=8\.4\.2$/Requires-Dist: click>=8.5.0,<8.5.2/' \
 		-e 's/^Requires-Dist: \(opentelemetry-.*\)~=1\.37\.0$/Requires-Dist: \1==1.45.2/' \
 		-e 's/^Requires-Dist: \(opentelemetry-.*\)~=0\.58b0$/Requires-Dist: \1==0.66b2/' \
 		"${S}/semgrep-${PV}.dist-info/METADATA" || die
