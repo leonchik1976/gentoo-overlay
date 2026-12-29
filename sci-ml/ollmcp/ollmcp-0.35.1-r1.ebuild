@@ -28,8 +28,8 @@ KEYWORDS="~amd64 ~arm64"
 
 # Downstream Rich 15.0 compatibility; patched separators preserve presentation.
 RDEPEND="
-	<dev-python/any-llm-sdk-1.30.0[ollama,${PYTHON_USEDEP}]
-	>=dev-python/any-llm-sdk-1.29.0[ollama,${PYTHON_USEDEP}]
+	<dev-python/any-llm-sdk-1.60[ollama,${PYTHON_USEDEP}]
+	>=dev-python/any-llm-sdk-1.59.3[ollama,${PYTHON_USEDEP}]
 	>=dev-python/httpx-0.27[${PYTHON_USEDEP}]
 	<dev-python/httpx-1[${PYTHON_USEDEP}]
 	<dev-python/mcp-2.5[${PYTHON_USEDEP}]
@@ -50,6 +50,7 @@ BDEPEND+="
 
 PATCHES=(
 	"${FILESDIR}/${P}-mcp.patch"
+	"${FILESDIR}/${P}-any-llm-sdk.patch"
 	"${FILESDIR}/${P}-rich-rules.patch"
 	"${FILESDIR}/${P}-typer.patch"
 	"${FILESDIR}/${P}-disconnect-cleanup.patch"

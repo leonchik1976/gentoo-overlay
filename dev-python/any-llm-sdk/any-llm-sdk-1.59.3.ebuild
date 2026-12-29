@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{13..14} )
 
 inherit distutils-r1 optfeature pypi
 
@@ -39,8 +39,8 @@ PATCHES=(
 )
 
 RDEPEND="
-	>=dev-python/anthropic-0.124.0[${PYTHON_USEDEP}]
-	<dev-python/anthropic-1[${PYTHON_USEDEP}]
+	>=dev-python/anthropic-1.2.0[${PYTHON_USEDEP}]
+	<dev-python/anthropic-3[${PYTHON_USEDEP}]
 	dev-python/httpx[${PYTHON_USEDEP}]
 	>=dev-python/openai-2.18.0[${PYTHON_USEDEP}]
 	<dev-python/openai-4[${PYTHON_USEDEP}]
