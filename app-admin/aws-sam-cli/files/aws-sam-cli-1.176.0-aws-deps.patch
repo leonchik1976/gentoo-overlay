@@ -1,0 +1,11 @@
+Match Portage's boto3 and cfn-lint ranges. SAM uses standard botocore
+transfers without the optional CRT backend.
+
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -38 +38 @@
+-    "boto3[crt]==1.44.5",
++    "boto3>=1.44.5,<1.46",
+@@ -60 +60 @@
+-    "cfn-lint>=1.52.0,<1.59",
++    "cfn-lint>=1.52.0,<1.65",

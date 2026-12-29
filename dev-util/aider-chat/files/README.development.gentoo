@@ -21,8 +21,9 @@ not receive the full upstream repository-map/linter parser coverage.
 Source: Aider-AI/aider commit 5dc9490bb35f9729ef2c95d00a19ccd30c26339c.
 The upstream pip lockfile is replaced by direct dependencies. The snapshot's
 LiteLLM 1.82.3 pin and NumPy/SciPy minimum versions are retained. This overlay
-allows NumPy <2.6 and SciPy <1.19 after offline checks with NumPy 2.5.4 and
-SciPy 1.18.1, extending upstream's <2.5 and <1.18 bounds. The
+extends upstream's NumPy <2.5 and SciPy <1.18 bounds after offline checks
+with NumPy 2.5.4 and SciPy 1.18.1. Revision 1 also allows NumPy 2.6 after
+repository-map tests with NumPy 2.6.0 and SciPy 1.18.1. The
 NetworkX limit intended for Python 3.10 and importlib-metadata limit used for
 release tooling are not applied to this Python 3.13/3.14 package.
 
