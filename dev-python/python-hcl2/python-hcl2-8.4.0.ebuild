@@ -27,14 +27,24 @@ KEYWORDS="~amd64 ~arm64"
 RDEPEND+="
 	>=dev-python/lark-1.1[${PYTHON_USEDEP}]
 	<dev-python/lark-2[${PYTHON_USEDEP}]
-	>=dev-python/regex-2024.4.16[${PYTHON_USEDEP}]
 "
 BDEPEND+="
+	>=dev-python/setuptools-77[${PYTHON_USEDEP}]
 	dev-python/setuptools-scm[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
 "
 
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
+
+python_prepare_all() {
+	# Use the SPDX expression instead of the deprecated license table and classifier.
+	sed -i \
+		-e 's/^license = {text = "MIT"}$/license = "MIT"/' \
+		-e '/"License :: OSI Approved :: MIT License",/d' \
+		pyproject.toml || die
+	distutils-r1_python_prepare_all
+}
 
 python_test() {
 	epytest -qq

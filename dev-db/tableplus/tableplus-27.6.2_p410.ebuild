@@ -32,14 +32,14 @@ RESTRICT="bindist mirror strip"
 RDEPEND="
 	>=app-accessibility/at-spi2-core-2.46.0:2
 	app-crypt/libsecret
-	dev-libs/glib:2
+	>=dev-libs/glib-2.71.2:2
 	dev-libs/json-glib
 	dev-libs/libgee:0.8
 	elibc_glibc? ( >=sys-libs/glibc-2.35 )
 	media-libs/libepoxy
 	virtual/zlib
 	virtual/krb5
-	x11-libs/cairo[glib]
+	>=x11-libs/cairo-1.14.0[glib]
 	x11-libs/gdk-pixbuf:2
 	x11-libs/gtk+:3[X]
 	x11-libs/pango

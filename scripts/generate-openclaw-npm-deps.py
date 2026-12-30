@@ -27,6 +27,12 @@ from pathlib import Path
 # Maps npm-shrinkwrap.json node_modules path -> Gentoo ARCH this variant
 # should be vendored for ("amd64" or "arm64"), or None to drop it.
 _LINUX_VARIANT_ARCH = {
+    'node_modules/@openclaw/beam-clean-darwin-arm64': None,
+    'node_modules/@openclaw/beam-clean-darwin-x64': None,
+    'node_modules/@openclaw/beam-clean-linux-arm64': 'arm64',
+    'node_modules/@openclaw/beam-clean-linux-x64': 'amd64',
+    'node_modules/@openclaw/beam-clean-win32-arm64': None,
+    'node_modules/@openclaw/beam-clean-win32-x64': None,
     'node_modules/@openclaw/proc-safe-darwin-arm64': None,
     'node_modules/@openclaw/proc-safe-darwin-x64': None,
     'node_modules/@openclaw/proc-safe-freebsd-arm64': None,

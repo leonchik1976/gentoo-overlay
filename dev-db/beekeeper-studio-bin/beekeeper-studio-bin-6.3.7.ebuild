@@ -29,6 +29,7 @@ S="${WORKDIR}"
 
 # The release combines GPL-3+ community code with commercially licensed code.
 LICENSE="GPL-3+ Beekeeper-Studio-EULA-20261124 Apache-2.0 MIT"
+LICENSE+=" BSD Boost-1.0 FTL IJG ISC LGPL-2 LGPL-2.1 libtiff MPL-2.0 OFL-1.1 PSF-2 Unicode-3.0 Unlicense ZLIB"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 REQUIRED_USE="elibc_glibc"
@@ -125,6 +126,10 @@ src_prepare() {
 	# RDEPEND, so rather than add it just for this one optional DB
 	# backend, this addon is pruned on both architectures alike.
 	local modules="opt/Beekeeper Studio/resources/app.asar.unpacked/node_modules"
+	local sqlite="${modules}/better-sqlite3/prebuilds"
+	[[ -f ${sqlite}/linux-${native_arch}.node ]] || die "Missing native SQLite addon"
+	find "${sqlite}" -type f -name '*.node' \
+		! -name "linux-${native_arch}.node" -delete || die
 	local msnodesqlv8="${modules}/msnodesqlv8"
 	local oracle="${modules}/oracledb/build/Release"
 	local snowflake="${modules}/snowflake-sdk/dist/lib/minicore/binaries"

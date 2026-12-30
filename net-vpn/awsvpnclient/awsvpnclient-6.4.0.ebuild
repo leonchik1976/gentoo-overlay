@@ -22,28 +22,10 @@ S="${WORKDIR}"
 # expected NonsolvableDepsInDev finding against the musl dev profile
 # group, not an ebuild defect.
 #
-# The AWS daemon/GUI themselves are all-rights-reserved. Every one of the
-# 352 bundled third-party components (mostly Rust crates backing the
-# Electron/Node GUI and the Rust aws-client-vpn-daemon) listed in
-# THIRD-PARTY-LICENSES.txt was programmatically classified by matching
-# each component's actual attached license text (grouping consecutive
-# entries that share one license block, as the file itself does), not by
-# keyword-sampling the file:
-#   Apache-2.0: 227, MIT: 88, Unicode-3.0: 21 (icu4x family; text shares
-#   MIT-style wording but is a distinct SPDX license), BSD-3-Clause (->
-#   BSD): 3, ISC: 5, MPL-2.0: 1 standalone + 1 more as part of the
-#   OpenVPN3 dual-license below, BlueOak-1.0.0: 1 (minicbor),
-#   CDLA-Permissive-2.0: 1 (webpki-roots), ZLIB: 2 (foldhash, nanorand).
-# IMPORTANT CORRECTION vs. an earlier, less rigorous pass of this audit:
-# the bundled OpenVPN3 (the actual VPN protocol implementation, version
-# 3.11.5) is dual-licensed AGPL-3.0-only OR MPL-2.0 (redistributor's
-# choice), with a special exception permitting linking against OpenSSL
-# under the AGPL branch. This was missed by an earlier keyword-only
-# sampling pass over this same file and is the most legally significant
-# finding here -- expressed below as || ( AGPL-3 MPL-2.0 ), which is
-# already satisfied by the unconditional MPL-2.0 entry above it.
+# THIRD-PARTY-LICENSES.txt includes OpenVPN3 under either AGPL-3 or MPL-2.0.
 LICENSE="all-rights-reserved Apache-2.0 MIT Unicode-3.0 BSD ISC MPL-2.0
 	BlueOak-1.0.0 CDLA-Permissive-2.0 ZLIB || ( AGPL-3 MPL-2.0 )"
+LICENSE+=" Boost-1.0 FTL IJG LGPL-2 LGPL-2.1 libtiff Unlicense"
 SLOT="0"
 KEYWORDS="~amd64"
 RESTRICT="bindist mirror strip"
@@ -57,7 +39,7 @@ RESTRICT="bindist mirror strip"
 # udev, and most of the individual X11 libs). libnotify, libXScrnSaver and
 # libXtst are NOT in any NEEDED entry (Chromium dlopen()s them at runtime)
 # but are kept since the .deb's Depends: explicitly declares them.
-# libssl.so/libcrypto.so/libffmpeg.so/libEGL.so/libGLESv2.so/
+# libssl.so/libcrypto.so/libffmpeg.so/
 # libvk_swiftshader.so/libvulkan.so.1 are bundled by the package itself
 # (resolved via $ORIGIN rpath/runpath) and are not external RDEPEND.
 # glibc is a hard runtime requirement (see musl note below); libstdc++ is
@@ -107,27 +89,19 @@ matching upstream: the GUI is launched with --no-sandbox.
 src_install() {
 	local basedir="/opt/awsvpnclient"
 
-	# Ground truth verified directly against the .deb's data.tar.gz member
-	# permissions (cross-checked with both Python's tarfile and GNU tar):
-	# only "AWS VPN Client" and launch-vpn-client.sh ship executable.
-	# Debian's postinst maintainer script (which Portage does not run)
-	# separately chmods aws-client-vpn-daemon (750), aws-vpn-client (755)
-	# and dns/configure-dns (750) at install time -- replicated below via
-	# newexe/fperms. Everything else, INCLUDING chrome_crashpad_handler,
-	# chrome-sandbox, every bundled .so, and all of locales/ and
-	# resources/ (including the daemon-client.node native addon), ships
-	# and stays non-executable even after a real upstream install.
+	# Replicate the executable permissions from the upstream postinst.
 	exeinto "${basedir}"
 	doexe "opt/awsvpnclient/AWS VPN Client"
 	doexe opt/awsvpnclient/launch-vpn-client.sh
-	newexe opt/awsvpnclient/aws-vpn-client aws-vpn-client
+	doexe opt/awsvpnclient/aws-vpn-client{,-agent}
 	newexe opt/awsvpnclient/aws-client-vpn-daemon aws-client-vpn-daemon
 	# root-only: only meant to be invoked by the systemd service below
 	fperms 750 "${basedir}/aws-client-vpn-daemon"
 
 	exeinto "${basedir}/dns"
 	newexe opt/awsvpnclient/dns/configure-dns configure-dns
-	fperms 750 "${basedir}/dns/configure-dns"
+	# The daemon checks both modes before running the DNS helper.
+	fperms 700 "${basedir}/dns" "${basedir}/dns/configure-dns"
 
 	insinto "${basedir}"
 	insopts -m0644
@@ -138,7 +112,7 @@ src_install() {
 	doins opt/awsvpnclient/chrome-sandbox
 	doins -r opt/awsvpnclient/locales opt/awsvpnclient/resources
 
-	dosym "${basedir}/aws-vpn-client" /usr/bin/aws-vpn-client
+	dosym -r "${basedir}/aws-vpn-client" /usr/bin/aws-vpn-client
 
 	newicon opt/awsvpnclient/resources/app.png awsvpnclient.png
 	make_desktop_entry "${basedir}/launch-vpn-client.sh" "AWS VPN Client" \
@@ -152,7 +126,7 @@ src_install() {
 	fowners root:root /var/lib/awsvpnclient
 	fperms 700 /var/lib/awsvpnclient
 
-	dodoc opt/awsvpnclient/LICENSE opt/awsvpnclient/THIRD-PARTY-LICENSES.txt
+	dodoc opt/awsvpnclient/{LICENSE,LICENSES.chromium.html,THIRD-PARTY-LICENSES.txt}
 	readme.gentoo_create_doc
 }
 

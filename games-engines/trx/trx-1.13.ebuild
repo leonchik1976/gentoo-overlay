@@ -4,6 +4,7 @@
 EAPI=8
 
 PYTHON_COMPAT=( python3_{12..15} python3_{14..15}t )
+MESON_MIN_VER=1.3.0
 inherit desktop meson python-any-r1 xdg
 
 DESCRIPTION="Reimplementation of the Tomb Raider I, II, III and IV engines"
@@ -41,7 +42,6 @@ RDEPEND="
 "
 BDEPEND="${BDEPEND}
 	${PYTHON_DEPS}
-	>=dev-build/meson-1.3.0
 	app-arch/unzip
 	virtual/pkgconfig
 "

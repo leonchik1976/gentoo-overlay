@@ -13,7 +13,7 @@ SRC_URI="
 
 S="${WORKDIR}"
 
-# MIT project; exact release binary contains 29 Go dependency modules.
+# MIT project; exact release binary contains 25 Go dependency modules.
 # Their upstream license texts are packaged separately and listed
 # in the versioned third-party notice archive. BSD-3-Clause maps to Gentoo BSD.
 # go.yaml.in/yaml/v3 includes both MIT and Apache-2.0 source files.

@@ -34,8 +34,8 @@ REQUIRED_USE="elibc_glibc"
 RESTRICT="bindist mirror strip"
 
 RDEPEND="
-	amd64? ( >=sys-libs/glibc-2.34 )
-	arm64? ( >=sys-libs/glibc-2.30 )
+	>=sys-libs/glibc-2.30
+	|| ( llvm-runtimes/libgcc sys-devel/gcc:* )
 "
 
 QA_PREBUILT="usr/bin/kiro-cli*"

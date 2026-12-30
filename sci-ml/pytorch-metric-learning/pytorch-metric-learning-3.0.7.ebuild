@@ -22,7 +22,7 @@ KEYWORDS="~amd64 ~arm64"
 # Version 3 uses PEP 621 metadata and ships its third-party notices.
 DOCS=( README.md THIRD_PARTY_NOTICES.md )
 
-RDEPEND="
+RDEPEND+="
 	>=sci-ml/pytorch-2.14.0[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
 		>=dev-python/numpy-2.5.3[${PYTHON_USEDEP}]
@@ -30,6 +30,6 @@ RDEPEND="
 "
 BDEPEND+="
 	$(python_gen_cond_dep '
-		>=dev-python/setuptools-84.0.0[${PYTHON_USEDEP}]
+		>=dev-python/setuptools-84.1.0[${PYTHON_USEDEP}]
 	')
 "

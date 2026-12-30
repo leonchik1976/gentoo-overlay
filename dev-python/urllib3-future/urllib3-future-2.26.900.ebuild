@@ -23,7 +23,7 @@ RDEPEND+="
 	<dev-python/h11-1[${PYTHON_USEDEP}]
 	>=dev-python/jh2-5.0.3[${PYTHON_USEDEP}]
 	<dev-python/jh2-6[${PYTHON_USEDEP}]
-	>=dev-python/qh3-1.5.4[${PYTHON_USEDEP}]
+	>=dev-python/qh3-2.1.0[${PYTHON_USEDEP}]
 	<dev-python/qh3-3[${PYTHON_USEDEP}]
 "
 

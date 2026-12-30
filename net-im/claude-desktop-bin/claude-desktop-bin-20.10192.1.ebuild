@@ -23,6 +23,7 @@ S="${WORKDIR}"
 # rights, so this may not go on Gentoo's own mirrors.
 LICENSE="all-rights-reserved"
 LICENSE+=" Apache-2.0 BSD Boost-1.0 FFT2D FTL IJG ISC LGPL-2 LGPL-2.1 MIT MPL-2.0 OFL-1.1 Unicode-3.0 Unicode-DFS-2016 Unlicense ZLIB"
+LICENSE+=" libtiff"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 IUSE="suid"

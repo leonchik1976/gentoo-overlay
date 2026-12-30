@@ -13,7 +13,9 @@ HOMEPAGE="https://www.expandrive.com/"
 SRC_URI="amd64? ( https://www.expandrive.com/api/download/expandrive?platform=linux&ext=deb -> ${P}-amd64.deb )"
 S="${WORKDIR}"
 
-LICENSE="all-rights-reserved"
+# Includes Electron, Chromium, and the bundled 7zip-bin payload.
+LICENSE="all-rights-reserved Apache-2.0 BSD Boost-1.0 FTL IJG ISC LGPL-2
+	LGPL-2.1 MIT MPL-2.0 OFL-1.1 ZLIB"
 SLOT="0"
 # Local overlay keyword policy defaults new ebuilds to ~amd64 ~arm64; this is
 # a documented exception, not an oversight. ExpanDrive's download API only

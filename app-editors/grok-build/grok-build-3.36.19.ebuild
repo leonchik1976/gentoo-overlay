@@ -3,13 +3,11 @@
 
 EAPI=8
 
-CHROMIUM_LANGS="af am ar bg bn ca cs da de el en-GB es es-419 et fa fi fil fr gu he
-	hi hr hu id it ja kn ko lt lv ml mr ms nb nl pl pt-BR pt-PT ro ru sk sl sr
-	sv sw ta te th tr uk ur vi zh-CN zh-TW"
+CHROMIUM_LANGS="de en-GB es es-419 fr hu it ja ko nl pt-BR pt-PT ru sv tr zh-CN zh-TW"
 
 inherit chromium-2 desktop pax-utils unpacker xdg optfeature shell-completion
 
-BUILD_ID="5bc9968f8fd296fb222e9752a5194c9ae05aa76c"
+BUILD_ID="f95ea8356c851019b59cc1c68184dccdb45b10a9"
 DESCRIPTION="Grok Build desktop IDE and coding agent"
 HOMEPAGE="https://grok.com/product/build https://cursor.com/download"
 SRC_URI="
