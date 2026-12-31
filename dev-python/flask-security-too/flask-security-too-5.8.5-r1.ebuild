@@ -21,7 +21,7 @@ RDEPEND="
 	>=dev-python/flask-wtf-1.1.2[${PYTHON_USEDEP}]
 	>=dev-python/email-validator-2.3.0[${PYTHON_USEDEP}]
 	>=dev-python/markupsafe-2.1.0[${PYTHON_USEDEP}]
-	>=dev-python/libpass-1.9.3[${PYTHON_USEDEP}]
+	>=dev-python/passlib-1.9.3[${PYTHON_USEDEP}]
 	>=dev-python/wtforms-3.0.0[${PYTHON_USEDEP}]
 "
 
