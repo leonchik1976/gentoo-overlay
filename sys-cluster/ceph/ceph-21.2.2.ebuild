@@ -264,6 +264,7 @@ src_prepare() {
 	if use dpdk; then
 		PATCHES+=(
 			"${FILESDIR}/${P}-dpdk-v3.patch"
+			"${FILESDIR}/${P}-dpdk-build-order.patch"
 			"${FILESDIR}/ceph-20.2.6-dpdk-v3-messenger.patch"
 		)
 	fi

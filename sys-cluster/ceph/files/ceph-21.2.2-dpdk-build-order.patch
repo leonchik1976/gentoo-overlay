@@ -1,0 +1,11 @@
+Stack.cc includes DPDK headers. Wait for the bundled DPDK build to create them.
+--- a/src/msg/CMakeLists.txt
++++ b/src/msg/CMakeLists.txt
+@@ -70,6 +70,7 @@
+     ${async_dpdk_srcs})
+   target_link_libraries(common_async_dpdk PRIVATE
+     dpdk::dpdk)
++  add_dependencies(common-msg-objs dpdk-ext)
+   # Stack.cc includes DPDKStack.h, which includes rte_config.h indirectly
+   target_include_directories(common-msg-objs PRIVATE
+     $<TARGET_PROPERTY:dpdk::dpdk,INTERFACE_INCLUDE_DIRECTORIES>)
