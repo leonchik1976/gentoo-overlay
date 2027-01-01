@@ -71,6 +71,12 @@ src_prepare() {
 
 	rm -r "opt/Koodo Reader/resources/assets/macos" || die
 
+	# Both debs include better-sqlite3 for other platforms and C libraries.
+	local prebuilds="opt/Koodo Reader/resources/app.asar.unpacked/node_modules/better-sqlite3/prebuilds"
+	local native="linux-${ARCH/amd64/x64}.node"
+	[[ -f ${prebuilds}/${native} ]] || die "Missing ${native}"
+	find "${prebuilds}" -type f -name '*.node' ! -name "${native}" -delete || die
+
 	# Use the PATH launcher and remove a duplicate MIME type (bug #815793).
 	sed -i \
 		-e 's|^Exec=.*|Exec=koodo-reader %U|' \

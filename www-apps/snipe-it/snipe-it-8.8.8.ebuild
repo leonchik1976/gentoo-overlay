@@ -19,8 +19,8 @@ SRC_URI="
 		-> snipe-it-dep-arietimmerman-laravel-scim-server-bd160e6c66268481.zip
 	https://codeload.github.com/awslabs/aws-crt-php/legacy.zip/d71d9906c7bb63a28295447ba12e74723bd3730e
 		-> snipe-it-dep-aws-aws-crt-php-b03a798e9d040a9a.zip
-	https://codeload.github.com/aws/aws-sdk-php/legacy.zip/ffa8a93faafea878155853ae2caf61871363869d
-		-> snipe-it-dep-aws-aws-sdk-php-c08bcbae8713fb9d.zip
+	https://codeload.github.com/aws/aws-sdk-php/legacy.zip/a5c67564abce6c6fd36b51b49f3cede8058dd9aa
+		-> snipe-it-dep-aws-aws-sdk-php-900ea329c680c6fa.zip
 	https://codeload.github.com/Bacon/BaconQrCode/legacy.zip/8674e51bb65af933a5ffaf1c308a660387c35c22
 		-> snipe-it-dep-bacon-bacon-qr-code-6ca2f3cac351f8e4.zip
 	https://codeload.github.com/brick/math/legacy.zip/63422359a44b7f06cae63c3b429b59e8efcc0629
@@ -49,10 +49,10 @@ SRC_URI="
 		-> snipe-it-dep-dragonmantank-cron-expression-6bb0240e29532d6c.zip
 	https://codeload.github.com/eduardokum/laravel-mail-auto-embed/legacy.zip/eab2c5ef2f0ab7c4f1f8c1eb9666ed813e7c5368
 		-> snipe-it-dep-eduardokum-laravel-mail-auto-embed-ea6070386bd45312.zip
-	https://codeload.github.com/egulias/EmailValidator/legacy.zip/9bef884e12278a7b89b64adbfb9379c021d3c102
-		-> snipe-it-dep-egulias-email-validator-696e328ed11e226d.zip
-	https://codeload.github.com/darylldoyle/svg-sanitizer/legacy.zip/f3300fcd1bbf67d205b52217c75d0f7d6a8c47ff
-		-> snipe-it-dep-enshrined-svg-sanitize-7d2766bfb2882765.zip
+	https://codeload.github.com/egulias/EmailValidator/legacy.zip/e5e9c9f956ab8539002cc7c5569f119cd7b599b5
+		-> snipe-it-dep-egulias-email-validator-2ed69fb9dea72f49.zip
+	https://codeload.github.com/darylldoyle/svg-sanitizer/legacy.zip/1976ff93c8d8a234cdd3ff99626bd43ecf11bf49
+		-> snipe-it-dep-enshrined-svg-sanitize-73a5c25f0795e1f6.zip
 	https://codeload.github.com/erusev/parsedown/legacy.zip/96baaad00f71ba04d76e45b4620f54d3beabd6f7
 		-> snipe-it-dep-erusev-parsedown-055d4562563f1f42.zip
 	https://codeload.github.com/FakerPHP/Faker/legacy.zip/e0ee18eb1e6dc3cda3ce9fd97e5a0689a88a64b5
@@ -65,12 +65,12 @@ SRC_URI="
 		-> snipe-it-dep-fruitcake-php-cors-a44b3737864b01a5.zip
 	https://codeload.github.com/GrahamCampbell/Result-Type/legacy.zip/adccca3324eece92ca35463648c12b9e6293c05b
 		-> snipe-it-dep-graham-campbell-result-type-f3f7f505b42598a0.zip
-	https://codeload.github.com/guzzle/guzzle/legacy.zip/12219cc5a3dbfa40f1795d1aefc8a610c2be2dc3
-		-> snipe-it-dep-guzzlehttp-guzzle-534ea8173e11836a.zip
-	https://codeload.github.com/guzzle/promises/legacy.zip/72e93ed2b1f3d8c09d1460c950bd5726face7ccd
-		-> snipe-it-dep-guzzlehttp-promises-5767210e52ab5838.zip
-	https://codeload.github.com/guzzle/psr7/legacy.zip/efbd6638fa19e42cefbe89ed4f3467ed473991bb
-		-> snipe-it-dep-guzzlehttp-psr7-3dea0a10c3add7fe.zip
+	https://codeload.github.com/guzzle/guzzle/legacy.zip/aa93127dc199759e92aaba876cea19f9d1631fd7
+		-> snipe-it-dep-guzzlehttp-guzzle-3d4f00ad2264ab16.zip
+	https://codeload.github.com/guzzle/promises/legacy.zip/293a170c8f93052adda4a6b96d56f50e434fa36e
+		-> snipe-it-dep-guzzlehttp-promises-9be49f788bf0df27.zip
+	https://codeload.github.com/guzzle/psr7/legacy.zip/028e99fa327daac5d032c42c70d2f2c3eee69886
+		-> snipe-it-dep-guzzlehttp-psr7-d26fec876f03728a.zip
 	https://codeload.github.com/guzzle/uri-template/legacy.zip/d0058dccf4299d70c3d9da3378b8908b32780368
 		-> snipe-it-dep-guzzlehttp-uri-template-f93a1b10e9e12495.zip
 	https://codeload.github.com/InnoGE/laravel-msgraph-mail/legacy.zip/0d1ab4d7752ca3e86fcd5af76a66f45c9e37c1ca
@@ -83,12 +83,12 @@ SRC_URI="
 		-> snipe-it-dep-laravel-notification-channels-google-chat-14160a662fdaaaa0.zip
 	https://codeload.github.com/laravel-notification-channels/microsoft-teams/legacy.zip/e19c029525b54728fe978afa6bead6c8f33a842f
 		-> snipe-it-dep-laravel-notification-channels-microsoft-teams-0f5774b6d45d2b13.zip
-	https://codeload.github.com/laravel/framework/legacy.zip/4748faaab8c2be9ae1b01bfa79937aa497fd8b33
-		-> snipe-it-dep-laravel-framework-bea6231a48c073e6.zip
+	https://codeload.github.com/laravel/framework/legacy.zip/ad0d93eb6fcfb2a3236fe6f524ff37b0c496ae82
+		-> snipe-it-dep-laravel-framework-c3d35ebe99b1555d.zip
 	https://codeload.github.com/laravel/helpers/legacy.zip/5915be977c7cc05fe2498d561b8c026ee56567dd
 		-> snipe-it-dep-laravel-helpers-5473a5d59ab612ed.zip
-	https://codeload.github.com/laravel/mcp/legacy.zip/ab9238ce6c89095679651dd3d19d67641d73a436
-		-> snipe-it-dep-laravel-mcp-eb4faeff09078bef.zip
+	https://codeload.github.com/laravel/mcp/legacy.zip/27ef953f1e6b23e347964e573e1a03f6bd04f4e5
+		-> snipe-it-dep-laravel-mcp-4af463721e79827f.zip
 	https://codeload.github.com/laravel/passport/legacy.zip/980ed27da1da67408754b7e0c13989fe05327d9e
 		-> snipe-it-dep-laravel-passport-de3209b95830e441.zip
 	https://codeload.github.com/laravel/prompts/legacy.zip/2620e1a43526a13e9e22a55fc5d3a681718e9ff2
@@ -105,8 +105,8 @@ SRC_URI="
 		-> snipe-it-dep-laravel-ui-f365cd59d38880bb.zip
 	https://codeload.github.com/lcobucci/jwt/legacy.zip/5e82acfd2b5944dd9a43c59690fb3dc3563d1c87
 		-> snipe-it-dep-lcobucci-jwt-b3dc4473f2a36d05.zip
-	https://codeload.github.com/thephpleague/commonmark/legacy.zip/6b3e51fc89ef73ae5f0178ebe4e426492c230c07
-		-> snipe-it-dep-league-commonmark-285db88eec08bb5b.zip
+	https://codeload.github.com/thephpleague/commonmark/legacy.zip/1c5249bb58fd1996c3d28ebcd4c3458f45d0de66
+		-> snipe-it-dep-league-commonmark-042c37fe71855942.zip
 	https://codeload.github.com/thephpleague/config/legacy.zip/754b3604fb2984c71f4af4a9cbe7b57f346ec1f3
 		-> snipe-it-dep-league-config-5589f6c5d3b3469c.zip
 	https://codeload.github.com/thephpleague/csv/legacy.zip/fb9ea14460001b62fcb54d8ac247cc501f60e6e0
@@ -129,22 +129,22 @@ SRC_URI="
 		-> snipe-it-dep-league-uri-a980867febd6d652.zip
 	https://codeload.github.com/thephpleague/uri-interfaces/legacy.zip/fc6586f439980add067357477e4f6d7be4209ab0
 		-> snipe-it-dep-league-uri-interfaces-c87904ef2136b3b7.zip
-	https://codeload.github.com/livewire/livewire/legacy.zip/95088069cfd8f648769c4b326395a38b893bf5b0
-		-> snipe-it-dep-livewire-livewire-f2ad93dbe9300ac0.zip
-	https://codeload.github.com/Masterminds/html5-php/legacy.zip/fcf91eb64359852f00d921887b219479b4f21251
-		-> snipe-it-dep-masterminds-html5-7ffa23d15e5f21c8.zip
-	https://codeload.github.com/Seldaek/monolog/legacy.zip/1f5f55bb4a9a230ff6d8a4ceccea31d10b0142ac
-		-> snipe-it-dep-monolog-monolog-f95fdba5655c04c6.zip
-	https://codeload.github.com/jmespath/jmespath.php/legacy.zip/2157c5e50e813ec6a96c1eed3be7f64a20fb32a8
-		-> snipe-it-dep-mtdowling-jmespath.php-8ab2c74f82c961db.zip
+	https://codeload.github.com/livewire/livewire/legacy.zip/bc405ddd36eea5f08a60113ea79d3030ba3b9911
+		-> snipe-it-dep-livewire-livewire-47fed18334e90d73.zip
+	https://codeload.github.com/Masterminds/html5-php/legacy.zip/22508b6c6e2c2755476053289eb98a7241717519
+		-> snipe-it-dep-masterminds-html5-82483ad5cf8a64ab.zip
+	https://codeload.github.com/Seldaek/monolog/legacy.zip/e371dd283fca4d46506428fef72ba85f49b60530
+		-> snipe-it-dep-monolog-monolog-b363f62d06dec64b.zip
+	https://codeload.github.com/jmespath/jmespath.php/legacy.zip/eba15fffa2c76e272a41428548a0166d3075c35a
+		-> snipe-it-dep-mtdowling-jmespath.php-5217bb34ffa3440f.zip
 	https://codeload.github.com/neitanod/forceutf8/legacy.zip/c1fbe70bfb5ad41b8ec5785056b0e308b40d4831
 		-> snipe-it-dep-neitanod-forceutf8-22cee6a798876885.zip
-	https://codeload.github.com/CarbonPHP/carbon/legacy.zip/43b160763c066ffa86450b215fde6253e5c866b1
-		-> snipe-it-dep-nesbot-carbon-2894121a773d9327.zip
+	https://codeload.github.com/CarbonPHP/carbon/legacy.zip/05dde16e4a413e72ac500454b4890fb5e4c27057
+		-> snipe-it-dep-nesbot-carbon-9b063ee586894301.zip
 	https://codeload.github.com/nette/schema/legacy.zip/af9fa8a86bfca9b02b10346220db26e62ef942ec
 		-> snipe-it-dep-nette-schema-494dccdaf9fab58b.zip
-	https://codeload.github.com/nette/utils/legacy.zip/6bf24518accf32cf845bca305e0b92078700fd01
-		-> snipe-it-dep-nette-utils-ae7db0be8ba095c8.zip
+	https://codeload.github.com/nette/utils/legacy.zip/08d394957db169a7295fcd455f63af200721610d
+		-> snipe-it-dep-nette-utils-69ca115ee9d296d5.zip
 	https://codeload.github.com/nikic/PHP-Parser/legacy.zip/95d3450d7b8421795182fb4e310aa3c949423fa7
 		-> snipe-it-dep-nikic-php-parser-a30a8e9138cbc655.zip
 	https://codeload.github.com/nunomaduro/collision/legacy.zip/68806f9257968f23775bee62970cb90925b79d51
@@ -163,8 +163,8 @@ SRC_URI="
 		-> snipe-it-dep-paragonie-constant_time_encoding-877cc28d041c483d.zip
 	https://codeload.github.com/paragonie/random_compat/legacy.zip/996434e5492cb4c3edcb9168db6fbb1359ef965a
 		-> snipe-it-dep-paragonie-random_compat-c714afbe7d1fd8d0.zip
-	https://codeload.github.com/paragonie/sodium_compat/legacy.zip/4524c98a826776c9a32d6ce06932563cb10f3995
-		-> snipe-it-dep-paragonie-sodium_compat-190c873bb0f3c25f.zip
+	https://codeload.github.com/paragonie/sodium_compat/legacy.zip/9e282efc83af8a37ac538c6a711692fadae18fc5
+		-> snipe-it-dep-paragonie-sodium_compat-f273c56e8d7482ca.zip
 	https://codeload.github.com/php-http/discovery/legacy.zip/82fe4c73ef3363caed49ff8dd1539ba06044910d
 		-> snipe-it-dep-php-http-discovery-7c2dc3b591664b66.zip
 	https://codeload.github.com/phpDocumentor/ReflectionCommon/legacy.zip/ee15a5a2022c8383906b225055e9496a6a5e6e3b
@@ -251,32 +251,32 @@ SRC_URI="
 		-> snipe-it-dep-spatie-laravel-signal-aware-command-67e87763d71f676c.zip
 	https://codeload.github.com/spatie/temporary-directory/legacy.zip/662e481d6ec07ef29fd05010433428851a42cd07
 		-> snipe-it-dep-spatie-temporary-directory-205a60188182eba2.zip
-	https://codeload.github.com/symfony/clock/legacy.zip/07437f612dca89c1894c1db04491002b1e798f03
-		-> snipe-it-dep-symfony-clock-26b1f53288dc712a.zip
-	https://codeload.github.com/symfony/console/legacy.zip/542ec4ffb13541c31917ba720a2204f23c8e8d08
-		-> snipe-it-dep-symfony-console-f0ea9d9b64da70ad.zip
-	https://codeload.github.com/symfony/css-selector/legacy.zip/4cdbb4a575111d771791339a9d5231155918f699
-		-> snipe-it-dep-symfony-css-selector-541d405f7ce146a6.zip
+	https://codeload.github.com/symfony/clock/legacy.zip/7affa3edee44aea22594b46ddc530b490403e6f3
+		-> snipe-it-dep-symfony-clock-8066f9f27f362cde.zip
+	https://codeload.github.com/symfony/console/legacy.zip/50e442af6d8fb558366a3486a89c866c70c6f32d
+		-> snipe-it-dep-symfony-console-2f1c6a6bbd73a966.zip
+	https://codeload.github.com/symfony/css-selector/legacy.zip/d722b7ce433740fde407ea2fcd6fe8911337ac8a
+		-> snipe-it-dep-symfony-css-selector-ade642b340708f88.zip
 	https://codeload.github.com/symfony/deprecation-contracts/legacy.zip/feb1edf4e546af3b85c5caebe8359a20db230ca3
 		-> snipe-it-dep-symfony-deprecation-contracts-f101aa7133ac2fc9.zip
-	https://codeload.github.com/symfony/error-handler/legacy.zip/545852cfe9c4979c82389155b4d8d05f8864e4f1
-		-> snipe-it-dep-symfony-error-handler-2dab77be062201d8.zip
+	https://codeload.github.com/symfony/error-handler/legacy.zip/e891a08320015b337744a01b3f6490be404afd34
+		-> snipe-it-dep-symfony-error-handler-8186345ffe18799b.zip
 	https://codeload.github.com/symfony/event-dispatcher/legacy.zip/d269974ee93c61d03620ffee358355bfdb471d66
 		-> snipe-it-dep-symfony-event-dispatcher-0a480d7126d40879.zip
 	https://codeload.github.com/symfony/event-dispatcher-contracts/legacy.zip/658e29751424da3ef4758c60f769e59d1b2981eb
 		-> snipe-it-dep-symfony-event-dispatcher-contracts-9d4faa3c0f26231c.zip
-	https://codeload.github.com/symfony/filesystem/legacy.zip/53d609da66578dad5a39fe290e8f924ec8f05e93
-		-> snipe-it-dep-symfony-filesystem-4de546ee1d167647.zip
-	https://codeload.github.com/symfony/finder/legacy.zip/9e170627d10f300da6854be9efbfe3040f17716e
-		-> snipe-it-dep-symfony-finder-442247c79a01073a.zip
-	https://codeload.github.com/symfony/http-foundation/legacy.zip/1ebfef402856383ce114ff009d4fc961bf290743
-		-> snipe-it-dep-symfony-http-foundation-79cbb9d929ea9446.zip
-	https://codeload.github.com/symfony/http-kernel/legacy.zip/b510604a58547c9c28a599a16ad7ab0d8df64076
-		-> snipe-it-dep-symfony-http-kernel-45c44d96a964e118.zip
-	https://codeload.github.com/symfony/mailer/legacy.zip/19470de2526c9d5cdb136c5574e504024f523882
-		-> snipe-it-dep-symfony-mailer-723c1b3740d1cf6b.zip
-	https://codeload.github.com/symfony/mime/legacy.zip/de952f839520f9945b337eeab67e49c68b24ea6b
-		-> snipe-it-dep-symfony-mime-e909fc71e45a3aa2.zip
+	https://codeload.github.com/symfony/filesystem/legacy.zip/511b276e8536884a669d7b227214cb25a823c073
+		-> snipe-it-dep-symfony-filesystem-3938991bf896ea5d.zip
+	https://codeload.github.com/symfony/finder/legacy.zip/ca7f7db9baee40f61e357d58eab4355cf39c84b3
+		-> snipe-it-dep-symfony-finder-331c3f08f0f0da75.zip
+	https://codeload.github.com/symfony/http-foundation/legacy.zip/f00072538d1f279a63c3ed6c5a52445c805f5fef
+		-> snipe-it-dep-symfony-http-foundation-c25c1e39c5ae3387.zip
+	https://codeload.github.com/symfony/http-kernel/legacy.zip/09206e78a5e73aef09f43213e0cae84008a13402
+		-> snipe-it-dep-symfony-http-kernel-333e13f017c62d53.zip
+	https://codeload.github.com/symfony/mailer/legacy.zip/ba6052d182e9c23fa5c8c810400ce5aae6cb9706
+		-> snipe-it-dep-symfony-mailer-e2cdef9c187a9673.zip
+	https://codeload.github.com/symfony/mime/legacy.zip/42b5c9f4b3b9467496cfbc7f9b37b7c0b1c3db1b
+		-> snipe-it-dep-symfony-mime-f7c71c91d88c5754.zip
 	https://codeload.github.com/symfony/polyfill-ctype/legacy.zip/141046a8f9477948ff284fa65be2095baafb94f2
 		-> snipe-it-dep-symfony-polyfill-ctype-45481910211b7925.zip
 	https://codeload.github.com/symfony/polyfill-intl-grapheme/legacy.zip/68f4e4ee12c3f5195dc32ba01e9a2fb56c998ea9
@@ -299,24 +299,26 @@ SRC_URI="
 		-> snipe-it-dep-symfony-polyfill-time-d92c7a642e112836.zip
 	https://codeload.github.com/symfony/polyfill-uuid/legacy.zip/b23ff8245cc5c4479ea2be3d0132d2e6dd433993
 		-> snipe-it-dep-symfony-polyfill-uuid-44af99cf50653b0e.zip
-	https://codeload.github.com/symfony/process/legacy.zip/e88ac51768062ad548bf2f900c52231e7e83e475
-		-> snipe-it-dep-symfony-process-80a681e28fde9fa9.zip
-	https://codeload.github.com/symfony/psr-http-message-bridge/legacy.zip/b05964aa9d788bc8ffcc31c59d5c4573e3d4d1fc
-		-> snipe-it-dep-symfony-psr-http-message-bridge-ffa2dcfa66aa403b.zip
-	https://codeload.github.com/symfony/routing/legacy.zip/63fd985c6afe7ac69f89fb90a72715ca20cddc08
-		-> snipe-it-dep-symfony-routing-1ab9b99a7b9810e3.zip
+	https://codeload.github.com/symfony/process/legacy.zip/1efae9c57f25ce878467ad841aef4ed690ab3cf0
+		-> snipe-it-dep-symfony-process-4f46558f99277595.zip
+	https://codeload.github.com/symfony/psr-http-message-bridge/legacy.zip/1b1debddb8243b89ce5fc8f8e284b9662f7daa6a
+		-> snipe-it-dep-symfony-psr-http-message-bridge-0663fead00f53d9a.zip
+	https://codeload.github.com/symfony/routing/legacy.zip/56bdd629e7856f38cae9425a7fef2be0870ffcd1
+		-> snipe-it-dep-symfony-routing-0b4949d601761dc0.zip
 	https://codeload.github.com/symfony/service-contracts/legacy.zip/052852a96fd5e5ebdb617dba22031e41a3300fb5
 		-> snipe-it-dep-symfony-service-contracts-36bcd158c9cebd03.zip
-	https://codeload.github.com/symfony/string/legacy.zip/93c0ef02c1548d3b9498e8c4cc92f77106ca5d46
-		-> snipe-it-dep-symfony-string-84809fa1b56145c4.zip
-	https://codeload.github.com/symfony/translation/legacy.zip/13b07cbe2823133c0b7ba76ebdf6d6aa57d1e546
-		-> snipe-it-dep-symfony-translation-dd547a03150e22e9.zip
+	https://codeload.github.com/symfony/string/legacy.zip/9c9f9a7787044e1d216a967ca55de6c623b3d899
+		-> snipe-it-dep-symfony-string-4586c81be39d9eeb.zip
+	https://codeload.github.com/symfony/translation/legacy.zip/86fb81406cd056018614650ce7dcdfd6abd0c0de
+		-> snipe-it-dep-symfony-translation-c5e211df15407eda.zip
 	https://codeload.github.com/symfony/translation-contracts/legacy.zip/0a3ae917402632fcba2aeddae9c98332f3d7dd05
 		-> snipe-it-dep-symfony-translation-contracts-59697dcba9045702.zip
-	https://codeload.github.com/symfony/uid/legacy.zip/3e706a245b5343ea93be9cafe84525bfb54e60fc
-		-> snipe-it-dep-symfony-uid-ad1b8420fa561c69.zip
-	https://codeload.github.com/symfony/var-dumper/legacy.zip/04112d9b77043f1ffb2d70d78aaf09c067c80079
-		-> snipe-it-dep-symfony-var-dumper-fc342e21cf74a0c7.zip
+	https://codeload.github.com/symfony/uid/legacy.zip/22cc8a17854dc87fd4ddffd5c0ff51de0cadb1aa
+		-> snipe-it-dep-symfony-uid-443c8df545e85ef6.zip
+	https://codeload.github.com/symfony/var-dumper/legacy.zip/50ca3b302f49000cc22c079041b00169f9587ed6
+		-> snipe-it-dep-symfony-var-dumper-a355c3a8596e624c.zip
+	https://codeload.github.com/symfony/yaml/legacy.zip/fa430197397517102e6b2d70bcddf4286767b71e
+		-> snipe-it-dep-symfony-yaml-1840e41cdc314d67.zip
 	https://codeload.github.com/tabuna/breadcrumbs/legacy.zip/120322c2ca2032233a7fd214739c1e8edb70f8a4
 		-> snipe-it-dep-tabuna-breadcrumbs-9455ae4c71d70f72.zip
 	https://codeload.github.com/tecnickcom/tc-lib-barcode/legacy.zip/cd81392e6e1e57e0f6ff8519b1edbc11d8e47a44
@@ -347,8 +349,8 @@ SRC_URI="
 		-> snipe-it-dep-unicodeveloper-laravel-password-0c8edef3b5814e0e.zip
 	https://codeload.github.com/phpdotenv/phpdotenv/legacy.zip/ba37876e98122ca15151247ce1187d20ee8bf4e0
 		-> snipe-it-dep-vlucas-phpdotenv-16e1f3ea83a5402d.zip
-	https://codeload.github.com/voku/portable-ascii/legacy.zip/8e1051fe39379367aecf014f41744ce7539a856f
-		-> snipe-it-dep-voku-portable-ascii-900c0e1c36267aa8.zip
+	https://codeload.github.com/voku/portable-ascii/legacy.zip/50c513ec5ab7a47b81b6fce04a61eba791f37f55
+		-> snipe-it-dep-voku-portable-ascii-dc0bc2f6cd05339f.zip
 	https://codeload.github.com/dwightwatson/validating/legacy.zip/a8e823f1e2dcbb3d663e84e0e4197d11e5b15d30
 		-> snipe-it-dep-watson-validating-17ee8eaf77bcdaf4.zip
 	https://codeload.github.com/webmozarts/assert/legacy.zip/b0d359fa709f74e89a1bd1e83c502aed6209f4eb

@@ -27,8 +27,16 @@ REQUIRED_USE="elibc_glibc"
 RESTRICT="fetch mirror strip"
 
 RDEPEND="
-	elibc_glibc? ( sys-libs/glibc )
-	media-libs/fontconfig
+	app-crypt/mit-krb5
+	app-misc/ca-certificates
+	dev-libs/icu
+	|| (
+		dev-libs/openssl-compat:3
+		dev-libs/openssl:0/3
+	)
+	>=media-libs/fontconfig-2.12.6
+	elibc_glibc? ( >=sys-libs/glibc-2.34 )
+	sys-libs/timezone-data
 	x11-libs/libICE
 	x11-libs/libSM
 	x11-libs/libX11

@@ -7,7 +7,7 @@ CHROMIUM_LANGS="de en-GB es es-419 fr hu it ja ko nl pt-BR pt-PT ru sv tr zh-CN 
 
 inherit chromium-2 desktop pax-utils unpacker xdg optfeature shell-completion
 
-BUILD_ID="f95ea8356c851019b59cc1c68184dccdb45b10a9"
+BUILD_ID="7dd8d6c50e5b31703f6680c0f888041fe403ee92"
 DESCRIPTION="Grok Build desktop IDE and coding agent"
 HOMEPAGE="https://grok.com/product/build https://cursor.com/download"
 SRC_URI="

@@ -1,7 +1,7 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-# @ECLASS: deepseek-desktop-deps-0.3.0_rc4.eclass
+# @ECLASS: deepseek-desktop-deps-0.4.0_rc2.eclass
 # @MAINTAINER:
 # Leonid Kopylov <leonchik1976@gmail.com>
 # @SUPPORTED_EAPIS: 8
@@ -47,9 +47,9 @@ SRC_URI+="
 	https://registry.npmjs.org/fs-extra/-/fs-extra-10.1.0.tgz -> dsh-desktop-e6c2c373f12a-fs-extra-10.1.0.tgz
 	https://registry.npmjs.org/clsx/-/clsx-2.1.1.tgz -> dsh-desktop-e837cd222c72-clsx-2.1.1.tgz
 	https://registry.npmjs.org/argparse/-/argparse-2.0.1.tgz -> dsh-desktop-ed4cfbf2dd38-argparse-2.0.1.tgz
-	https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-1.9.0.tgz -> dsh-desktop-pi-ai-1.9.0.tgz
-	https://registry.npmjs.org/@earendil-works/pi-schema/-/pi-schema-1.9.0.tgz -> dsh-desktop-pi-schema-1.9.0.tgz
-	https://registry.npmjs.org/@earendil-works/pi-telemetry/-/pi-telemetry-1.9.0.tgz -> dsh-desktop-pi-telemetry-1.9.0.tgz
+	https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-1.11.0.tgz -> dsh-desktop-pi-ai-1.11.0.tgz
+	https://registry.npmjs.org/@earendil-works/pi-schema/-/pi-schema-1.11.0.tgz -> dsh-desktop-pi-schema-1.11.0.tgz
+	https://registry.npmjs.org/@earendil-works/pi-telemetry/-/pi-telemetry-1.11.0.tgz -> dsh-desktop-pi-telemetry-1.11.0.tgz
 	https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl
 	https://files.pythonhosted.org/packages/c0/da/977ded879c29cbd04de313843e76868e6e13408a94ed6b987245dc7c8506/openpyxl-3.1.5-py2.py3-none-any.whl
 	https://files.pythonhosted.org/packages/3f/4b/77e8ad4ac42c9d93600f40541a50e9feb3a61d2bbee2d76f659346072051/pypdf-6.21.4-py3-none-any.whl
@@ -124,9 +124,9 @@ deepseek_desktop_layout() {
 ["node_modules/fs-extra","dsh-desktop-e6c2c373f12a-fs-extra-10.1.0.tgz","sha512-oRXApq54ETRj4eMiFzGnHWGy+zo5raudjuxN0b8H7s/RU2oW0Wvsx9O0ACRN/kRq9E8Vu/ReskGB5o3ji+FzHQ==",{}]
 ["node_modules/clsx","dsh-desktop-e837cd222c72-clsx-2.1.1.tgz","sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==",{}]
 ["node_modules/argparse","dsh-desktop-ed4cfbf2dd38-argparse-2.0.1.tgz","sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==",{}]
-["node_modules/@earendil-works/pi-ai","dsh-desktop-pi-ai-1.9.0.tgz","sha512-9KCbKoXv6a79bButLXfH0qShNkpVo1H4HSJYt2vd1jTvi8UZUb9TpCozy9kydn+JbAKW2e6QJ5LCF0veyPzdqQ==",{}]
-["node_modules/@earendil-works/pi-schema","dsh-desktop-pi-schema-1.9.0.tgz","sha512-KKYboNWHuV0X47B5vSI+/L5Z00xvw+Qv/GEMX+LwzDhPyZSA2uViW5Up8w9iNn6qysmcPkvsSF9owNOWMNpojw==",{}]
-["node_modules/@earendil-works/pi-telemetry","dsh-desktop-pi-telemetry-1.9.0.tgz","sha512-MJgw21PLcXRl2Gu1zLSgIY8zJIBum78+K548+qY5TIXuFDjrIk9IyMiLksbpGrA0sit94RFPASUClf8QSHRhwA==",{}]
+["node_modules/@earendil-works/pi-ai","dsh-desktop-pi-ai-1.11.0.tgz","sha512-6quCF6jSNXafeD/zgE7rZR8dahTE31w+UQ4WRCzCxqi3Yuzv3dZrtDbmuwV/QfgCWxUJktvwAGWCRYfvbClyjQ==",{}]
+["node_modules/@earendil-works/pi-schema","dsh-desktop-pi-schema-1.11.0.tgz","sha512-x2wQrUxVFrieosCDYMOIgZ7OABBbVVTjnpA4nl68yqAiiYE8vY6MwHEzP4kDwBBirbui1EijceexZCqbrit6XA==",{}]
+["node_modules/@earendil-works/pi-telemetry","dsh-desktop-pi-telemetry-1.11.0.tgz","sha512-vMX/Y+T+M55ei6l8P5VSteFDLsUHCiAV9CuBob3+H9vTXfDNbABao8qZxTtc+hPMqT+i90A/BuwH5B/DEfqDfg==",{}]
 ["","et_xmlfile-2.0.0-py3-none-any.whl","7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",{}]
 ["","openpyxl-3.1.5-py2.py3-none-any.whl","5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",{}]
 ["","pypdf-6.21.4-py3-none-any.whl","33e4fb41ca352810eb4e9838aa0d82d6888a5f8bf682f43e99cce5faa666255c",{}]

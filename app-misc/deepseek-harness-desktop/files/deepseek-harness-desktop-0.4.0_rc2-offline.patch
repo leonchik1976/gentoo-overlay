@@ -22,14 +22,15 @@ Require local assets and use unzip for wheels (extract-zip stalled on Linux).
      isInstalledLocation: () => process.platform !== 'darwin' || app.isInApplicationsFolder(),
      isInstalling: () => updateState.phase === 'installing',
      isQuitting,
-@@ -1586,7 +1586,6 @@
-     window.focus()
-   }
+@@ -1699,7 +1699,7 @@
+       console.warn('Could not register the Linux AppImage desktop entry. Check desktop-file-utils (update-desktop-database) and XDG data directory permissions.', error)
+     })
+     await appImageWork
+-  } else if (app.isPackaged || process.env.DSH_DESKTOP_DEV_APP === '1') app.setAsDefaultProtocolClient('dsh')
++  }
 
--  if (app.isPackaged || process.env.DSH_DESKTOP_DEV_APP === '1') app.setAsDefaultProtocolClient('dsh')
-   app.on('open-url', (event, url) => {
-     event.preventDefault()
-     if (url === 'dsh://open' || url === 'dsh://open/') focusPrimaryWindow()
+   focusPrimaryWindow = (secondLaunch = false) => {
+     if (quitting) return
 --- a/apps/desktop/src/update-coordinator.ts
 +++ b/apps/desktop/src/update-coordinator.ts
 @@ -64,7 +64,7 @@

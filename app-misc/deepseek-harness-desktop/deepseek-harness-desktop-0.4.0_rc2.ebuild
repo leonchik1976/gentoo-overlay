@@ -5,18 +5,18 @@ EAPI=8
 
 PYTHON_COMPAT=( python3_{12..15} )
 
-inherit chromium-2 desktop python-any-r1 xdg deepseek-harness-npm-deps-0.3.0_rc4 deepseek-desktop-deps-0.3.0_rc4
+inherit chromium-2 desktop python-any-r1 xdg deepseek-harness-npm-deps-0.4.0_rc2 deepseek-desktop-deps-0.4.0_rc2
 
 DESCRIPTION="DeepSeek Harness Electron desktop client and private agent"
 HOMEPAGE="https://github.com/deepseek-ai/deepseek-harness"
-MY_TAG=dsh-v0.3.0-rc.4
+MY_TAG=dsh-v0.4.0-rc.2
 ELECTRON=44.11.5
 MY_URI="https://github.com/electron/electron/releases/download/v${ELECTRON}"
 # apps/desktop/scripts/runtime-patch-policy.ts pins this provider family
-# to 1.9.0. Drop just the CLI lock's three 1.11.0 entries before fetching.
+# to 1.11.0. Drop just the CLI lock's three 1.12.0 entries before fetching.
 for provider in pi-ai pi-schema pi-telemetry; do
-	uri="https://registry.npmjs.org/@earendil-works/${provider}/-/${provider}-1.11.0.tgz"
-	SRC_URI=${SRC_URI//"${uri} -> dsh-"????????????????"-${provider}-1.11.0.tgz"/}
+	uri="https://registry.npmjs.org/@earendil-works/${provider}/-/${provider}-1.12.0.tgz"
+	SRC_URI=${SRC_URI//"${uri} -> dsh-"????????????????"-${provider}-1.12.0.tgz"/}
 done
 unset provider uri
 SRC_URI+="
@@ -101,7 +101,7 @@ src_unpack() {
 	"${PYTHON}" "${FILESDIR}/unpack.py" "${DISTDIR}" "${T}/host" "${T}/shell" || die
 }
 
-PATCHES=( "${FILESDIR}/${PN}-offline.patch" )
+PATCHES=( "${FILESDIR}/${P}-offline.patch" )
 
 src_prepare() {
 	default
@@ -116,7 +116,7 @@ src_prepare() {
 	cd out/resources/app/dsh/node_modules || die
 	# Apply the two runtime patches selected by Desktop before sealing its tree.
 	( cd node-pty && eapply "${S}/patches/node-pty@1.2.0-beta.15.patch" ) || die
-	( cd @earendil-works/pi-ai && eapply "${S}/patches/@earendil-works__pi-ai@1.9.0.patch" ) || die
+	( cd @earendil-works/pi-ai && eapply "${S}/patches/@earendil-works__pi-ai@1.11.0.patch" ) || die
 	local cpu=${ARCH/amd64/x64}
 	# Upstream RUNPATH includes a CI directory and an empty (cwd) element.
 	patchelf --set-rpath '$ORIGIN' "sherpa-onnx-linux-${cpu}/sherpa-onnx.node" || die

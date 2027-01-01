@@ -10,7 +10,7 @@ CHECKREQS_MEMORY="8G"
 CHECKREQS_DISK_BUILD="6G"
 
 inherit check-reqs desktop multiprocessing python-any-r1 toolchain-funcs xdg-utils
-inherit nimbalyst-npm-deps-0.87.2
+inherit nimbalyst-npm-deps-0.88.1
 
 DESCRIPTION="Visual workspace for coding agents, built from its TypeScript sources"
 HOMEPAGE="https://nimbalyst.com/ https://github.com/nimbalyst/nimbalyst"
@@ -105,7 +105,7 @@ QA_PREBUILT="
 "
 
 PATCHES=(
-	"${FILESDIR}/${PN}-0.86.2-packaging.patch"
+	"${FILESDIR}/${PN}-0.88.1-packaging.patch"
 )
 
 pkg_setup() {

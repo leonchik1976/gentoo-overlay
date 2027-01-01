@@ -24,12 +24,12 @@ ABI compatibility checks are disabled.
      const entries = fs.readdirSync(appPath).filter((n) => n.toLowerCase().endsWith('.exe'));
 --- a/packages/electron/src/main/services/autoUpdater.ts
 +++ b/packages/electron/src/main/services/autoUpdater.ts
-@@ -93,8 +93,13 @@
-     // Configure auto-updater. autoDownload=true: both background polls and the
-     // manual "Check for Updates" trigger download immediately, then surface a
-     // single "Ready to install" toast. Per maintainer direction on #327.
--    autoUpdater.autoDownload = true;
--    autoUpdater.autoInstallOnAppQuit = true;
+@@ -98,8 +98,13 @@
+     // A Windows directory build can query the feed but has no installer configuration.
+     this.checkOnly = process.platform === 'win32' && app.isPackaged === true
+       && !fs.existsSync(path.join(process.resourcesPath, 'app-update.yml'));
+-    autoUpdater.autoDownload = !this.checkOnly;
+-    autoUpdater.autoInstallOnAppQuit = !this.checkOnly;
 +    // The distribution owns this installation and its architecture selection.
 +    autoUpdater.autoDownload = false;
 +    autoUpdater.autoInstallOnAppQuit = false;
@@ -37,13 +37,13 @@ ABI compatibility checks are disabled.
 +    autoUpdater.checkForUpdates = async () => managedUpdate();
 +    autoUpdater.downloadUpdate = async () => managedUpdate();
 +    autoUpdater.quitAndInstall = managedUpdate;
- 
+
      // electron-updater's stock Authenticode check times out at 20s, which a
      // freshly downloaded installer can exceed while Defender scans it.
-@@ -702,18 +707,8 @@
+@@ -726,18 +731,8 @@
      });
    }
- 
+
 -  public startAutoUpdateCheck(intervalMinutes = 60) {
 -    this.reportFailedInstall();
 -
@@ -59,5 +59,5 @@ ABI compatibility checks are disabled.
 +  public startAutoUpdateCheck(_intervalMinutes = 60) {
 +    // No polling of vendor binaries for a Portage-managed source build.
    }
- 
+
    public stopAutoUpdateCheck() {

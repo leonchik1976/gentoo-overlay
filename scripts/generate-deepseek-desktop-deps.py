@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """From the overlay root, generate the supplemental eclass on stdout.
 
-python3 scripts/generate-deepseek-desktop-deps.py 0.3.0_rc4 /path/to/unpacked/tag
+python3 scripts/generate-deepseek-desktop-deps.py 0.4.0_rc2 /path/to/unpacked/tag
 
 For a bump, first generate the matching Harness CLI dependency eclass.
 Keep each shared deepseek-harness-npm-deps-PV.eclass in Git while any
@@ -69,7 +69,7 @@ for path, pkg in npm["packages"].items():
         add(pkg["resolved"], pkg["integrity"], pkg.get("cpu", ["common"])[0], path)
 for name in ("mime", "pi-ai", "pi-schema", "pi-telemetry"):
     key = name if name == "mime" else "@earendil-works/" + name
-    pin = "4.1.1" if name == "mime" else "1.9.0"
+    pin = "4.1.1" if name == "mime" else "1.11.0"
     archive = f"{name}-{pin}.tgz"
     spec = f"{key}@{pin}"
     line = pnpm.split("\n  " + (spec if name == "mime" else repr(spec)) + ":\n    resolution: {integrity: ", 1)[1]

@@ -1,7 +1,7 @@
 # Copyright 2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-# @ECLASS: nimbalyst-npm-deps-0.87.2.eclass
+# @ECLASS: nimbalyst-npm-deps-0.88.1.eclass
 # @MAINTAINER:
 # Leonid Kopylov <leonchik1976@gmail.com>
 # @SUPPORTED_EAPIS: 8
@@ -13,7 +13,7 @@
 # @ECLASS_VARIABLE: NIMBALYST_DEPS_VERSION
 # @DESCRIPTION:
 # Upstream version from which these immutable inputs were generated.
-NIMBALYST_DEPS_VERSION="0.87.2"
+NIMBALYST_DEPS_VERSION="0.88.1"
 
 # @ECLASS_VARIABLE: NIMBALYST_NPM_COMMON
 # @DESCRIPTION:

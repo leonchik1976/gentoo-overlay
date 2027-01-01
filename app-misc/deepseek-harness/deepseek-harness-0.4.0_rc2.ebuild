@@ -5,7 +5,7 @@ EAPI=8
 
 PYTHON_COMPAT=( python3_{12..15} )
 
-inherit python-any-r1 deepseek-harness-npm-deps-0.3.0_rc4
+inherit python-any-r1 deepseek-harness-npm-deps-0.4.0_rc2
 
 DESCRIPTION="DeepSeek Harness agent CLI and browser interface"
 HOMEPAGE="https://www.deepseek.com/en/harness/ https://github.com/deepseek-ai/deepseek-harness"
