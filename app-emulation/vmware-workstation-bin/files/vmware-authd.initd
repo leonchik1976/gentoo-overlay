@@ -1,0 +1,10 @@
+#!/sbin/openrc-run
+
+description="VMware Workstation authentication service"
+# The launcher daemonizes itself. Let OpenRC match the surviving executable.
+command="/usr/sbin/vmware-authdlauncher"
+
+depend() {
+	need localmount
+	after vmware
+}

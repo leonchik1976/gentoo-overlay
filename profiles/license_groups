@@ -6,3 +6,6 @@
 # governing app-admin/serverless-bin. Gate it behind ACCEPT_LICENSE like any
 # other EULA so installation requires explicit acceptance.
 EULA Serverless-Customer-Agreement-20251201
+
+# VMware Workstation Pro for Linux and its bundled OVF Tool.
+EULA Broadcom-Workstation-26H2 Broadcom-OVFTool-9.1.2

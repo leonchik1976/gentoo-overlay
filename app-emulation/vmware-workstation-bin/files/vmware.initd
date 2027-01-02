@@ -1,0 +1,20 @@
+#!/sbin/openrc-run
+
+description="VMware Workstation host modules and virtual networks"
+
+depend() {
+	after modules
+	use net
+}
+
+start() {
+	ebegin "Starting VMware virtual networks"
+	modprobe vmmon && modprobe vmnet && /usr/bin/vmware-networks --start
+	eend $?
+}
+
+stop() {
+	ebegin "Stopping VMware virtual networks"
+	/usr/bin/vmware-networks --stop
+	eend $?
+}

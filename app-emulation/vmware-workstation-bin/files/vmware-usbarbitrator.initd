@@ -1,0 +1,12 @@
+#!/sbin/openrc-run
+
+description="VMware USB arbitration service"
+command="/usr/bin/vmware-usbarbitrator"
+command_args="--foreground"
+command_background=yes
+pidfile="/run/${RC_SVCNAME}.pid"
+
+depend() {
+	before vmware
+	need localmount
+}
